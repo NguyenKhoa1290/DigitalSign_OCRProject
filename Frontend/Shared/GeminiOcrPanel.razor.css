@@ -1,10 +1,21 @@
 .gemini-scan-card {
     max-width: 900px;
+    overflow: visible;
 }
-.ocr-pdf-preview { width: 100%; height: 60vh; min-height: 280px; border: 1px solid var(--color-border); border-radius: 10px; }
-.ocr-image-previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
-.ocr-image-previews figure { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.ocr-image-previews img { width: 100%; max-height: 180px; object-fit: contain; border-radius: 10px; }
+.gemini-scan-card .card-header { gap: 12px; flex-wrap: wrap; }
+.ocr-limit { font-size: 12px; color: var(--color-text-secondary); }
+.ocr-model-field { position: relative; min-width: 0; }
+.ocr-model-id { display: block; margin-top: 6px; color: var(--color-text-secondary); overflow-wrap: anywhere; font-size: 12px; }
+.gemini-ocr-dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+.gemini-ocr-dialog .modal-body { overflow-y: auto; display: grid; gap: 20px; }
+.gemini-ocr-dialog .form-group { margin: 0; min-width: 0; }
+.gemini-ocr-dialog .modal-header { align-items: center; gap: 12px; }
+.gemini-ocr-dialog .modal-title { min-width: 0; }
+.ocr-source-summary { display: grid; gap: 6px; padding: 14px; border: 1px solid var(--color-border); border-radius: 10px; overflow-wrap: anywhere; }
+.ocr-source-summary span { color: var(--color-text-secondary); font-size: 13px; }
+.ocr-page-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ocr-selection-summary { margin: 12px 0 6px; color: var(--color-primary); font-weight: 600; }
+.gemini-ocr-dialog .modal-footer { gap: 10px; flex-wrap: wrap; }
 
 .gemini-scan-form {
     display: grid;
@@ -15,7 +26,6 @@
     margin-bottom: 0;
     min-width: 0;
 }
-.gemini-scan-form ::deep input[type="file"] { width: 100%; max-width: 100%; min-width: 0; }
 .gemini-ocr-dialog .modal-footer .btn { max-width: 100%; min-width: 0; white-space: normal; }
 
 .gemini-selected-file {

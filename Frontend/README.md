@@ -1,5 +1,12 @@
 # Frontend
 
+## OCR chỉ thuộc hồ sơ công văn (14/12/2026)
+
+- Đã bỏ Quét OCR độc lập khỏi sidebar, taskbar Văn thư và liên kết trong Hoạt động ứng dụng. Văn thư có bốn mục trên điện thoại: Tổng quan, Công văn, Tạo mới, Cá nhân.
+- `/documents/ocr-scan` là đường dẫn chuyển tiếp về `/documents`, có hướng dẫn mở công văn rồi chọn Chạy OCR. Không tải model, chọn tệp hoặc gọi OCR tại đường dẫn cũ.
+- `GeminiOcrPanel` chỉ đọc tệp đính kèm từ hồ sơ, chọn model/trang và gửi `POST /api/documents/{id}/ocr-jobs`. Đã bỏ nhánh tải tệp và xuất Word độc lập. Kết quả/tải Word dùng dữ liệu đã lưu của chính hồ sơ; API cloud chỉ chạy từ worker nội bộ.
+- Các mô tả trang OCR độc lập ở phần lịch sử bên dưới không còn áp dụng. Gateway chỉ mở danh sách model và đếm trang của công văn trong nhóm `/api/ocr`; những route xử lý/xuất độc lập cũ bị chặn.
+
 ## Thuật ngữ LLM ngày 16/11/2026
 
 Tên chức năng và API công khai dùng LLM; nhà cung cấp hiện tại vẫn là Google AI Studio. Giao diện Admin dùng `/admin/llm-settings`, API cấu hình dùng `/api/admin/llm-settings`, OCR dùng `/api/ocr/llm/...`. Các route cũ, bảng/key mã hóa, provider JSON, ID model và hàng đợi vẫn tương thích. Chi tiết: [LLM và nhà cung cấp](../tai_lieu/06_thiet_ke_he_thong/LLM_VA_NHA_CUNG_CAP.md). Các mục có ngày bên dưới giữ ngữ cảnh triển khai tại thời điểm ghi.

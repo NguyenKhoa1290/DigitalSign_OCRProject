@@ -191,7 +191,7 @@ public sealed class OcrJobStore(NpgsqlDataSource source)
             WHERE u."Id"=@actor AND u."IsActive" AND NOT d."IsDeleted"
                 AND d."SigningStartedAt" IS NULL AND d."SignedPdfPath" IS NULL
                 AND NOT EXISTS (SELECT 1 FROM "Signatures" s WHERE s."DocId"=d."Id")
-              AND (r."RoleName"='Admin' OR r."RoleName"='Clerk' AND d."Status" IN ('Draft','Rejected')))
+              AND r."RoleName" IN ('Admin','Clerk') AND d."Status" IN ('Draft','Rejected'))
             """,("actor",actor),("doc",document));
         return (bool)(await cmd.ExecuteScalarAsync(token))!;
     }

@@ -18,7 +18,8 @@ async function check(browser, role, width) {
     if (url.pathname === '/api/documents') data = { items: [], page: 1, pageSize: 15, totalCount: 0, totalPages: 0 };
     else if (url.pathname === '/api/documents/aaaaaaaa-0000-0000-0000-000000000001') data = {
       id: 'aaaaaaaa-0000-0000-0000-000000000001', title: 'OCR permission fixture',
-      status: 'Draft', minioPath: '', processes: []
+      status: 'Draft', minioPath: '', processes: [], createdById:'aaaaaaaa-0000-0000-0000-000000000001',
+      docTypeName:role==='Clerk'?'CongVanDen':'CongVanDi'
     };
     else if (url.pathname === '/api/documents/types') data = [];
     else if (url.pathname === '/api/ocr/llm/models') {
@@ -52,29 +53,20 @@ async function check(browser, role, width) {
   await open('/documents/create', 'Tạo mới');
   await page.getByRole('heading', { name: 'Tạo Công văn mới', exact: true }).waitFor();
   await page.goBack(); await page.waitForURL(web + '/documents'); await selected('/documents');
-  if (role === 'Clerk') {
-    await open('/documents/ocr-scan', 'Quét OCR');
-    await page.getByRole('heading', { name: 'Quét OCR và xuất Word', exact: true }).waitFor();
-    assert(modelRequests > 0);
-    await open('/documents', 'Công văn');
-    await page.goBack(); await page.waitForURL(web + '/documents/ocr-scan'); await selected('/documents/ocr-scan');
-  } else {
-    assert.equal(await sidebar.locator('a[href="/documents/ocr-scan"]').count(), 0);
-    assert(!(await bar.getAttribute('routes')).split('|').includes('/documents/ocr-scan'));
-    assert.equal(await bar.locator('[role="tab"]').count(), 4);
-    await page.goto(web + '/documents/ocr-scan');
-    await page.getByRole('heading', { name: 'Không có quyền truy cập', exact: true }).waitFor();
-    assert.equal(modelRequests, 0);
-  }
+  assert.equal(await sidebar.locator('a[href="/documents/ocr-scan"]').count(), 0);
+  assert(!(await bar.getAttribute('routes')).split('|').includes('/documents/ocr-scan'));
+  assert.equal(await bar.locator('[role="tab"]').count(), 4);
+  await page.goto(web + '/documents/ocr-scan');await page.waitForURL(web+'/documents');
+  await page.getByRole('heading',{name:'Danh sách Công văn',exact:true}).waitFor();
+  assert.equal(modelRequests,0);
   await page.goto(web + '/documents/aaaaaaaa-0000-0000-0000-000000000001');
   await page.getByRole('heading', { name: 'OCR permission fixture', exact: true }).waitFor();
   assert.equal(await page.getByRole('button', { name: 'Chạy OCR', exact: true }).count(), role === 'Clerk' ? 1 : 0);
   assert.equal(await page.getByRole('button', { name: 'Sửa thông tin', exact: true }).count(), 1);
   assert.equal(await page.getByRole('button', { name: 'Thay tệp đính kèm', exact: true }).count(), 1);
-  assert.equal(await page.getByRole('button', { name: 'Nộp trình duyệt', exact: true }).count(), 1);
-  await page.getByRole('link', { name: 'Kết quả OCR', exact: true }).click();
-  await page.getByRole('heading', { name: 'Kết quả OCR', exact: true }).waitFor();
-  assert.equal(modelRequests, role === 'Clerk' ? modelRequests : 0);
+  assert.equal(await page.getByRole('button', { name: 'Nộp trình duyệt', exact: true }).count(), role==='Clerk'?0:1);
+  await page.getByRole('button', { name: 'Kết quả OCR', exact: true }).click();
+  assert.equal(modelRequests,0);
   assert.deepEqual(errors, []);
   await context.close();
   console.log(`PASS ${role} ${width}px: unique selection, navigation, Back and OCR visibility/permission`);

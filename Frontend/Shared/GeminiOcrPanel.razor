@@ -1,9 +1,7 @@
 @inject ApiService Api
-@inject IJSRuntime JS
-@implements IAsyncDisposable
 
-<section class="card gemini-scan-card @(_previewUrls.Length > 0 ? "document-preview-card" : "")">
-    <div class="card-header"><span class="card-title">Tạo bản Word có thể chỉnh sửa</span></div>
+<section class="card gemini-scan-card">
+    <div class="card-header"><span class="card-title">Thiết lập OCR</span><span class="ocr-limit">Tối đa 5 trang / lượt</span></div>
     <div class="card-body">
         @if (_loading)
         {
@@ -17,56 +15,20 @@
         else
         {
             <div class="gemini-scan-form">
-                <div class="form-group">
-                    <label class="form-label" for="gemini-model">Model LLM</label>
-                    <select id="gemini-model" class="form-control" @bind="_modelId" disabled="@_working">
-                        @foreach (var model in _models)
-                        {
-                            <option value="@model.Id">@model.DisplayName (@model.Id)</option>
-                        }
-                    </select>
+                <div class="form-group ocr-model-field">
+                    <label id="ocr-model-label" class="form-label" for="gemini-model">Model nhận diện</label>
+                    <CustomSelect Id="gemini-model" AriaLabelledBy="ocr-model-label" Options="ModelOptions" @bind-Value="_modelId" Disabled="_working" MaxOptionsHeight="240" />
+                    <small class="ocr-model-id">@_modelId</small>
                     <small class="form-hint">Nếu model đang quá tải hoặc hết hạn mức, chọn model khác rồi gửi lại.</small>
                 </div>
-                @if (AttachedDocumentId.HasValue)
-                {
-                    <div class="form-group">
-                        <label class="form-label">Tệp đính kèm công văn</label>
-                        <p class="gemini-selected-file">@AttachedFileName</p>
-                        <small class="form-hint">OCR sử dụng chính tệp đã tải lên công văn. Mỗi lượt chọn tối đa 5 trang.</small>
-                        @if (_inspecting) { <p>Đang đọc số trang của tệp đính kèm...</p> }
-                        else if (_totalPages > 0) { <p>Tài liệu có @_totalPages @(_isPdf ? "trang" : "ảnh").</p> }
-                        else { <button class="btn btn-outline" @onclick="InspectAttachment" disabled="@_working">Thử đọc lại tệp</button> }
-                    </div>
-                }
-                else
-                {
                 <div class="form-group">
-                    <label class="form-label" for="ocr-file">Tài liệu đầu vào</label>
-                    <InputFile id="ocr-file" OnChange="SelectFile" accept=".pdf,.png,.jpg,.jpeg,.webp" multiple disabled="@(_working || _inspecting)" />
-                    <small class="form-hint">Một PDF hoặc nhiều ảnh PNG, JPG/JPEG, WEBP; tổng tối đa 25 MB. Chọn tối đa 5 trang/ảnh mỗi lượt OCR.</small>
-                    @foreach (var file in _files)
-                    {
-                        <span class="gemini-selected-file">@file.Name (@($"{file.Size / 1024.0:N0} KB"))</span>
-                    }
-                    @if (_inspecting) { <p>Đang đọc số trang...</p> }
+                    <label class="form-label">Tệp đính kèm công văn</label>
+                    <p class="gemini-selected-file">@AttachedFileName</p>
+                    <small class="form-hint">OCR sử dụng chính tệp đã tải lên công văn. Mỗi lượt chọn tối đa 5 trang.</small>
+                    @if (_inspecting) { <p>Đang đọc số trang của tệp đính kèm...</p> }
+                    else if (_totalPages > 0) { <p>Tài liệu có @_totalPages @(_isPdf ? "trang" : "ảnh").</p> }
+                    else { <button class="btn btn-outline" @onclick="InspectAttachment" disabled="@_working">Thử đọc lại tệp</button> }
                 </div>
-                }
-                @if (_previewUrls.Length > 0 && _totalPages > 0)
-                {
-                    <p>Tổng @_totalPages @(_isPdf ? "trang" : "ảnh"). Bản gốc được giữ đầy đủ.</p>
-                    @if (_isPdf)
-                    {
-                        <iframe class="ocr-pdf-preview" src="@(_previewUrls[0] + "#page=1")" title="Xem trước PDF"></iframe>
-                        <a class="btn btn-outline" href="@_previewUrls[0]" target="_blank" rel="noopener">Mở PDF để xem trước</a>
-                    }
-                    else
-                    {
-                        <div class="ocr-image-previews">
-                            @for (var i = 0; i < _previewUrls.Length; i++)
-                            { <figure><img src="@_previewUrls[i]" alt="Ảnh @(i + 1)" /><figcaption>Ảnh @(i + 1): @_files[i].Name</figcaption></figure> }
-                        </div>
-                    }
-                }
                 <button class="btn btn-primary" @onclick="OpenPageSelection" disabled="@(_working || _inspecting || _totalPages < 1 || string.IsNullOrWhiteSpace(_modelId))">
                     @(_working ? "Đang xử lý tài liệu..." : "Chạy OCR")
                 </button>
@@ -77,7 +39,7 @@
         {
             <div class="alert @(_isError ? "alert-danger" : "alert-success")" role="status">@_message</div>
         }
-        <p class="gemini-scan-note">Tài liệu sẽ được gửi tới Google AI Studio để dựng bố cục. Kết quả là bản nháp cần được Văn thư kiểm tra trước khi sử dụng.</p>
+        <p class="gemini-scan-note">LLM dựng lại nội dung và bố cục từ các trang đã chọn. Hãy kiểm tra bản Word trước khi trình duyệt hoặc ký số.</p>
     </div>
 </section>
 
@@ -85,44 +47,50 @@
 {
     <div class="modal-overlay">
         <div class="modal gemini-ocr-dialog" role="dialog" aria-modal="true" aria-labelledby="ocr-pages-title">
-            <div class="modal-header"><span id="ocr-pages-title" class="modal-title">Chọn trang OCR</span><button class="modal-close" disabled="@_working" @onclick="ClosePageSelection" aria-label="Đóng">×</button></div>
+            <div class="modal-header"><span id="ocr-pages-title" class="modal-title">Chọn model và trang OCR</span><button class="modal-close" disabled="@_working" @onclick="ClosePageSelection" aria-label="Đóng">×</button></div>
             <div class="modal-body">
-                <p>Tài liệu có @_totalPages @(_isPdf ? "trang" : "ảnh"). Tối đa 5 trang/ảnh mỗi lượt, theo thứ tự tài liệu.</p>
+                <div class="ocr-source-summary"><strong>@AttachedFileName</strong><span>@_totalPages @(_isPdf ? "trang" : "ảnh") · Giữ nguyên tệp gốc</span></div>
+                <div class="form-group ocr-model-field">
+                    <label id="ocr-dialog-model-label" class="form-label" for="ocr-dialog-model">Model nhận diện</label>
+                    <CustomSelect Id="ocr-dialog-model" AriaLabelledBy="ocr-dialog-model-label" Options="ModelOptions" @bind-Value="_modelId" Disabled="_working" MaxOptionsHeight="200" />
+                    <small class="ocr-model-id">@_modelId</small>
+                </div>
+                <div class="form-group">
                 <label class="form-label" for="ocr-pages">Các trang cần OCR</label>
                 <input id="ocr-pages" class="form-control" placeholder="Ví dụ: 1-5 hoặc 1, 3, 8-10" @bind="_pageExpression" @bind:event="oninput" disabled="@_working" maxlength="200" />
+                <div class="ocr-page-shortcuts">
+                    <button type="button" class="btn btn-outline btn-sm" disabled="@_working" @onclick='() => _pageExpression = "1"'>Trang đầu</button>
+                    <button type="button" class="btn btn-outline btn-sm" disabled="@_working" @onclick='() => _pageExpression = FirstPages'>@Math.Min(5, _totalPages) trang đầu</button>
+                </div>
                 @if (TrySelectedPages(out var selected, out var selectionError))
-                { <p>Đã chọn @selected.Count/5: @string.Join(", ", selected)</p> }
+                { <p class="ocr-selection-summary" role="status">Đã chọn @selected.Count/5: @string.Join(", ", selected)</p> }
                 else { <p class="alert alert-warning" role="alert">@selectionError</p> }
-                <label class="form-label" for="ocr-dialog-model">Model LLM</label>
-                <select id="ocr-dialog-model" class="form-control" @bind="_modelId" disabled="@_working">
-                    @foreach (var model in _models) { <option value="@model.Id">@model.DisplayName (@model.Id)</option> }
-                </select>
+                <small class="form-hint">Nhập số trang hoặc khoảng trang. Mỗi lượt xử lý tối đa 5 trang, theo thứ tự tài liệu.</small>
+                </div>
+                <p class="form-hint">Bạn có thể rời trang trong lúc xử lý. Công văn chỉ được trình duyệt sau khi OCR kết thúc.</p>
                 @if (_isError && !string.IsNullOrEmpty(_message)) { <div class="alert alert-danger" role="alert">@_message</div> }
             </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" disabled="@_working" @onclick="ClosePageSelection">Quay lại</button>
-                <button class="btn btn-primary" disabled="@(_working || !TrySelectedPages(out _, out _))" @onclick="ExportWord">@(AttachedDocumentId.HasValue ? (_working ? "Đang gửi yêu cầu..." : "Gửi yêu cầu OCR") : (_working ? "Đang xử lý..." : (CaptureResult ? "Chạy và lưu" : "Tạo và tải Word")))</button>
+                <button class="btn btn-primary" disabled="@(_working || !TrySelectedPages(out _, out _))" @onclick="ExportWord">@(_working ? "Đang gửi yêu cầu..." : "Gửi yêu cầu OCR")</button>
             </div>
         </div>
     </div>
 }
 
 @code {
-    [Parameter] public bool CaptureResult { get; set; }
     [Parameter] public Guid? AttachedDocumentId { get; set; }
     [Parameter] public Guid AttachedVersion { get; set; }
     [Parameter] public string? AttachedFileName { get; set; }
-    [Parameter] public EventCallback<GeminiOcrResult> OnRecognized { get; set; }
     [Parameter] public EventCallback<OcrJobDto> OnQueued { get; set; }
     [Parameter] public EventCallback<bool> BusyChanged { get; set; }
-    private const long MaxFileSize = 25 * 1024 * 1024;
     private List<GeminiModelOption> _models = new();
-    private IReadOnlyList<IBrowserFile> _files = Array.Empty<IBrowserFile>();
-    private string[] _previewUrls = Array.Empty<string>();
     private int _totalPages;
     private bool _isPdf, _inspecting, _selecting;
     private string _pageExpression = "";
-    private string? _modelId;
+    private string _modelId = "";
+    private IReadOnlyList<SelectOption> ModelOptions => _models.Select(model => new SelectOption(model.Id, model.DisplayName)).ToList();
+    private string FirstPages => _totalPages <= 1 ? "1" : $"1-{Math.Min(5, _totalPages)}";
     private string? _message;
     private bool _loading = true;
     private bool _working;
@@ -161,42 +129,13 @@
             if (_models.All(model => model.Id != _modelId))
                 _modelId = (_models.FirstOrDefault(model => model.Id.Contains("3.8-flash", StringComparison.OrdinalIgnoreCase))
                     ?? _models.FirstOrDefault(model => model.Id.Contains("flash", StringComparison.OrdinalIgnoreCase))
-                    ?? _models.FirstOrDefault())?.Id;
+                    ?? _models.FirstOrDefault())?.Id ?? "";
         }
         catch
         {
             _models = new();
         }
         finally { _loading = false; }
-    }
-
-    private async Task SelectFile(InputFileChangeEventArgs args)
-    {
-        await ReleasePreviews();
-        _files = Array.Empty<IBrowserFile>(); _totalPages = 0; _selecting = false;
-        _message = null;
-        _inspecting = true;
-        try
-        {
-            var files = args.GetMultipleFiles(100);
-            if (files.Any(f => DocumentFileFormats.GetContentType(f.Name) is null || f.Name.EndsWith(".docx", StringComparison.OrdinalIgnoreCase)))
-                throw new InvalidOperationException("Chỉ hỗ trợ PDF, PNG, JPG/JPEG hoặc WEBP.");
-            if (files.Sum(f => f.Size) > MaxFileSize) throw new InvalidOperationException("Tổng dung lượng vượt quá giới hạn 25 MB.");
-            _isPdf = files.Any(f => f.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase));
-            if (_isPdf && files.Count != 1) throw new InvalidOperationException("Chọn một PDF hoặc nhiều ảnh; không trộn PDF với ảnh.");
-            _files = files;
-            if (_isPdf)
-            {
-                using var response = await Api.UploadInputAsync("api/ocr/input-info", "ocr-file", files[0].Name, maxBytes: MaxFileSize);
-                if (!response.IsSuccessStatusCode) throw new InvalidOperationException(await ReadError(response));
-                using var json = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-                _totalPages = json.RootElement.GetProperty("totalPages").GetInt32();
-            }
-            else _totalPages = files.Count;
-            _previewUrls = await JS.InvokeAsync<string[]>("documentFiles.previewFiles", "ocr-file");
-        }
-        catch (Exception ex) { _files = Array.Empty<IBrowserFile>(); _totalPages = 0; _isError = true; _message = ex is InvalidOperationException ? ex.Message : "Không đọc được tài liệu. Chọn lại tệp (tối đa 100 ảnh)."; }
-        finally { _inspecting = false; }
     }
 
     private void OpenPageSelection() { _pageExpression = "1"; _message = null; _selecting = true; }
@@ -217,25 +156,17 @@
         }
         selected.Sort(); return selected.Count > 0;
     }
-    private async Task ReleasePreviews() { foreach (var url in _previewUrls) await JS.InvokeVoidAsync("documentFiles.releaseUrl", url); _previewUrls = Array.Empty<string>(); }
-    public async ValueTask DisposeAsync() { try { await ReleasePreviews(); } catch (JSDisconnectedException) { } }
-
     private async Task ExportWord()
     {
-        if (_working || (!AttachedDocumentId.HasValue && _files.Count == 0) || string.IsNullOrWhiteSpace(_modelId) || !TrySelectedPages(out var selectedPages, out _)) return;
+        if (_working || !AttachedDocumentId.HasValue || string.IsNullOrWhiteSpace(_modelId) || !TrySelectedPages(out var selectedPages, out _)) return;
 
         _working = true;
         await BusyChanged.InvokeAsync(true);
         _message = null;
         try
         {
-            var action = CaptureResult ? "recognize-upload" : "export-word-upload";
-            using var response = AttachedDocumentId.HasValue
-                ? await Api.PostResponseAsync($"api/documents/{AttachedDocumentId}/ocr-jobs", new
-                    { expectedVersion = AttachedVersion, modelId = _modelId, pages = string.Join(",", selectedPages) })
-                : await Api.UploadInputAsync(
-                $"api/ocr/llm/{action}?model_id={Uri.EscapeDataString(_modelId)}&pages={Uri.EscapeDataString(string.Join(",", selectedPages))}",
-                "ocr-file", _files.Count == 1 ? _files[0].Name : $"{_files.Count} ảnh", "files", MaxFileSize);
+            using var response = await Api.PostResponseAsync($"api/documents/{AttachedDocumentId}/ocr-jobs", new
+                { expectedVersion = AttachedVersion, modelId = _modelId, pages = string.Join(",", selectedPages) });
 
             if (!response.IsSuccessStatusCode)
             {
@@ -244,33 +175,10 @@
                 return;
             }
 
-            if (CaptureResult)
-            {
-                if (AttachedDocumentId.HasValue)
-                {
-                    var accepted = await System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsync<ApiResponse<OcrJobDto>>(response.Content);
-                    var job = accepted?.Data ?? throw new InvalidOperationException("Máy chủ chưa xác nhận tác vụ OCR.");
-                    await OnQueued.InvokeAsync(job);
-                    _isError = false; _selecting = false;
-                    return;
-                }
-                var result = GeminiOcrResult.Parse(await response.Content.ReadAsStringAsync())
-                    ?? throw new InvalidOperationException("LLM chưa trả về nội dung có thể hiển thị.");
-                if (AttachedDocumentId.HasValue && !string.IsNullOrWhiteSpace(AttachedFileName)) result.SourceFileNames = new[] { AttachedFileName };
-                await OnRecognized.InvokeAsync(result);
-                _isError = false; _selecting = false;
-                _message = "Đã nhận diện. Kết quả hiển thị bên dưới công văn.";
-                return;
-            }
-
-            var bytes = await response.Content.ReadAsByteArrayAsync();
-            var url = await JS.InvokeAsync<string>("documentFiles.createDownloadUrl", bytes,
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
-            await JS.InvokeVoidAsync("documentFiles.download", url, "ban-nhap-ocr-llm.docx");
-            await JS.InvokeVoidAsync("documentFiles.releaseUrl", url);
-            _isError = false;
-            _selecting = false;
-            _message = $"Đã tạo Word cho trang/ảnh {string.Join(", ", selectedPages)}. Hãy rà soát nội dung và bố cục trước khi dùng.";
+            var accepted = await System.Net.Http.Json.HttpContentJsonExtensions.ReadFromJsonAsync<ApiResponse<OcrJobDto>>(response.Content);
+            var job = accepted?.Data ?? throw new InvalidOperationException("Máy chủ chưa xác nhận tác vụ OCR.");
+            await OnQueued.InvokeAsync(job);
+            _isError = false; _selecting = false;
         }
         catch (HttpRequestException ex)
         {

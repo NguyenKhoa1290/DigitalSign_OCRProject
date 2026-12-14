@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-14",
+  "scope": "OCR execution only within existing document records",
+  "gateway_authorization_groups_passed": 6,
+  "browser_scenarios": {"legacy_redirect_model_and_pages":4,"navigation":4,"document_ocr_background_and_word":7},
+  "viewports": [1366,390,300],
+  "themes_reviewed": ["light","dark"],
+  "real_cloud_calls_in_tests": 0,
+  "real_document_writes_in_tests": 0,
+  "public_ocr_allowed": ["GET /api/ocr/{llm|gemini}/models","POST /api/ocr/{llm|gemini}/documents/{id}/input-info"],
+  "public_ocr_execution": "POST /api/documents/{id}/ocr-jobs",
+  "word_download": "GET /api/documents/{id}/ocr-word",
+  "gateway_denies_unattached_and_synchronous_processing": true,
+  "deployment_method": "Release publish packaged with cached runtime images"
+}

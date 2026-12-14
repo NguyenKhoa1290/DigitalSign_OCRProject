@@ -2,6 +2,12 @@
 
 Gateway trung tâm của hệ thống HAU DigitalSign OCR. Gateway dùng ASP.NET Core + YARP để định tuyến request đến các service phía sau, validate JWT cho các route cần đăng nhập và kiểm tra blacklist token qua IdentityService.
 
+## OCR gắn hồ sơ công văn (14/12/2026)
+
+Policy `ocrOperator` yêu cầu Admin/Văn thư và chỉ cho phép GET `/api/ocr/{llm|gemini}/models` hoặc POST `/api/ocr/{llm|gemini}/documents/{id}/input-info` với ID hợp lệ. OCR Service tiếp tục kiểm tra quyền/phiên bản của hồ sơ khi đếm trang.
+
+Các route xử lý hoặc tải tệp độc lập, xuất layout công khai, nhận diện đồng bộ và route internal qua Gateway đều bị từ chối (403 với tài khoản đã đăng nhập, 401 nếu chưa đăng nhập), trước khi proxy. Chạy OCR dùng POST `/api/documents/{id}/ocr-jobs`; tải Word dùng GET `/api/documents/{id}/ocr-word`. Worker và Document Service gọi OCR nội bộ bằng service token, không đi qua allowlist public này. Giữ alias Gemini cho hai API chuẩn bị còn được hỗ trợ.
+
 ## Chạy local
 
 Từ root repository:

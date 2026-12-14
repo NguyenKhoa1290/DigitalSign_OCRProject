@@ -121,6 +121,15 @@ public class DocumentRepository : IDocumentRepository
 
     public async Task<Document> UpdateAsync(Document document)
     {
+        // Serialize submission with OCR enqueue, which locks the same document row.
+        // Checking only in the controller leaves a race between the two requests.
+        await using var submission = document.Status == DocumentStatus.PendingDeptReview && _context.Database.IsNpgsql()
+            ? await _context.Database.BeginTransactionAsync() : null;
+        if (submission != null)
+        {
+            await LockAsync(document.Id);
+            await RequireOcrIdleAsync(document.Id);
+        }
         var expectedVersion = document.ConcurrencyVersion;
         document.ConcurrencyVersion = Guid.NewGuid();
         if (document.Status != DocumentStatus.Draft)
@@ -143,6 +152,7 @@ public class DocumentRepository : IDocumentRepository
         _context.Entry(document).Property(d => d.MinioPath).IsModified = false;
         _context.Entry(document).Property(d => d.FileName).IsModified = false;
         await _context.SaveChangesAsync();
+        if (submission != null) await submission.CommitAsync();
         return document;
     }
 
@@ -188,6 +198,18 @@ public class DocumentRepository : IDocumentRepository
         // All services use the same PostgreSQL row lock for deletion, assignment and signing.
         if (_context.Database.IsNpgsql())
             await _context.Database.ExecuteSqlInterpolatedAsync($"SELECT 1 FROM \"Documents\" WHERE \"Id\"={id} FOR UPDATE");
+    }
+
+    private async Task RequireOcrIdleAsync(Guid id)
+    {
+        // OcrJobs is owned and initialized by the API's durable queue store.
+        if (!_context.Database.IsNpgsql()) return;
+        var active = await _context.Database.SqlQuery<int>($"""
+            SELECT count(*)::int AS "Value" FROM "OcrJobs"
+            WHERE "DocumentId"={id} AND "Status" IN ('Queued','Running')
+            """).SingleAsync();
+        if (active > 0)
+            throw new DocumentConflictException("Công văn đang chờ hoặc đang chạy OCR. Vui lòng đợi OCR hoàn tất trước khi nộp trình duyệt.");
     }
 
     public async Task SetDeletedAsync(Guid id, DocumentActor actor, string? reason, bool deleted)
@@ -291,6 +313,7 @@ public class DocumentRepository : IDocumentRepository
             throw new DocumentConflictException("Chỉ trình chỉ đạo công văn đến đang ở trạng thái Nháp.");
         if (expectedVersion == Guid.Empty || expectedVersion != document.ConcurrencyVersion)
             throw new DocumentConflictException("Công văn đã thay đổi. Hãy tải lại trước khi trình chỉ đạo.");
+        await RequireOcrIdleAsync(id);
         if (await _context.SignatureEvidence.AnyAsync(s => s.DocId == id))
             throw new DocumentConflictException("Hồ sơ đang Nháp nhưng đã có bằng chứng ký theo quy trình cũ. Cần đối soát trước khi trình lại.");
         DocumentService.Core.Common.SigningSourcePolicy.RequireReady(document.MinioPath, document.OcrDataRaw);

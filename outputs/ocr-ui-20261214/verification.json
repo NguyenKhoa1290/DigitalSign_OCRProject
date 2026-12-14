@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-14",
+  "changes": ["block submission while OCR is Queued or Running", "serialize submission and enqueue using document row lock", "track OCR for authors and operators", "redesign model and page selection"],
+  "dotnet": {"passed": 59, "skipped": 1, "failed": 0, "isolated_postgres": true, "host_roll_forward": "Major"},
+  "browser_fixture_cases": {"ocr_page_selection": 2, "document_ocr_background": 7, "submission_lock": 4, "submission_permissions": 9},
+  "release_submission_lock_cases": 4,
+  "viewports": [1366, 390, 300],
+  "themes_reviewed": ["light", "dark"],
+  "real_cloud_calls": 0,
+  "real_documents_mutated_by_tests": 0,
+  "deployment": {"frontend": "hau/frontend:local", "document_service": "hau/document-service:local", "method": "Release publish packaged with cached runtime images after cancelling slow SDK download", "running": true},
+  "fixture_containers_removed": ["hau_ocr_submit_test", "hau_ocr_ui_test"]
+}

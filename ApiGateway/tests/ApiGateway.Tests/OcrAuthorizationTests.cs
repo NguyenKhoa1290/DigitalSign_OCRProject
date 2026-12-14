@@ -22,7 +22,7 @@ public class OcrAuthorizationTests
     [InlineData("Manager", 403)]
     [InlineData("BoardOfDirectors", 403)]
     [InlineData(null, 401)]
-    public async Task OcrRoutes_EnforceOperatorPolicyBeforeProxy(string? role, int expectedStatus)
+    public async Task OcrRoutes_AllowOnlyDocumentPreparationBeforeProxy(string? role, int expectedStatus)
     {
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseUrls("http://127.0.0.1:0");
@@ -46,25 +46,39 @@ public class OcrAuthorizationTests
         if (role is not null) client.DefaultRequestHeaders.Add("X-Fixture-Role", role);
         foreach (var (method, path) in new[]
         {
-            (HttpMethod.Post, "/api/ocr/process"),
-            (HttpMethod.Post, "/api/ocr/process-upload"),
-            (HttpMethod.Post, "/api/ocr/export-word-upload"),
             (HttpMethod.Get, "/api/ocr/llm/models"),
-            (HttpMethod.Post, "/api/ocr/llm/export-word-upload"),
-            (HttpMethod.Post, "/api/ocr/llm/recognize-upload"),
-            (HttpMethod.Post, "/api/ocr/llm/export-layout"),
-            (HttpMethod.Post, "/api/ocr/llm/documents/bbbbbbbb-0000-0000-0000-000000000001/input-info"),
-            (HttpMethod.Post, "/api/ocr/llm/documents/bbbbbbbb-0000-0000-0000-000000000001/recognize"),
             (HttpMethod.Get, "/api/ocr/gemini/models"),
-            (HttpMethod.Post, "/api/ocr/gemini/export-word-upload"),
-            (HttpMethod.Post, "/api/ocr/gemini/recognize-upload"),
-            (HttpMethod.Post, "/api/ocr/gemini/export-layout"),
-            (HttpMethod.Post, "/api/ocr/gemini/documents/bbbbbbbb-0000-0000-0000-000000000001/input-info"),
-            (HttpMethod.Post, "/api/ocr/gemini/documents/bbbbbbbb-0000-0000-0000-000000000001/recognize")
+            (HttpMethod.Post, "/api/ocr/llm/documents/bbbbbbbb-0000-0000-0000-000000000001/input-info"),
+            (HttpMethod.Post, "/api/ocr/gemini/documents/bbbbbbbb-0000-0000-0000-000000000001/input-info")
         })
         {
             using var response = await client.SendAsync(new HttpRequestMessage(method, path));
             Assert.Equal((HttpStatusCode)expectedStatus, response.StatusCode);
+        }
+        foreach (var (method, path) in new[]
+        {
+            (HttpMethod.Post, "/api/ocr/process"),
+            (HttpMethod.Post, "/api/ocr/process-upload"),
+            (HttpMethod.Post, "/api/ocr/export-word-upload"),
+            (HttpMethod.Post, "/api/ocr/llm/export-word-upload"),
+            (HttpMethod.Post, "/api/ocr/llm/recognize-upload"),
+            (HttpMethod.Post, "/api/ocr/llm/export-layout"),
+            (HttpMethod.Post, "/api/ocr/llm/documents/bbbbbbbb-0000-0000-0000-000000000001/recognize"),
+            (HttpMethod.Post, "/api/ocr/gemini/export-word-upload"),
+            (HttpMethod.Post, "/api/ocr/gemini/recognize-upload"),
+            (HttpMethod.Post, "/api/ocr/gemini/export-layout"),
+            (HttpMethod.Post, "/api/ocr/gemini/documents/bbbbbbbb-0000-0000-0000-000000000001/recognize"),
+            (HttpMethod.Post, "/api/ocr/input-info"),
+            (HttpMethod.Post, "/api/ocr/llm/models"),
+            (HttpMethod.Get, "/api/ocr/llm/documents/bbbbbbbb-0000-0000-0000-000000000001/input-info"),
+            (HttpMethod.Post, "/api/ocr/llm/documents/not-a-guid/input-info"),
+            (HttpMethod.Post, "/api/ocr/llm/documents/00000000-0000-0000-0000-000000000000/input-info"),
+            (HttpMethod.Post, "/api/ocr/internal/gemini-job"),
+            (HttpMethod.Post, "/api/ocr/internal/export-layout")
+        })
+        {
+            using var response = await client.SendAsync(new HttpRequestMessage(method, path));
+            Assert.Equal(role is null ? HttpStatusCode.Unauthorized : HttpStatusCode.Forbidden, response.StatusCode);
         }
     }
 

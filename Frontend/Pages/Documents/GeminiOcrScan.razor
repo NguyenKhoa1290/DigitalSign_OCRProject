@@ -1,12 +1,15 @@
 @page "/documents/ocr-scan"
-@attribute [Authorize(Roles = "Admin,Clerk")]
+@attribute [Authorize]
+@inject NavigationManager Navigation
+@inject IToastService Toast
 
-<PageTitle>Quét OCR và xuất Word</PageTitle>
-<div class="page-header">
-    <div>
-        <h1 class="page-title">Quét OCR và xuất Word</h1>
-        <p class="page-subtitle">Nhận diện bằng LLM, có PaddleOCR hỗ trợ đối chiếu nội dung.</p>
-    </div>
-    <a href="/documents" class="btn btn-outline">Danh sách công văn</a>
-</div>
-<GeminiOcrPanel />
+<PageTitle>Mở công văn để chạy OCR</PageTitle>
+
+@code {
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (!firstRender) return;
+        Navigation.NavigateTo("/documents", replace: true);
+        Toast.ShowInfo("Mở công văn và chọn Chạy OCR để nhận diện tệp đính kèm.");
+    }
+}

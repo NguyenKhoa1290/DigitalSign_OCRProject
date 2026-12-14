@@ -79,7 +79,7 @@ else
         @if (IsIncoming && _document.Status == "Draft" && (_role == "Clerk" || _isAdmin))
         {
             <button type="button" class="btn btn-primary" @onclick='() => ShowActionModal("incoming-submit")'
-                    disabled="@(_isActionLoading || string.IsNullOrWhiteSpace(_document.MinioPath))">Trình BGH chỉ đạo</button>
+                    disabled="@(_isActionLoading || OcrInProgress || string.IsNullOrWhiteSpace(_document.MinioPath))">Trình BGH chỉ đạo</button>
         }
         @if (IsIncoming && _document.Status == "PendingDirection" && (_role == "BoardOfDirectors" || _isAdmin))
         {
@@ -89,7 +89,7 @@ else
         {
             @if (CanSubmitOutgoing)
             {
-            <button class="btn btn-primary" @onclick='() => ShowActionModal("submit")' disabled="@_isActionLoading">
+            <button class="btn btn-primary" @onclick='() => ShowActionModal("submit")' disabled="@(_isActionLoading || OcrInProgress)">
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                 </svg>
@@ -180,6 +180,11 @@ else
         </button>
         }
     </div>
+
+    @if (OcrInProgress && (CanEdit || CanOperateOcr))
+    {
+        <p class="alert alert-info" role="status">Công văn đang xử lý OCR. Vui lòng đợi hoàn tất trước khi nộp trình duyệt.</p>
+    }
 
     @if (_document.Status == "Published" && (_isAdmin || _role == "Clerk"))
     {
@@ -332,7 +337,7 @@ else
                     var documentId = Id;
                     var expectedVersion = _ocrExpectedVersion;
                     <div id="document-gemini-ocr">
-                        <GeminiOcrPanel @key="operationId" CaptureResult="true"
+                        <GeminiOcrPanel @key="operationId"
                             AttachedDocumentId="documentId" AttachedVersion="expectedVersion" AttachedFileName="@(_document.FileName ?? _document.MinioObjectName)"
                             OnQueued="@(job => OcrQueued(documentId, operationId, job))"
                             BusyChanged="@(busy => SetOcrBusy(documentId, operationId, busy))" />
@@ -570,9 +575,12 @@ else
     private List<DocumentTypeDto> _documentTypes = new();
     private List<AssigneeDto> _assignees = new();
     private bool ContentLocked => _document?.SigningStartedAt != null || !string.IsNullOrWhiteSpace(_document?.SignedPdfPath);
+    private bool OcrInProgress => _ocrJob?.IsActive == true;
+    private bool CanTrackOcr => _document != null && !ContentLocked && !IsWordFile
+        && !string.IsNullOrWhiteSpace(_document.MinioPath) && _document.Status is "Draft" or "Rejected";
     private bool CanEdit => _document != null && !ContentLocked && (IsIncoming ? _document.Status == "Draft" : _document.Status is "Draft" or "Rejected")
         && (_isAdmin || (IsIncoming ? _canReceive : _canDraftOutgoing && _document.CreatedById == _actorId));
-    private bool CanOperateOcr => !ContentLocked && (_isAdmin || _canReceive && _document?.Status is "Draft" or "Rejected");
+    private bool CanOperateOcr => !ContentLocked && (_isAdmin || _canReceive) && _document?.Status is "Draft" or "Rejected";
     private bool CanSubmitOutgoing => !IsIncoming && _document?.Status is "Draft" or "Rejected"
         && (_isAdmin || (_canDraftOutgoing && _document.CreatedById == _actorId));
     private bool _canDraftOutgoing;
@@ -650,7 +658,7 @@ else
         _document = await DocumentService.GetDocumentAsync(Id);
         Realtime.WatchDocument(_document?.Id);
         _geminiResult = GeminiOcrResult.Parse(_document?.OcrDataRaw);
-        _ocrJob = CanOperateOcr && !IsWordFile && !string.IsNullOrWhiteSpace(_document?.MinioPath) ? await DocumentService.GetLatestOcrJobAsync(Id) : null;
+        _ocrJob = CanTrackOcr ? await DocumentService.GetLatestOcrJobAsync(Id) : null;
         _observedOcrState = _ocrJob == null ? "" : $"{_ocrJob.Id}:{_ocrJob.Status}";
         if (IsIncoming && _role == "Manager")
             _actorDepartmentId = (await AdminService.GetUserAsync(_actorId))?.DepartmentId;
@@ -823,6 +831,11 @@ else
 
     private void ShowActionModal(string action)
     {
+        if (action is "submit" or "incoming-submit" && OcrInProgress)
+        {
+            Toast.ShowInfo("Vui lòng đợi OCR hoàn tất trước khi nộp trình duyệt.");
+            return;
+        }
         _currentAction = action;
         _actionComment = "";
         _showActionModal = true;
@@ -832,6 +845,16 @@ else
     private async Task ExecuteAction()
     {
         if (_isActionLoading) return;
+        if (_currentAction is "submit" or "incoming-submit")
+        {
+            await RefreshOcrJob();
+            if (OcrInProgress)
+            {
+                _showActionModal = false;
+                Toast.ShowInfo("Vui lòng đợi OCR hoàn tất trước khi nộp trình duyệt.");
+                return;
+            }
+        }
         _isActionLoading = true;
         if (_currentAction == "incoming-submit" && _document != null)
         {
@@ -843,6 +866,13 @@ else
         if (_currentAction == "receive")
         {
             try { await DocumentService.ReceiveDocumentAsync(Id); Toast.ShowSuccess("Đã tiếp nhận chính thức công văn đến."); }
+            catch (HttpRequestException ex) { Toast.ShowError(ex.Message); }
+            finally { _showActionModal = false; _isActionLoading = false; await LoadDocument(); }
+            return;
+        }
+        if (_currentAction == "submit")
+        {
+            try { await DocumentService.SubmitDocumentAsync(Id, _actionComment); Toast.ShowSuccess("Đã nộp trình duyệt."); }
             catch (HttpRequestException ex) { Toast.ShowError(ex.Message); }
             finally { _showActionModal = false; _isActionLoading = false; await LoadDocument(); }
             return;
@@ -998,7 +1028,7 @@ else
     }
     private void EnsureOcrPolling()
     {
-        if (_disposed || _ocrJob?.IsActive != true || _ocrPollTask is { IsCompleted: false }) return;
+        if (_disposed || !CanTrackOcr || _ocrPollTask is { IsCompleted: false }) return;
         _ocrPollStop?.Dispose(); _ocrPollStop = new();
         _ocrPollTask = PollOcrJob(Id, _ocrPollStop.Token);
     }
@@ -1006,7 +1036,7 @@ else
     {
         try
         {
-            while (!token.IsCancellationRequested && documentId == Id && _ocrJob?.IsActive == true)
+            while (!token.IsCancellationRequested && documentId == Id && CanTrackOcr)
             { await Task.Delay(5000, token); await InvokeAsync(RefreshOcrJob); }
         }
         catch (OperationCanceledException) { }

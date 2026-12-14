@@ -111,7 +111,11 @@ public class DocumentService
         });
 
     public async Task<bool> SubmitDocumentAsync(Guid id, string? comment = null)
-    { try { using var response = await _api.PostResponseAsync($"api/documents/{id}/submit", new { comment }); return response.IsSuccessStatusCode; } catch { return false; } }
+    {
+        using var response = await _api.PostResponseAsync($"api/documents/{id}/submit", new { comment });
+        await EnsureDocumentActionAsync(response);
+        return true;
+    }
 
     public async Task<bool> DeptSignDocumentAsync(Guid id, string? comment = null)
     { try { await _api.PostAsync<object>($"api/documents/{id}/dept-sign", new { comment }); return true; } catch { return false; } }

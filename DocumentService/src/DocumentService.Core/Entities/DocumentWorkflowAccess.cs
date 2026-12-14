@@ -8,5 +8,5 @@ public static class DocumentWorkflowAccess
             : actor.Roles.Contains("Specialist") && createdBy.HasValue && createdBy == actor.UserId);
 
     public static bool CanOcr(string? status, DocumentActor actor) =>
-        actor.IsAdmin || actor.Roles.Contains("Clerk") && status is "Draft" or "Rejected";
+        (actor.IsAdmin || actor.Roles.Contains("Clerk")) && status is "Draft" or "Rejected";
 }

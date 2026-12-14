@@ -1,0 +1,2 @@
+FROM hau/api-gateway:before-document-only-20261214
+COPY outputs/document-only-ocr-20261214/gateway-publish/ /app/

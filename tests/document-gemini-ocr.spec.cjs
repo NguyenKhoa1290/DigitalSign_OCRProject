@@ -56,6 +56,7 @@ async function run(browser,width,{fail=false,role='Clerk',missing=false,stay=fal
    await page.locator('#ocr-pages').fill('2,6');await page.getByRole('button',{name:'Gửi yêu cầu OCR',exact:true}).click();
    await page.getByText('Đã xếp hàng OCR.',{exact:false}).waitFor();
    assert.equal(queued,1);assert(await runButton.isDisabled());
+   if(docTypeName==='CongVanDen') assert(await page.getByRole('button',{name:'Trình BGH chỉ đạo',exact:true}).isDisabled());
    if(docTypeName==='CongVanDen'){
    assert(await page.getByRole('button',{name:'Sửa thông tin',exact:true}).isEnabled());
    assert(await page.getByRole('button',{name:'Thay tệp đính kèm',exact:true}).isEnabled());

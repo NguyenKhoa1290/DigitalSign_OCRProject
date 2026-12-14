@@ -1,0 +1,2 @@
+FROM hau/document-service:before-ocr-lock-20261214
+COPY outputs/ocr-ui-20261214/document-publish/ /app/

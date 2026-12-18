@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DocumentService.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+39be7897c82a27d72615a6a8b8b540e4a4889ded")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6fb03019fc1537d088903903296e8b80c9d38bd")]
 [assembly: System.Reflection.AssemblyProductAttribute("DocumentService.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DocumentService.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

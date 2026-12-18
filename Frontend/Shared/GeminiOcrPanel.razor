@@ -18,13 +18,10 @@
                 <div class="form-group ocr-model-field">
                     <label id="ocr-model-label" class="form-label" for="gemini-model">Model nhận diện</label>
                     <CustomSelect Id="gemini-model" AriaLabelledBy="ocr-model-label" Options="ModelOptions" @bind-Value="_modelId" Disabled="_working" MaxOptionsHeight="240" />
-                    <small class="ocr-model-id">@_modelId</small>
-                    <small class="form-hint">Nếu model đang quá tải hoặc hết hạn mức, chọn model khác rồi gửi lại.</small>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Tệp đính kèm công văn</label>
                     <p class="gemini-selected-file">@AttachedFileName</p>
-                    <small class="form-hint">OCR sử dụng chính tệp đã tải lên công văn. Mỗi lượt chọn tối đa 5 trang.</small>
                     @if (_inspecting) { <p>Đang đọc số trang của tệp đính kèm...</p> }
                     else if (_totalPages > 0) { <p>Tài liệu có @_totalPages @(_isPdf ? "trang" : "ảnh").</p> }
                     else { <button class="btn btn-outline" @onclick="InspectAttachment" disabled="@_working">Thử đọc lại tệp</button> }
@@ -39,7 +36,6 @@
         {
             <div class="alert @(_isError ? "alert-danger" : "alert-success")" role="status">@_message</div>
         }
-        <p class="gemini-scan-note">LLM dựng lại nội dung và bố cục từ các trang đã chọn. Hãy kiểm tra bản Word trước khi trình duyệt hoặc ký số.</p>
     </div>
 </section>
 
@@ -49,11 +45,10 @@
         <div class="modal gemini-ocr-dialog" role="dialog" aria-modal="true" aria-labelledby="ocr-pages-title">
             <div class="modal-header"><span id="ocr-pages-title" class="modal-title">Chọn model và trang OCR</span><button class="modal-close" disabled="@_working" @onclick="ClosePageSelection" aria-label="Đóng">×</button></div>
             <div class="modal-body">
-                <div class="ocr-source-summary"><strong>@AttachedFileName</strong><span>@_totalPages @(_isPdf ? "trang" : "ảnh") · Giữ nguyên tệp gốc</span></div>
+                <div class="ocr-source-summary"><strong>@AttachedFileName</strong><span>@_totalPages @(_isPdf ? "trang" : "ảnh")</span></div>
                 <div class="form-group ocr-model-field">
                     <label id="ocr-dialog-model-label" class="form-label" for="ocr-dialog-model">Model nhận diện</label>
                     <CustomSelect Id="ocr-dialog-model" AriaLabelledBy="ocr-dialog-model-label" Options="ModelOptions" @bind-Value="_modelId" Disabled="_working" MaxOptionsHeight="200" />
-                    <small class="ocr-model-id">@_modelId</small>
                 </div>
                 <div class="form-group">
                 <label class="form-label" for="ocr-pages">Các trang cần OCR</label>
@@ -65,9 +60,7 @@
                 @if (TrySelectedPages(out var selected, out var selectionError))
                 { <p class="ocr-selection-summary" role="status">Đã chọn @selected.Count/5: @string.Join(", ", selected)</p> }
                 else { <p class="alert alert-warning" role="alert">@selectionError</p> }
-                <small class="form-hint">Nhập số trang hoặc khoảng trang. Mỗi lượt xử lý tối đa 5 trang, theo thứ tự tài liệu.</small>
                 </div>
-                <p class="form-hint">Bạn có thể rời trang trong lúc xử lý. Công văn chỉ được trình duyệt sau khi OCR kết thúc.</p>
                 @if (_isError && !string.IsNullOrEmpty(_message)) { <div class="alert alert-danger" role="alert">@_message</div> }
             </div>
             <div class="modal-footer">

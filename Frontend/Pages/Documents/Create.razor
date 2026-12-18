@@ -12,7 +12,7 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">Tạo Công văn mới</h1>
-        <p class="page-subtitle">Điền thông tin và đính kèm PDF, Word hoặc ảnh công văn</p>
+
     </div>
     <div class="page-actions">
         <a href="/documents" class="btn btn-outline">
@@ -41,12 +41,12 @@
 
                 <div class="create-form-grid">
                     <div class="form-group">
-                        <label class="form-label">Số hiệu văn bản (có thể bổ sung sau)</label>
+                        <label class="form-label">Số hiệu văn bản</label>
                         <input type="text" class="form-control" placeholder="VD: 01/2024/QĐ-HAU"
                                @bind="_model.DocumentNumber" @bind:event="oninput" />
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Ngày ban hành (có thể bổ sung sau)</label>
+                        <label class="form-label">Ngày ban hành</label>
                         <input type="date" class="form-control"
                                @bind="_issuedDate" />
                     </div>
@@ -102,7 +102,7 @@
                     }
                     else
                     {
-                        <span>Chọn PDF, Word hoặc ảnh để đính kèm công văn.</span>
+                        <span>Chưa chọn tệp</span>
                     }
                 </div>
                 <button type="button" class="btn btn-primary pdf-picker-button"
@@ -112,7 +112,7 @@
                     </svg>
                     @(_selectedFile == null ? "Chọn file" : "Đổi file")
                 </button>
-                <div class="file-upload-hint">PDF, Word (.docx), PNG, JPG/JPEG hoặc WEBP (tối đa 50 MB). OCR chỉ nhận PDF/ảnh, tối đa 5 trang mỗi lượt. Word cần xuất PDF trước khi ký số. Tệp tải lên sẽ thay thế tệp hiện tại.</div>
+                <div class="file-upload-hint">PDF, DOCX, PNG, JPG/JPEG, WEBP · Tối đa 50 MB</div>
             </div>
             <div class="file-input-wrapper" hidden>
                 <InputFile id="fileInput" OnChange="OnFileSelected" accept="@DocumentFileFormats.Accept" disabled="@_isSubmitting" />
@@ -132,7 +132,6 @@
                 <div class="selected-image-preview">
                     <p class="form-label">Xem trước ảnh</p>
                     <img src="@_imagePreviewUrl" alt="@_selectedFile?.Name" />
-                    <p class="form-hint">Ảnh sẽ được lưu khi tạo công văn và tải tệp thành công.</p>
                 </div>
             }
         </div>

@@ -1,0 +1,15 @@
+{
+  "change": "Document attachment action uses upload label without a source and replace label when a source exists",
+  "frontend_release_publish": "passed",
+  "browser_fixture_scenarios_passed": {
+    "document_submit_permissions": 9,
+    "sidebar_navigation": 4,
+    "file_replacement_and_download_name": 2
+  },
+  "viewports": [1366, 300],
+  "real_document_or_storage_writes_in_tests": 0,
+  "fixture_correction": "Filename test supplied CongVanDen so its Clerk actor has current upload permission",
+  "frontend_container_updated": true,
+  "frontend_http_status": 200,
+  "application_workflow_changed": false
+}

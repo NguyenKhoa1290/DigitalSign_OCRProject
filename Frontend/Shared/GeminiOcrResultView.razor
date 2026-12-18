@@ -25,19 +25,16 @@
         @if (Result != null)
         {
             <p class="form-hint">Trang/ảnh @string.Join(", ", Result.SelectedPages) · @VietnamTime.Format(Result.CreatedAt)</p>
-            <p class="form-hint">Bản nháp cần đối chiếu với bản gốc trước khi sử dụng.</p>
             @if (!string.IsNullOrWhiteSpace(SaveError)) { <div class="alert alert-warning" role="alert">Kết quả chưa được lưu. @SaveError Bạn vẫn có thể tải Word để giữ kết quả này.</div> }
             @if (Edited != null)
             {
                 <div class="ocr-edited-summary" role="status">
                     <strong>Đã chỉnh sửa bởi @(Edited.EditorRole == "Admin" ? "Quản trị viên" : "Văn thư") @Edited.EditedByName</strong>
                     <p>@Edited.FileName · Lần @Edited.Revision · @VietnamTime.Format(Edited.EditedAt)</p>
-                    <p>Bản Word chỉnh sửa được lưu riêng để đối chiếu với tệp gốc.</p>
                 </div>
             }
             <details class="ocr-original-result" open="@(Edited == null)">
             <summary class="btn btn-outline btn-sm"><svg class="ocr-content-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7" /></svg>Nội dung</summary>
-            @if (Edited != null) { <p class="form-hint">Nội dung OCR tự động để đối chiếu với bản Word đã chỉnh sửa.</p> }
             <article class="ocr-document" aria-label="Nội dung">
                 @foreach (var block in Result.Layout.GetProperty("blocks").EnumerateArray()) { <GeminiLayoutBlock Block="block" /> }
             </article>
@@ -47,8 +44,8 @@
             }
             </details>
         }
-        else if (IsProcessing) { <p>Kết quả sẽ hiển thị sau khi OCR hoàn tất. Bạn có thể tiếp tục thao tác hoặc rời trang.</p> }
-        else { <p>Chưa có kết quả OCR. Văn thư hoặc Admin chọn Chạy OCR để nhận diện tài liệu.</p> }
+        else if (IsProcessing) { <p>Đang xử lý OCR...</p> }
+        else { <p>Chưa có kết quả OCR.</p> }
         @if (_error != null) { <div class="alert alert-danger" role="alert">@_error</div> }
     </div>
 </section>

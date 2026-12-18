@@ -6,6 +6,11 @@
 }
 
 :root {
+    --font-size-body: 15px;
+    --font-size-control: 16px;
+    --text-line-height: 1.6;
+    --text-letter-spacing: 0.015em;
+    --text-word-spacing: 0.04em;
     --color-sidebar: #12466d;
     --color-sidebar-hover: #1c5b88;
     --color-sidebar-active: #0093dd;
@@ -46,7 +51,12 @@
 
 html, body {
     font-family: var(--font);
-    font-size: 14px;
+    font-size: var(--font-size-body);
+    line-height: var(--text-line-height);
+    letter-spacing: var(--text-letter-spacing);
+    word-spacing: var(--text-word-spacing);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     color: var(--color-text-primary);
     background: var(--color-bg);
     height: 100%;
@@ -60,6 +70,8 @@ input,
 select,
 textarea {
     font-family: var(--font);
+    letter-spacing: inherit;
+    word-spacing: inherit;
 }
 
 #app { height: 100%; }
@@ -1022,7 +1034,7 @@ body {
 
 .page-title {
     color: #0d3654;
-    letter-spacing: -0.45px;
+    letter-spacing: 0.01em;
 }
 
 .page-subtitle { color: #4d6d83; }

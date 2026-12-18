@@ -1,0 +1,26 @@
+{
+  "scope": "Reduce redundant interface explanations and standardize CSS typography across viewport widths and pixel densities",
+  "release_publish": "passed",
+  "browser_fixture_scenarios_passed": {
+    "readability_and_pixel_density": 10,
+    "attached_ocr_model_and_page_selection": 4,
+    "mobile_taskbar_theme_and_keyboard": 5
+  },
+  "browser": "Chromium",
+  "viewports": [1366, 1024, 768, 390, 300],
+  "device_scale_factors": [1, 3],
+  "themes": ["light", "dark"],
+  "body_font_css_px": 15,
+  "form_control_font_css_px": 16,
+  "button_font_css_px": 14,
+  "body_line_height": 1.6,
+  "browser_zoom_disabled": false,
+  "physical_device_dpi_modified": false,
+  "fixture_writes_to_real_data": 0,
+  "real_llm_calls": 0,
+  "touch_issue_found_and_fixed": "Touch pointer capture could suppress compatibility click; commit completed touch once and ignore duplicate native click. Touch/Space/Enter each save once in final tests.",
+  "workflow_or_schema_changes": false,
+  "deployment": "Frontend only; Release publish packaged in cached nginx runtime",
+  "previous_frontend_image": "hau/frontend:before-ui-readability",
+  "evidence": ["screenshots/metrics.json", "screenshots", "taskbar"]
+}

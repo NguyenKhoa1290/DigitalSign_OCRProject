@@ -5,9 +5,8 @@
 .gemini-scan-card .card-header { gap: 12px; flex-wrap: wrap; }
 .ocr-limit { font-size: 12px; color: var(--color-text-secondary); }
 .ocr-model-field { position: relative; min-width: 0; }
-.ocr-model-id { display: block; margin-top: 6px; color: var(--color-text-secondary); overflow-wrap: anywhere; font-size: 12px; }
 .gemini-ocr-dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
-.gemini-ocr-dialog .modal-body { overflow-y: auto; display: grid; gap: 20px; }
+.gemini-ocr-dialog .modal-body { overflow-y: auto; display: grid; align-content: start; gap: 20px; }
 .gemini-ocr-dialog .form-group { margin: 0; min-width: 0; }
 .gemini-ocr-dialog .modal-header { align-items: center; gap: 12px; }
 .gemini-ocr-dialog .modal-title { min-width: 0; }
@@ -33,11 +32,6 @@
     margin-top: 8px;
     color: var(--color-text-secondary);
     overflow-wrap: anywhere;
-}
-
-.gemini-scan-note {
-    margin: 20px 0 0;
-    color: var(--color-text-secondary);
 }
 
 .gemini-scan-form button {

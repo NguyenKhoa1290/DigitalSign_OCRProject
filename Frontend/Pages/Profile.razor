@@ -8,7 +8,7 @@
 
 <PageTitle>Trang cá nhân - HAU</PageTitle>
 
-<div class="page-header"><div><h1 class="page-title">Trang cá nhân</h1><p class="page-subtitle">Cập nhật thông tin liên hệ và quản lý phiên đăng nhập.</p></div></div>
+<div class="page-header"><div><h1 class="page-title">Trang cá nhân</h1></div></div>
 
 @if (_isLoading)
 {
@@ -25,11 +25,10 @@ else
             <div class="profile-theme-setting">
                 <div class="profile-theme-description">
                     <label id="profile-theme-label" for="profile-dark-mode">Chế độ tối <span class="theme-preview-badge">Thử nghiệm</span></label>
-                    <p id="profile-theme-hint">Tự động lưu theo tài khoản, áp dụng khi đăng nhập trên trình duyệt hoặc thiết bị khác.</p>
                 </div>
                 <button id="profile-dark-mode" type="button" class="theme-switch" role="switch"
                         aria-checked="@(_darkMode ? "true" : "false")" aria-labelledby="profile-theme-label"
-                        aria-describedby="profile-theme-hint" disabled="@(!_themeReady || _themeBusy)" @onclick="ToggleTheme">
+                        disabled="@(!_themeReady || _themeBusy)" @onclick="ToggleTheme">
                     <span class="theme-switch-track" aria-hidden="true"></span>
                     <glass-surface class="theme-switch-thumb" radius="999" aria-hidden="true"></glass-surface>
                 </button>

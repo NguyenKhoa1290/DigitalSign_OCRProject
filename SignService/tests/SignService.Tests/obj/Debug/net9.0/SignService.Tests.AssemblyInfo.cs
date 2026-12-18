@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SignService.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+833dc1446b75c4e259c363480475aa86fdad710f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+004efb666ea309424b3d7bb2fffac51feb63ace2")]
 [assembly: System.Reflection.AssemblyProductAttribute("SignService.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SignService.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

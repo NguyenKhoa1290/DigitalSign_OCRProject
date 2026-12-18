@@ -100,7 +100,7 @@ else
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
-                Thay tệp đính kèm
+                @(string.IsNullOrWhiteSpace(_document.MinioPath) ? "Tải lên tệp đính kèm" : "Thay tệp đính kèm")
             </button>
             <div class="hidden-file-input" hidden>
                 <InputFile id="documentPdfInput" OnChange="OnFileUpload" accept="@DocumentFileFormats.Accept" disabled="@_isActionLoading" />
@@ -208,10 +208,6 @@ else
         </section>
     }
 
-    @if (IsIncoming && _document.Status == "Draft" && _role == "Clerk" && _document.MinioPath?.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) != true)
-    {
-        <p class="form-hint">PDF ký trực tiếp; Word hoặc nội dung OCR của ảnh được chuyển sang PDF trước khi ký.</p>
-    }
     @if (IsIncoming && _document.Status is "PendingDeptReview" or "DeptSigned" or "PendingDirectorSign" or "DirectorSigned" or "Published" or "Rejected")
     {
         <p class="alert alert-warning" role="status">Hồ sơ công văn đến này đang có trạng thái của quy trình cũ. Cần đối soát trước khi chuyển sang quy trình mới.</p>
@@ -290,7 +286,6 @@ else
                         @if (IsWordFile)
                         {
                             <p>@_document.FileName</p>
-                            <p class="form-hint">Đây là văn bản hoàn chỉnh, không cần OCR. Hệ thống tự chuyển sang PDF trước khi ký và khóa sửa bản đã ký.</p>
                         }
                         else if (IsImageFile)
                         {
@@ -322,7 +317,6 @@ else
                         <p>Chưa có tệp đính kèm được lưu cho công văn này.</p>
                         @if (CanEdit)
                         {
-                            <p class="form-hint">Chọn ảnh hoặc PDF để xem trước và tải lên.</p>
                             <button class="btn btn-outline" disabled="@_isActionLoading" @onclick="ChoosePdf">Chọn tệp đính kèm</button>
                         }
                     </div>
@@ -476,7 +470,6 @@ else
                 <div class="form-group">
                     <label class="form-label" for="assign-comment">Ý kiến phân công (bắt buộc)</label>
                     <textarea id="assign-comment" class="form-control" rows="3" maxlength="1000" @bind="_assignComment" disabled="@_isActionLoading"></textarea>
-                    <p class="form-hint">Ký số ý kiến phân công trên bản PDF đã có chữ ký chỉ đạo của Ban Giám hiệu.</p>
                 </div>
             </div>
             <div class="modal-footer">
@@ -498,7 +491,6 @@ else
                     <CustomSelect Id="incoming-department" AriaLabel="Đơn vị xử lý" Options="DirectionDepartmentOptions" @bind-Value="_directionDepartmentId" Disabled="@_isActionLoading" MaxOptionsHeight="180" /></div>
                 <div class="form-group"><label class="form-label" for="incoming-comment">Ý kiến chỉ đạo (bắt buộc)</label>
                     <textarea id="incoming-comment" class="form-control" rows="4" maxlength="1000" @bind="_directionComment" disabled="@_isActionLoading"></textarea></div>
-                <p class="form-hint">Chữ ký số ghi nhận ý kiến chỉ đạo và đơn vị nhận. Chỉ chuyển đơn vị sau khi ký thành công.</p>
             </div>
             <div class="modal-footer"><button type="button" class="btn btn-outline" disabled="@_isActionLoading" @onclick="() => _showDirectionModal = false">Hủy</button>
                 <button type="button" class="btn btn-primary" disabled="@_isActionLoading" @onclick="SaveDirection">@(_isActionLoading ? "Đang ký..." : "Ký và chuyển đơn vị")</button></div>

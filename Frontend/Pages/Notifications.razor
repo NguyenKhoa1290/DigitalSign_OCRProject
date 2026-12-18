@@ -7,7 +7,7 @@
 
 <PageTitle>Trung tâm thông báo - HAU Công văn</PageTitle>
 <div class="page-header notification-header">
-    <div><h1 class="page-title">Trung tâm thông báo</h1><p class="page-subtitle">Thông báo của bạn · @(Realtime.Connected ? "Đang nhận thông báo realtime" : "Đang kết nối lại thông báo realtime")</p></div>
+    <div><h1 class="page-title">Trung tâm thông báo</h1>@if (!Realtime.Connected) { <p class="page-subtitle" role="status">Đang kết nối lại...</p> }</div>
     <a href="/" class="btn btn-outline">Quay lại Dashboard</a>
 </div>
 <div class="card notification-controls"><div class="card-body">

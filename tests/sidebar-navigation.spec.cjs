@@ -63,7 +63,7 @@ async function check(browser, role, width) {
   await page.getByRole('heading', { name: 'OCR permission fixture', exact: true }).waitFor();
   assert.equal(await page.getByRole('button', { name: 'Chạy OCR', exact: true }).count(), role === 'Clerk' ? 1 : 0);
   assert.equal(await page.getByRole('button', { name: 'Sửa thông tin', exact: true }).count(), 1);
-  assert.equal(await page.getByRole('button', { name: 'Thay tệp đính kèm', exact: true }).count(), 1);
+  assert.equal(await page.getByRole('button', { name: 'Tải lên tệp đính kèm', exact: true }).count(), 1);
   assert.equal(await page.getByRole('button', { name: 'Nộp trình duyệt', exact: true }).count(), role==='Clerk'?0:1);
   await page.getByRole('button', { name: 'Kết quả OCR', exact: true }).click();
   assert.equal(modelRequests,0);

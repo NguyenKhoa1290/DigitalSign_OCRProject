@@ -1,0 +1,112 @@
+[
+  {
+    "width": 1366,
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 1366,
+    "deviceScaleFactor": 3,
+    "theme": "dark",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 1024,
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 1024,
+    "deviceScaleFactor": 3,
+    "theme": "dark",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 768,
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 768,
+    "deviceScaleFactor": 3,
+    "theme": "dark",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 390,
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 390,
+    "deviceScaleFactor": 3,
+    "theme": "dark",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 300,
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  },
+  {
+    "width": 300,
+    "deviceScaleFactor": 3,
+    "theme": "dark",
+    "bodyFont": "15px",
+    "controlFont": "16px",
+    "buttonFont": "14px",
+    "letterSpacing": "0.225px",
+    "lineRatio": 1.6,
+    "scale": 1
+  }
+]

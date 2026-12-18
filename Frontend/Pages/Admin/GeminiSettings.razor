@@ -9,7 +9,7 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">Cấu hình LLM</h1>
-        <p class="page-subtitle">Quản lý API key LLM dùng cho chức năng dựng Word từ bản quét. Nhà cung cấp hiện tại: Google AI Studio.</p>
+
     </div>
     <a href="/" class="btn btn-outline">Quay lại Dashboard</a>
 </div>
@@ -36,7 +36,6 @@
                 else
                 {
                     <strong>Chưa có API key</strong>
-                    <span>Nhập khóa để Văn thư có thể chọn model LLM khi xử lý bản quét.</span>
                 }
             </div>
 
@@ -45,7 +44,6 @@
                 <input id="gemini-api-key" class="form-control" type="password" autocomplete="new-password"
                        placeholder="@( _status?.Configured == true ? "Để trống nếu không muốn thay khóa" : "Nhập API key từ Google AI Studio")"
                        @bind="_apiKey" @bind:event="oninput" />
-                <small class="form-hint">Khóa được kiểm tra với Google trước khi lưu. Giao diện chỉ hiển thị trạng thái và một phần cuối của khóa.</small>
             </div>
 
             @if (!string.IsNullOrWhiteSpace(_message))

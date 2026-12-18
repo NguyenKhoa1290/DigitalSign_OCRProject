@@ -15,7 +15,7 @@ async function check(browser, width) {
     if (location.protocol === 'http:' || location.protocol === 'https:') localStorage.setItem('auth_token', token);
   }, token);
   let uploads = 0;
-  let document = { id, title: 'Filename fixture', status: 'Draft', statusDisplay: 'Nháp',
+  let document = { id, title: 'Filename fixture', status: 'Draft', statusDisplay: 'Nháp', docTypeName: 'CongVanDen',
     minioPath: 'documents/legacy.pdf', fileName: null, processes: [] };
   await context.route('**/api/**', async route => {
     if (new URL(route.request().url()).pathname === "/api/notifications/stream") return route.fulfill({ contentType: "text/event-stream", body: 'data: {"unreadCount":0}\n\n' });

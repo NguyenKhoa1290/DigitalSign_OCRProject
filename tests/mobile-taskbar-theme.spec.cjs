@@ -17,10 +17,11 @@ async function run(browser, width, theme, fallback = false) {
         }
     }, {id, token, theme, fallback});
     const user = { id, username:'taskbar-fixture', fullName:'Taskbar fixture', roles:['Admin'], role:'Admin', isActive:true, theme };
-    const unexpected = [], errors = [];
+    const unexpected = [], errors = []; let themeSaves = 0;
     await context.route('**/api/**', async route => {
         const req = route.request(), p = new URL(req.url()).pathname;
         if(req.method()==='PUT' && p==='/api/users/me/theme') {
+            themeSaves++;
             user.theme=req.postDataJSON().Theme;
             return route.fulfill({json:{success:true,data:{theme:user.theme}}});
         }
@@ -68,16 +69,25 @@ async function run(browser, width, theme, fallback = false) {
         await swipe(4); await selected('/profile');
         const toggle=page.getByRole('switch');
         await page.waitForFunction(()=>document.getElementById('profile-dark-mode')?.disabled===false);
+        await toggle.evaluate(button=>{window.switchEvents=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture','click'])button.addEventListener(type,event=>window.switchEvents.push({type:event.type,detail:event.detail,x:event.clientX,y:event.clientY,checked:button.getAttribute('aria-checked'),disabled:button.disabled}),{capture:true});});
         await toggle.tap();
         const next=theme==='dark'?'light':'dark';
         await page.waitForFunction(next=>document.documentElement.dataset.theme===next && document.querySelector('flight-taskbar').dataset.dark===String(next==='dark'),next);
+        await toggle.press('Space');
+        await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
+        await toggle.press('Enter');
+        await page.waitForFunction(next=>document.documentElement.dataset.theme===next,next);
         await swipe(1); await selected('/documents');
         await page.goBack({waitUntil:'domcontentloaded'}); await selected('/profile');
         await swipe(2); await selected('/admin/organization');
-        assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
+        assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);assert.equal(themeSaves,3,'Each touch or keyboard activation must save exactly once');
         if(process.env.HAU_TEST_ARTIFACTS){fs.mkdirSync(process.env.HAU_TEST_ARTIFACTS,{recursive:true});await page.screenshot({path:path.join(process.env.HAU_TEST_ARTIFACTS,`taskbar-${width}-${theme}-${fallback?'css':'webgl'}.png`)});}
         console.log(`PASS ${width}px ${theme} ${fallback?'CSS':'WebGL'}: native swipe, tap, theme switch, Back, SPA routes`);
     } catch(error) {
+        console.error({errors,unexpected,user});
+        console.error(await page.evaluate(()=>window.switchEvents));
+        console.error(await page.locator('#profile-dark-mode').evaluate(b=>({checked:b.getAttribute('aria-checked'),disabled:b.disabled,rect:JSON.stringify(b.getBoundingClientRect()),atPoint:document.elementFromPoint(b.getBoundingClientRect().x+b.offsetWidth/2,b.getBoundingClientRect().y+b.offsetHeight/2)?.outerHTML})).catch(()=>null));
+        if(process.env.HAU_TEST_ARTIFACTS){fs.mkdirSync(process.env.HAU_TEST_ARTIFACTS,{recursive:true});await page.screenshot({path:path.join(process.env.HAU_TEST_ARTIFACTS,`failure-${width}-${theme}-${fallback}.png`)});}
         console.error(await bar.evaluate(b=>({url:location.pathname,index:b.selectedIndex,theme:b.dataset.dark,renderer:b.dataset.renderer})).catch(()=>null));
         throw error;
     } finally {await context.close();}
@@ -85,7 +95,8 @@ async function run(browser, width, theme, fallback = false) {
 (async()=>{
     const browser=await chromium.launch({headless:true,executablePath:process.env.HAU_TEST_CHROMIUM});
     try{
-        if(process.env.HAU_TEST_SMOKE) await run(browser,390,'dark');
+        if(process.env.HAU_TEST_FALLBACK) await run(browser,390,'dark',true);
+        else if(process.env.HAU_TEST_SMOKE) await run(browser,390,'dark');
         else {
             for(const width of [390,300])for(const theme of ['dark','light'])await run(browser,width,theme);
             await run(browser,390,'dark',true);

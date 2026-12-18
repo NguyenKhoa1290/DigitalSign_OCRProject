@@ -31,8 +31,10 @@ function bind(button) {
         if (!pointer || pointer.id !== event.pointerId) return;
         const previous = pointer; pointer = null;
         if (button.hasPointerCapture(previous.id)) button.releasePointerCapture(previous.id);
-        const target = cancelled ? previous.start : value.target >= .5;
-        if (previous.moved || cancelled) {
+        const target = cancelled ? previous.start : previous.moved ? value.target >= .5 : !previous.start;
+        // Touch pointer capture can suppress the browser's compatibility click.
+        // Commit a completed touch here and ignore any later native click.
+        if (previous.moved || cancelled || event.pointerType === 'touch') {
             ignorePointerClick = true;
             if (!cancelled && !button.disabled && target !== checked()) button.click();
             value.target = target ? 1 : 0;

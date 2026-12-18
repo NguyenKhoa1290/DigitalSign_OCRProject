@@ -8,7 +8,7 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">Chứng thư số</h1>
-        <p class="page-subtitle">Cấp và quản lý chứng thư số cho người dùng</p>
+
     </div>
     <div class="page-actions">
         <button class="btn btn-primary" @onclick="ShowIssueModal">
@@ -219,7 +219,6 @@ else
                                       MaxOptionsHeight="200"
                                       Disabled="@(_isLoadingDepartments || string.IsNullOrEmpty(_issueUnitId) || SubUnitOptions.Count <= 1)" />
                     </div>
-                    <div class="form-hint">Các ô sau phụ thuộc ô trước. Hệ thống tìm trong đơn vị cụ thể nhất đã chọn và toàn bộ đơn vị trực thuộc.</div>
                 </div>
                 <div class="form-group">
                     <label class="form-label required" for="certificate-user-search">Người dùng</label>
@@ -289,7 +288,6 @@ else
                     }
                     else
                     {
-                        <div class="form-hint">Chọn đúng người dùng trong danh sách gợi ý; hệ thống sẽ tự lấy GUID.</div>
                     }
                 </div>
                 <div class="form-group">
@@ -335,7 +333,6 @@ else
                 <div class="form-group">
                     <label class="form-label required">Thời hạn (ngày)</label>
                     <input type="number" class="form-control" @bind="_issueValidityDays" min="30" max="1825" />
-                    <div class="form-hint">Mặc định 365 ngày (1 năm)</div>
                 </div>
             </div>
             <div class="modal-footer">

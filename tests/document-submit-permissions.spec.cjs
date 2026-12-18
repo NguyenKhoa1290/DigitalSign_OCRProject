@@ -40,7 +40,8 @@ async function run(browser,role,width){
    const incoming=doc.docTypeName==='CongVanDen';
    const canEdit=(incoming?(!doc.status||doc.status==='Draft'):mutable)&&(role==='Admin'||(incoming?role==='Clerk':role==='Specialist'&&doc.createdById===actor));
    assert.equal(await page.getByRole('button',{name:'Sửa thông tin',exact:true}).count(),canEdit?1:0);
-   assert.equal(await page.getByRole('button',{name:'Thay tệp đính kèm',exact:true}).count(),canEdit?1:0);
+   assert.equal(await page.getByRole('button',{name:'Tải lên tệp đính kèm',exact:true}).count(),canEdit&&!doc.word?1:0);
+   assert.equal(await page.getByRole('button',{name:'Thay tệp đính kèm',exact:true}).count(),canEdit&&doc.word?1:0);
    assert.equal(await page.getByRole('button',{name:'Chạy OCR',exact:true}).count(),!doc.word&&(role==='Admin'||role==='Clerk')&&mutable?1:0);
    assert.equal(await page.getByRole('button',{name:'Trình BGH chỉ đạo',exact:true}).count(),doc.docTypeName==='CongVanDen'&&(!doc.status||doc.status==='Draft')&&(role==='Clerk'||role==='Admin')?1:0);
    if(role==='Manager'&&index===0&&process.env.HAU_TEST_ARTIFACTS){fs.mkdirSync(process.env.HAU_TEST_ARTIFACTS,{recursive:true});await page.screenshot({path:path.join(process.env.HAU_TEST_ARTIFACTS,`outgoing-draft-manager-${width}.png`)});}

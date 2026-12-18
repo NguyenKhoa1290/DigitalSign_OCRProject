@@ -34,15 +34,19 @@ public class DocumentPurgeService(AppDbContext db, IFileStorageService storage, 
                 if (!document.IsDeleted) throw new DocumentConflictException("Chỉ xóa vĩnh viễn công văn đã xóa hoặc hủy. Hãy tải lại danh sách.");
                 Confirm(document.Title, document.ConcurrencyVersion, request);
                 var signedFiles = await db.SignatureEvidence.Where(s => s.DocId == id).Select(s => s.SignedFilePath).ToListAsync();
+                var retained = signedFiles.Concat(new[] { document.SignedPdfPath, document.IncomingDirectionPath })
+                    .Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => ObjectName(p!)).ToHashSet(StringComparer.Ordinal);
+                // Legacy evidence may not have a version path. Keep the current source conservatively.
+                if (signedFiles.Count > 0 && retained.Count == 0 && !string.IsNullOrWhiteSpace(document.MinioPath))
+                    retained.Add(ObjectName(document.MinioPath));
                 var names = new[] { document.MinioPath, document.IncomingOriginalPath, document.IncomingDirectionPath, document.SignedPdfPath }
                     .Concat(signedFiles)
                     .Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => ObjectName(p!)).Distinct(StringComparer.Ordinal).ToArray();
                 var record = new DocumentPurgeRecord { DocId = id, Title = document.Title, OriginalStatus = document.Status,
                     OriginalVersion = document.ConcurrencyVersion, ActorId = actor.UserId, Reason = request.Reason.Trim(), PurgedAt = DateTime.UtcNow,
-                    ObjectNamesJson = JsonSerializer.Serialize(names) };
+                    ObjectNamesJson = JsonSerializer.Serialize(names), RetainedSignedFilesJson = JsonSerializer.Serialize(retained) };
                 db.DocumentPurgeRecords.Add(record);
-                // Signatures are owned by SignService and have no document FK. Delete them in this same transaction.
-                await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM \"Signatures\" WHERE \"DocId\"={id}");
+                // Signature evidence has no document FK and must outlive deletion of the working record.
                 db.Documents.Remove(document); // Cascades processes and FK-linked notifications, but not the independent purge audit.
                 await db.SaveChangesAsync();
                 recordId = record.Id;
@@ -97,7 +101,10 @@ public class DocumentPurgeService(AppDbContext db, IFileStorageService storage, 
         var references = await db.Documents.IgnoreQueryFilters().AsNoTracking()
             .Select(d => new { d.MinioPath, d.IncomingOriginalPath, d.IncomingDirectionPath, d.SignedPdfPath }).ToListAsync();
         var retainedSignatures = await db.SignatureEvidence.Select(s => s.SignedFilePath).ToListAsync();
+        var archivedFiles = (await db.DocumentPurgeRecords.AsNoTracking().Select(p => p.RetainedSignedFilesJson).ToListAsync())
+            .SelectMany(json => JsonSerializer.Deserialize<string[]>(json) ?? []);
         var shared = references.SelectMany(d => new[] { d.MinioPath, d.IncomingOriginalPath, d.IncomingDirectionPath, d.SignedPdfPath }).Concat(retainedSignatures)
+            .Concat(archivedFiles)
             .Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => ObjectName(p!)).ToHashSet(StringComparer.Ordinal);
         var success = true;
         foreach (var name in JsonSerializer.Deserialize<string[]>(job.ObjectNamesJson) ?? [])

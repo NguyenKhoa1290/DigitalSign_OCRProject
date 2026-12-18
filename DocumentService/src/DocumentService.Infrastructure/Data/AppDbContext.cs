@@ -37,6 +37,7 @@ public class AppDbContext : DbContext
             e.Property(x => x.OriginalStatus).HasMaxLength(50);
             e.Property(x => x.Reason).HasMaxLength(1000);
             e.Property(x => x.ObjectNamesJson).HasColumnType("jsonb");
+            e.Property(x => x.RetainedSignedFilesJson).HasColumnType("jsonb");
             e.Property(x => x.CleanupError).HasMaxLength(100);
         });
         modelBuilder.Entity<SignatureEvidence>(e =>

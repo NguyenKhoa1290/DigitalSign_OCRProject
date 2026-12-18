@@ -24,7 +24,30 @@ public sealed class DeletionPostgresFactAttribute : FactAttribute
 public class DocumentDeletionPostgresTests
 {
     [DeletionPostgresFact]
-    public async Task PermanentPurge_CascadesProcessesNotificationsAndSignatures_ButKeepsAudit()
+    public async Task UpgradeProtectsRemainingFilesOfOlderPendingPurgeJobs()
+    {
+        await using var f = new Fixture(); await f.Initialize();
+        await using var db = f.Context();
+        await db.GetService<IMigrator>().MigrateAsync("20261107085014_SignedPdfDocument");
+        var id = Guid.NewGuid(); var doc = Guid.NewGuid(); var now = DateTime.UtcNow;
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO "DocumentPurgeRecords"
+            ("Id","DocId","Title","OriginalStatus","OriginalVersion","ActorId","Reason","PurgedAt","ObjectNamesJson","CleanupAttempts")
+            VALUES ({id},{doc},'Old purge','Published',{Guid.NewGuid()},{f.Owner},'Old cleanup',{now},'["remaining-signed.pdf"]',0)
+            """);
+        await db.Database.MigrateAsync();
+        var audit = await db.DocumentPurgeRecords.SingleAsync(p => p.Id == id);
+        audit.RetainedSignedFilesJson.Should().Contain("remaining-signed.pdf");
+        var files = new Moq.Mock<DocumentService.Core.Interfaces.IFileStorageService>();
+        files.Setup(s => s.DeleteFileAsync(Moq.It.IsAny<string>(), "documents")).Returns(Task.FromResult(true));
+        await new DocumentService.Infrastructure.Services.DocumentPurgeService(db, files.Object,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<DocumentService.Infrastructure.Services.DocumentPurgeService>.Instance).CleanupPendingAsync();
+        files.Verify(s => s.DeleteFileAsync("remaining-signed.pdf", "documents"), Moq.Times.Never);
+        db.Database.HasPendingModelChanges().Should().BeFalse();
+    }
+
+    [DeletionPostgresFact]
+    public async Task PermanentPurge_CascadesWorkingData_ButKeepsSignaturesAndAudit()
     {
         await using var f = new Fixture(); await f.Initialize();
         await using var db = f.Context();
@@ -46,7 +69,7 @@ public class DocumentDeletionPostgresTests
         (await service.PurgeAsync(doc.Id, new(f.Owner, ["Admin"]), request)).FilesPendingCleanup.Should().BeFalse();
         (await db.Documents.IgnoreQueryFilters().CountAsync()).Should().Be(0);
         (await db.DocumentProcesses.CountAsync()).Should().Be(0);
-        (await db.SignatureEvidence.CountAsync()).Should().Be(0);
+        (await db.SignatureEvidence.CountAsync()).Should().Be(1);
         (await db.Database.SqlQueryRaw<int>("SELECT COUNT(*)::int AS \"Value\" FROM \"UserNotifications\"").SingleAsync()).Should().Be(0);
         (await db.DocumentPurgeRecords.SingleAsync()).ActorId.Should().Be(f.Owner);
         (await service.PurgeAsync(doc.Id, new(f.Owner, ["Admin"]), request)).FilesPendingCleanup.Should().BeFalse();
@@ -83,7 +106,8 @@ public class DocumentDeletionPostgresTests
             await db.Database.MigrateAsync();
             await db.Database.ExecuteSqlRawAsync("""
                 CREATE TABLE "Signatures" ("Id" uuid PRIMARY KEY, "DocId" uuid NOT NULL, "SignerId" uuid NOT NULL,
-                 "SignatureType" varchar(100) NOT NULL, "SignedAt" timestamptz NOT NULL, "SignedFilePath" text NULL)
+                 "SignatureType" varchar(100) NOT NULL, "SignedAt" timestamptz NOT NULL, "SignedFilePath" text NULL);
+                CREATE TABLE "OcrJobs" ("DocumentId" uuid NOT NULL,"Status" varchar(20) NOT NULL)
                 """);
             if (!legacy)
             {

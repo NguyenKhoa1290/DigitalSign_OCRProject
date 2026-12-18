@@ -60,7 +60,8 @@ public class IncomingPostgresTests
             await docs.Database.ExecuteSqlRawAsync("""
                 CREATE TABLE "AppUsers" ("Id" uuid PRIMARY KEY,"IsActive" boolean NOT NULL,"DepartmentId" uuid);
                 CREATE TABLE "AppRoles" ("Id" uuid PRIMARY KEY,"RoleName" text NOT NULL);
-                CREATE TABLE "AppUserRoles" ("UserId" uuid NOT NULL,"RoleId" uuid NOT NULL)
+                CREATE TABLE "AppUserRoles" ("UserId" uuid NOT NULL,"RoleId" uuid NOT NULL);
+                CREATE TABLE "OcrJobs" ("DocumentId" uuid NOT NULL,"Status" varchar(20) NOT NULL)
                 """);
             var users = new[] { new WorkflowUser(Board,"Board",null,true,["BoardOfDirectors"]),
                 new WorkflowUser(Manager,"Manager",Department,true,["Manager"]),
@@ -108,6 +109,46 @@ public class IncomingPostgresTests
             await using var admin=new NpgsqlConnection(_admin);await admin.OpenAsync();
             await using var command=new NpgsqlCommand($"DROP SCHEMA {_schema} CASCADE",admin);await command.ExecuteNonQueryAsync();
         }
+    }
+
+    [IncomingPostgresFact]
+    public async Task PurgeRetainsBothSignedVersions_AndDatabaseRejectsMutationOrDeletionOfEvidence()
+    {
+        await using var f = new Fixture(); await f.Initialize();
+        await using (var signs = f.Signs())
+        {
+            await f.Service(signs).DirectAsync(f.Id, new(f.Board, ["BoardOfDirectors"]), new()
+                { ExpectedVersion = await f.Version(), DepartmentId = f.Department, Comment = "Retain direction evidence" });
+            await f.Service(signs).AssignAsync(f.Id, new(f.Manager, ["Manager"]), new()
+                { ExpectedVersion = await f.Version(), ToUserId = f.Specialist, Comment = "Retain assignment evidence" });
+        }
+        var signedBytes = f.Objects.Where(p => p.Key != "original.pdf").ToDictionary(p => p.Key, p => p.Value.ToArray());
+        Assert.Equal(2, signedBytes.Count);
+        await using var docs = f.Docs();
+        var doc = await docs.Documents.SingleAsync(d => d.Id == f.Id);
+        doc.IsDeleted = true; await docs.SaveChangesAsync();
+        var version = doc.ConcurrencyVersion;
+        var files = new Mock<DocumentService.Core.Interfaces.IFileStorageService>();
+        files.Setup(s => s.DeleteFileAsync(It.IsAny<string>(), "documents"))
+            .ReturnsAsync((string key, string bucket) => f.Objects.TryRemove(key, out _));
+        var purge = new DocumentService.Infrastructure.Services.DocumentPurgeService(docs, files.Object,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<DocumentService.Infrastructure.Services.DocumentPurgeService>.Instance);
+        var request = new DocumentService.Core.DTOs.DocumentPurgeDto { Reason = "Remove test working record", ConfirmationTitle = doc.Title, ExpectedVersion = version };
+        Assert.False((await purge.PurgeAsync(f.Id, new(f.Clerk, ["Admin"]), request)).FilesPendingCleanup);
+        Assert.False(await docs.Documents.IgnoreQueryFilters().AnyAsync(d => d.Id == f.Id));
+        await using var evidence = f.Signs();
+        Assert.Equal(2, await evidence.Signatures.CountAsync(s => s.DocId == f.Id));
+        foreach (var (key, bytes) in signedBytes) Assert.Equal(bytes, f.Objects[key]);
+        Assert.False(f.Objects.ContainsKey("original.pdf"));
+        foreach (var sql in new[] { "DELETE FROM \"Signatures\"", "UPDATE \"Signatures\" SET \"SignerId\" = '00000000-0000-0000-0000-000000000001'", "TRUNCATE \"Signatures\"" })
+        {
+            var error = await Assert.ThrowsAsync<PostgresException>(() => evidence.Database.ExecuteSqlRawAsync(sql));
+            Assert.Equal("55000", error.SqlState);
+            Assert.Equal(2, await evidence.Signatures.CountAsync());
+        }
+        await purge.CleanupPendingAsync();
+        Assert.False((await purge.PurgeAsync(f.Id, new(f.Clerk, ["Admin"]), request)).FilesPendingCleanup);
+        foreach (var (key, bytes) in signedBytes) Assert.Equal(bytes, f.Objects[key]);
     }
 
     [IncomingPostgresFact]

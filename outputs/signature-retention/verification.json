@@ -1,0 +1,24 @@
+{
+  "scope": "Deleting test document records preserves immutable signature records and signed PDF evidence",
+  "backend_tests": {
+    "sqlite_purge": 14,
+    "postgres_document_deletion_and_upgrade": 9,
+    "postgres_signed_workflow_and_immutable_evidence": 3,
+    "cryptographic_pdf_signature_and_verification": 7
+  },
+  "browser_fixture_scenarios_passed": 2,
+  "viewports": [1366, 300],
+  "real_document_deletions_in_tests": 0,
+  "real_certificate_revocations_in_tests": 0,
+  "real_signatures_before_deployment": 2,
+  "real_signatures_after_deployment": 2,
+  "production_migrations_verified": true,
+  "production_signature_triggers_enabled": 2,
+  "frontend_http_status": 200,
+  "backup": "backup/signature-retention/before.dump",
+  "release_publishes": ["document-service", "sign-service", "frontend"],
+  "postgres_protection": ["UPDATE blocked", "DELETE blocked", "TRUNCATE blocked", "INSERT allowed"],
+  "preserved_storage": "All internally signed PDF revisions and legacy retained paths, including pending old cleanup jobs",
+  "limitations": ["Previously deleted evidence is not reconstructed", "No separate archive browsing UI added"],
+  "certificate_revocation_changed": false
+}

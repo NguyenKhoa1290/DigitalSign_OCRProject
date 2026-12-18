@@ -1,0 +1,2 @@
+FROM hau/sign-service:before-signature-retention
+COPY outputs/signature-retention/sign-publish/ /app/

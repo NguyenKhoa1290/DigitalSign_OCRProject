@@ -203,6 +203,10 @@ namespace DocumentService.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("jsonb");
 
+                    b.Property<string>("RetainedSignedFilesJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
                     b.Property<string>("OriginalStatus")
                         .IsRequired()
                         .HasMaxLength(50)

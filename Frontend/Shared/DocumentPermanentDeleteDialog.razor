@@ -7,7 +7,7 @@
                 <button class="modal-close" disabled="@Busy" @onclick="OnCancel" aria-label="Đóng">×</button>
             </div>
             <div class="modal-body">
-                <p>Xóa vĩnh viễn <strong>@DocumentTitle</strong> cùng tệp, chữ ký và lịch sử xử lý. Không thể khôi phục. Hệ thống giữ nhật ký người thực hiện và lý do xóa.</p>
+                <p>Xóa vĩnh viễn hồ sơ <strong>@DocumentTitle</strong>. Không thể khôi phục hồ sơ. Chữ ký và PDF đã ký vẫn được lưu để đối chiếu.</p>
                 <label for="purge-reason" class="form-label">Lý do (bắt buộc)</label>
                 <textarea id="purge-reason" class="form-control" rows="3" maxlength="1000" @bind="_reason" @bind:event="oninput" disabled="@Busy"></textarea>
                 <label for="purge-confirmation" class="form-label">Nhập lại tên công văn để xác nhận</label>

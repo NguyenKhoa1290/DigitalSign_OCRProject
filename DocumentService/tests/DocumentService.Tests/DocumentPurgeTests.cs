@@ -33,7 +33,7 @@ public class DocumentPurgeTests
             Db.Add(doc);
             Db.Add(new DocumentProcess { Id = Guid.NewGuid(), DocId = doc.Id, Action = "Cancel", Timestamp = DateTime.UtcNow });
             await Db.SaveChangesAsync();
-            await Db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Signatures (DocId) VALUES ({doc.Id})");
+            await Db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Signatures (DocId, SignedFilePath) VALUES ({doc.Id}, 'documents/final.pdf')");
             Db.ChangeTracker.Clear();
             Files.Setup(f => f.DeleteFileAsync(It.IsAny<string>(), "documents")).ReturnsAsync(true);
             return doc;
@@ -42,22 +42,23 @@ public class DocumentPurgeTests
     }
 
     [Fact]
-    public async Task PurgeDeletesSignedCancelledRecord_AndRetainsIndependentAudit_WithIdempotentRetry()
+    public async Task PurgeDeletesWorkingRecord_ButRetainsSignatureAndSignedPdf_WithIdempotentRetry()
     {
         await using var f = new Fixture(); var doc = await f.Seed();
         var result = await f.Service.PurgeAsync(doc.Id, f.Admin, f.Request(doc));
         Assert.False(result.FilesPendingCleanup);
         Assert.Empty(await f.Db.Documents.IgnoreQueryFilters().ToListAsync());
         Assert.Empty(await f.Db.DocumentProcesses.ToListAsync());
-        Assert.Empty(await f.Db.SignatureEvidence.ToListAsync());
+        Assert.Single(await f.Db.SignatureEvidence.ToListAsync());
         var audit = await f.Db.DocumentPurgeRecords.SingleAsync();
         Assert.Equal(doc.Id, audit.DocId); Assert.Equal(f.Admin.UserId, audit.ActorId); Assert.Equal("Wrong record", audit.Reason);
         Assert.NotNull(audit.FilesCleanedAt);
-        f.Files.Verify(s => s.DeleteFileAsync("final.pdf", "documents"), Times.Once);
+        Assert.Contains("final.pdf", audit.RetainedSignedFilesJson);
+        f.Files.Verify(s => s.DeleteFileAsync("final.pdf", "documents"), Times.Never);
         f.Files.Verify(s => s.DeleteFileAsync("original.pdf", "documents"), Times.Once);
         await f.Service.PurgeAsync(doc.Id, f.Admin, f.Request(doc));
         Assert.Single(await f.Db.DocumentPurgeRecords.ToListAsync());
-        f.Files.Verify(s => s.DeleteFileAsync(It.IsAny<string>(), "documents"), Times.Exactly(2));
+        f.Files.Verify(s => s.DeleteFileAsync(It.IsAny<string>(), "documents"), Times.Once);
     }
 
     [Theory]
@@ -118,6 +119,62 @@ public class DocumentPurgeTests
         await f.Service.PurgeAsync(doc.Id, f.Admin, f.Request(doc));
         f.Files.Verify(s => s.DeleteFileAsync("final.pdf", "documents"), Times.Never);
         f.Files.Verify(s => s.DeleteFileAsync("original.pdf", "documents"), Times.Once);
+    }
+
+    [Fact]
+    public async Task AllSignedRevisionsArePreserved_WhileUnsignedSourceIsCleaned()
+    {
+        await using var f = new Fixture(); var doc = await f.Seed();
+        var tracked = await f.Db.Documents.IgnoreQueryFilters().SingleAsync();
+        tracked.MinioPath = "documents/source.docx";
+        tracked.SignedPdfPath = "documents/final.pdf";
+        tracked.IncomingDirectionPath = "documents/direction.pdf";
+        await f.Db.SaveChangesAsync(); f.Db.ChangeTracker.Clear();
+        await f.Db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO Signatures (DocId, SignedFilePath) VALUES ({doc.Id}, 'documents/direction.pdf')");
+        await f.Service.PurgeAsync(doc.Id, f.Admin, f.Request(doc));
+        Assert.Equal(2, await f.Db.SignatureEvidence.CountAsync());
+        f.Files.Verify(s => s.DeleteFileAsync("final.pdf", "documents"), Times.Never);
+        f.Files.Verify(s => s.DeleteFileAsync("direction.pdf", "documents"), Times.Never);
+        f.Files.Verify(s => s.DeleteFileAsync("source.docx", "documents"), Times.Once);
+    }
+
+    [Fact]
+    public async Task LegacySignatureWithoutVersionPath_KeepsCurrentSource()
+    {
+        await using var f = new Fixture(); var doc = await f.Seed();
+        await f.Db.Database.ExecuteSqlRawAsync("UPDATE Signatures SET SignedFilePath = NULL");
+        var tracked = await f.Db.Documents.IgnoreQueryFilters().SingleAsync();
+        tracked.IncomingDirectionPath = null;
+        await f.Db.SaveChangesAsync(); f.Db.ChangeTracker.Clear();
+        await f.Service.PurgeAsync(doc.Id, f.Admin, f.Request(doc));
+        Assert.Single(await f.Db.SignatureEvidence.ToListAsync());
+        f.Files.Verify(s => s.DeleteFileAsync("final.pdf", "documents"), Times.Never);
+    }
+
+    [Fact]
+    public async Task RetainedVersionWithoutSignatureRow_RemainsProtectedDuringCleanupRetry()
+    {
+        await using var f = new Fixture(); var doc = await f.Seed();
+        await f.Db.Database.ExecuteSqlRawAsync("DELETE FROM Signatures");
+        f.Files.Setup(s => s.DeleteFileAsync("original.pdf", "documents")).ReturnsAsync(false);
+        Assert.True((await f.Service.PurgeAsync(doc.Id, f.Admin, f.Request(doc))).FilesPendingCleanup);
+        f.Files.Setup(s => s.DeleteFileAsync("original.pdf", "documents")).ReturnsAsync(true);
+        await f.Service.CleanupPendingAsync();
+        Assert.NotNull((await f.Db.DocumentPurgeRecords.SingleAsync()).FilesCleanedAt);
+        f.Files.Verify(s => s.DeleteFileAsync("final.pdf", "documents"), Times.Never);
+    }
+
+    [Fact]
+    public async Task UnsignedDraftFilesAreStillRemoved()
+    {
+        await using var f = new Fixture(); var doc = await f.Seed();
+        await f.Db.Database.ExecuteSqlRawAsync("DELETE FROM Signatures");
+        var tracked = await f.Db.Documents.IgnoreQueryFilters().SingleAsync();
+        tracked.Status = "Draft"; tracked.IncomingDirectionPath = null;
+        await f.Db.SaveChangesAsync(); f.Db.ChangeTracker.Clear();
+        await f.Service.PurgeAsync(doc.Id, f.Admin, f.Request(doc));
+        Assert.Empty(await f.Db.SignatureEvidence.ToListAsync());
+        f.Files.Verify(s => s.DeleteFileAsync("final.pdf", "documents"), Times.Once);
     }
 
     [Fact]

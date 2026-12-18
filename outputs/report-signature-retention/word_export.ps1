@@ -24,8 +24,8 @@ try {
     $document.ExportAsFixedFormat($pdf,17)
     Write-Output ('Exported pages: '+$document.ComputeStatistics(2))
 } finally {
-    [object]$doNotSave=0; [object]$missing=[Type]::Missing
-    if($document -ne $null){try{$document.Close([ref]$doNotSave,[ref]$missing,[ref]$missing)}finally{[void][Runtime.InteropServices.Marshal]::ReleaseComObject($document)}}
-    if($word -ne $null){try{if($initialDocuments -eq 0){$word.Quit([ref]$doNotSave,[ref]$missing,[ref]$missing)}}finally{[void][Runtime.InteropServices.Marshal]::ReleaseComObject($word)}}
+    [object]$doNotSave=0
+    if($document -ne $null){try{$document.Close([ref]$doNotSave)}finally{[void][Runtime.InteropServices.Marshal]::ReleaseComObject($document)}}
+    if($word -ne $null){try{if($initialDocuments -eq 0){$word.Quit([ref]$doNotSave)}}finally{[void][Runtime.InteropServices.Marshal]::ReleaseComObject($word)}}
     [GC]::Collect();[GC]::WaitForPendingFinalizers()
 }

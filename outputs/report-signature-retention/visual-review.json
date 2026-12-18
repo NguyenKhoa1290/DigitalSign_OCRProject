@@ -1,0 +1,30 @@
+{
+  "final_pages": 122,
+  "all_pages_reviewed": true,
+  "v2_to_v4_changed_pages_reviewed": [
+    34,
+    60,
+    62,
+    99,
+    112,
+    113,
+    117,
+    121,
+    122
+  ],
+  "v4_to_final_changed_pages_reviewed": [
+    121,
+    122
+  ],
+  "high_resolution_checked_pages": [
+    65,
+    69,
+    79,
+    85,
+    112,
+    113,
+    122
+  ],
+  "source_covers_identical": true,
+  "result": "No clipping, overlaps, broken field text or missing Vietnamese glyphs in the delivered report"
+}

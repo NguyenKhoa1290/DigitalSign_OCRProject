@@ -1,0 +1,61 @@
+{
+  "source_sha256": "a4aad312edbf5c19f019f5b286b64d7517dad9b9c8b2e98525bbdd74cebffd09",
+  "source_unchanged": true,
+  "source_tables": 39,
+  "final_tables": 39,
+  "only_intended_erd_changed": true,
+  "section_geometry_preserved": true,
+  "new_schema_column_present": true,
+  "new_test_present": true,
+  "replacement_characters": 0,
+  "source_paragraphs": 848,
+  "final_paragraphs": 854,
+  "source_numbering_present": true,
+  "final_numbering_present": true,
+  "package_parts_changed_by_native_field_refresh": [
+    "[Content_Types].xml",
+    "word/document.xml",
+    "word/_rels/document.xml.rels",
+    "word/footer2.xml",
+    "word/header1.xml",
+    "word/footer3.xml",
+    "word/footnotes.xml",
+    "word/endnotes.xml",
+    "word/footer1.xml",
+    "word/media/image14.png",
+    "word/settings.xml",
+    "docProps/app.xml",
+    "docProps/core.xml"
+  ],
+  "source-render_pages": 119,
+  "final_pages": 122,
+  "covers_pixel_identical": true,
+  "field_errors": 0,
+  "final_sha256": "2b12e7f7401d2996926c23bd5e61a0cf0ab865d43fa70c8818d92f4bab2737b5",
+  "changed_pages": {
+    "RetainedSignedFilesJson": [
+      65,
+      66,
+      83,
+      91,
+      122
+    ],
+    "Xóa chữ ký đã ký": [
+      52
+    ],
+    "Thu hồi chứng thư và xóa chữ ký": [
+      65
+    ],
+    "Bảng 2.6.3.14": [
+      4,
+      85
+    ],
+    "KT09": [
+      99,
+      101,
+      117,
+      122
+    ],
+    "không yêu cầu bảng vẽ": []
+  }
+}

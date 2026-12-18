@@ -1,0 +1,392 @@
+[
+  {
+    "location": "body[255]",
+    "before": "Để giải quyết triệt để các vấn đề trên, sự kết hợp giữa kỹ thuật Nhận diện ký tự quang học (OCR) hiện đại và Chữ ký số là chìa khóa then chốt. Công nghệ OCR cho phép tự động hóa khâu số hóa văn bản, trích xuất dữ liệu nhanh chóng với độ chính xác cao, trong khi chữ ký số đảm bảo tính pháp lý, toàn vẹn và chống chối bỏ cho các văn bản điện tử. Chính vì vậy, đề tài \"Nghiên cứu các kỹ thuật xử lý chữ ký số và nhận diện ký tự quang học OCR hiện đại ứng dụng trong phát triển hệ thống thông tin hỗ trợ quản lý công văn đi và đến của Trường Đại học Kiến trúc Hà Nội\" được lựa chọn nhằm hiện đại hóa quy trình hành chính, góp phần xây dựng môi trường làm việc số chuyên nghiệp và hiệu quả tại Nhà trường.",
+    "after": "Đồ án kết hợp nhận diện ký tự quang học và chữ ký số để hỗ trợ số hóa, luân chuyển và kiểm tra tài liệu điện tử. OCR cung cấp nội dung để đối chiếu; chữ ký số hỗ trợ xác minh người ký và phát hiện thay đổi đối với dữ liệu đã ký. Phạm vi triển khai sử dụng CA nội bộ phục vụ thử nghiệm, không mặc định thay thế chứng thư nghiệp vụ hoặc xác lập giá trị pháp lý cho mọi văn bản."
+  },
+  {
+    "location": "body[299]",
+    "before": "Đảm bảo tính pháp lý và an toàn thông tin: Thay thế con dấu vật lý và chữ ký tay bằng chữ ký số pháp nhân và chữ ký số cá nhân. Mục tiêu nghiệp vụ ở đây là đảm bảo mọi văn bản điện tử khi ban hành đều có giá trị pháp lý tương đương văn bản giấy, đồng thời đảm bảo tính toàn vẹn, chống giả mạo và chống chối bỏ. ",
+    "after": "An toàn tài liệu điện tử: xây dựng cơ chế ký và xác minh PDF theo vai trò, kiểm tra tính toàn vẹn và nhận diện người ký thông qua chứng thư. Phân biệt chữ ký đã nằm trong tài liệu với trạng thái chứng thư dùng để ký; bảo toàn bằng chứng khi hồ sơ kiểm thử bị xóa."
+  },
+  {
+    "location": "body[334]",
+    "before": "Ký số pháp nhân: Thực hiện ký số bằng chứng thư số của Nhà trường để văn bản có giá trị pháp lý cao nhất khi phát hành ra bên ngoài. ",
+    "after": "Ký số pháp nhân: thực hiện bước ký của Ban Giám hiệu đối với công văn đi trước phát hành. Bản thử nghiệm dùng chứng thư gắn danh tính người thực hiện do CA nội bộ cấp; chưa tích hợp dịch vụ chứng thực nghiệp vụ bên ngoài."
+  },
+  {
+    "location": "body[346]",
+    "before": "Ban Giám hiệu: Kế thừa từ User (Người dùng chung), là tác nhân có thẩm quyền phê duyệt cuối cùng và đưa ra các quyết định hành chính chính thức. Ban Giám hiệu thực hiện ghi bút phê chỉ đạo trên văn bản đến và sử dụng chứng thư số pháp nhân của Nhà trường để thực hiện ký số pháp lý cho các văn bản ban hành ra bên ngoài. ",
+    "after": "Ban Giám hiệu: phê duyệt cuối cùng chiều đi, ký chỉ đạo chiều đến và ký theo bước pháp nhân trước khi Văn thư phát hành. Hệ thống ghi đúng danh tính thực hiện bằng chứng thư CA nội bộ trong phạm vi thử nghiệm."
+  },
+  {
+    "location": "body[371]",
+    "before": "Ký số pháp nhân: Thực hiện phê duyệt cuối cùng bằng chứng thư số của Đại học Kiến trúc Hà Nội. ",
+    "after": "Ký số pháp nhân: xác nhận bước phê duyệt cuối cùng của công văn đi bằng chứng thư gắn với tài khoản Ban Giám hiệu; không tự thay thế con dấu hoặc quy trình chứng thực nghiệp vụ bên ngoài."
+  },
+  {
+    "location": "body[489]",
+    "before": "Xóa mềm dự thảo không áp dụng cho hồ sơ đã trình, trả sửa, phân công, ký, phát hành hoặc tiếp nhận chính thức. Admin có thao tác hủy riêng và xóa vĩnh viễn hồ sơ đã xóa theo xác nhận, lý do và kiểm soát đồng thời. Khôi phục chỉ áp dụng khi còn đủ điều kiện; không khôi phục tùy ý hồ sơ đã đi qua quy trình.",
+    "after": "Xóa mềm dự thảo không áp dụng cho hồ sơ đã trình, phân công, ký, phát hành hoặc tiếp nhận chính thức. Trong giai đoạn kiểm thử, Admin được hủy rồi xóa vĩnh viễn hồ sơ theo lý do, tên xác nhận và phiên bản. Bản ghi chữ ký và PDF đã ký vẫn được giữ; không cấp quyền xóa chữ ký cho Admin. Khôi phục chỉ áp dụng với bản nháp còn đủ điều kiện."
+  },
+  {
+    "location": "body[539]",
+    "before": "Xóa mềm được thực hiện trong giao dịch có kiểm soát đồng thời với thao tác trình duyệt, phân công, tiếp nhận và ký. Lưu dấu xóa riêng, giữ trạng thái Draft và toàn bộ tệp, lịch sử, bằng chứng ký. Việc hủy xử lý hoặc thu hồi công văn sau trình duyệt thuộc quy trình riêng, không dùng thao tác xóa.",
+    "after": "Xóa mềm được thực hiện trong giao dịch có kiểm soát đồng thời với trình duyệt, phân công, tiếp nhận và ký. Thao tác hủy giữ hồ sơ, tệp và lịch sử. Xóa vĩnh viễn hồ sơ kiểm thử vẫn giữ Signatures và các PDF bằng chứng; chỉ dọn tệp không còn tham chiếu và không thuộc danh sách cần bảo toàn."
+  },
+  {
+    "location": "body[588]",
+    "before": "Tính bất đồng bộ: Tải tệp chỉ lưu nguồn; yêu cầu OCR được gửi riêng khi Văn thư chọn model/trang. API lưu tác vụ và trả HTTP 202 ngay, cho phép người dùng thao tác tiếp. Kafka phân phối JobId cho worker; trạng thái tác vụ được lưu bền trong PostgreSQL.",
+    "after": "Tính bất đồng bộ: tải tệp chỉ lưu nguồn; OCR được yêu cầu trong chi tiết công văn khi Văn thư hoặc Admin chọn model và tối đa 5 trang. API lưu tác vụ, trả HTTP 202; Kafka phân phối JobId và PostgreSQL giữ trạng thái. Khi tác vụ còn Queued hoặc Running, hệ thống chặn trình duyệt cả hai chiều; kết thúc OCR không tự chuyển hồ sơ sang bước ký."
+  },
+  {
+    "location": "body[598]",
+    "before": "Xác thực tại cửa ngõ: Thay vì để Sign Service tự xử lý xác thực, API Gateway đóng vai trò là điểm tiếp nhận duy nhất, thực hiện kiểm tra mã thông báo JWT. Điều này giúp đảm bảo chỉ những yêu cầu có chữ ký xác thực hợp lệ từ Identity Service mới được phép đi sâu vào các dịch vụ nghiệp vụ bên dưới. ",
+    "after": "Xác thực yêu cầu ký: Gateway kiểm tra JWT trước khi chuyển yêu cầu. Sign Service tiếp tục xác thực, kiểm tra vai trò, tài khoản hiện hành, phạm vi đơn vị và điều kiện của bước ký; không nhận danh tính người ký tùy ý từ client."
+  },
+  {
+    "location": "body[600]",
+    "before": "- Đảm bảo tính pháp lý và chống chối bỏ",
+    "after": "- Ký số và bảo toàn bằng chứng"
+  },
+  {
+    "location": "body[601]",
+    "before": "Đây là trái tim của quy trình, được xử lý bởi Sign Service nhằm thay thế con dấu vật lý bằng thuật toán mã hóa. ",
+    "after": "Sign Service tạo và sử dụng cặp khóa RSA cùng chứng thư X.509 do CA nội bộ cấp. Khóa người dùng có độ dài 2048 bit, sinh bằng bộ sinh ngẫu nhiên mật mã và lưu trong PFX phía máy chủ. Không yêu cầu bảng vẽ chữ ký, ảnh nét ký hoặc khóa được suy ra từ hình chữ ký."
+  },
+  {
+    "location": "body[602]",
+    "before": "Quy trình ký số: Sign Service sử dụng thuật toán băm để tính dấu vân tay nội dung và khóa trong chứng thư để tạo chữ ký. Việc xác minh giúp kiểm tra tính toàn vẹn PDF và chứng thư theo cơ chế đã triển khai; không đồng nhất thao tác ký với việc dán ảnh chữ ký.",
+    "after": "Quy trình ký số: dùng khóa riêng RSA với SHA-256/CMS, ký nối tiếp trên PDF để giữ các chữ ký trước. Chữ ký không cần có hình hiển thị trên trang. Xác minh kiểm tra tính toàn vẹn, chuỗi tin cậy nội bộ, thời hạn và trạng thái thu hồi chứng thư; chữ ký cuối phải bao phủ toàn bộ PDF hiện hành."
+  },
+  {
+    "location": "body[603]",
+    "before": "Áp dụng chứng thư số đa cấp: Luồng xử lý phân định rõ ràng giữa ký số cá nhân (xác nhận nội dung chuyên môn) và ký số pháp nhân (con dấu điện tử của Trường Đại học Kiến trúc Hà Nội). Sự phân cấp này phản ánh chính xác thẩm quyền trong quy trình hành chính thực tế. ",
+    "after": "Thu hồi chứng thư và xóa chữ ký là hai thao tác khác nhau. Admin có thể thu hồi chứng thư để chặn sử dụng tiếp trong hệ thống; chữ ký đã nhúng trong PDF và bản ghi đối soát vẫn được lưu. Cơ chế hiện tại kiểm tra trạng thái chứng thư ở thời điểm xác minh, chưa có dịch vụ dấu thời gian tin cậy để kết luận đầy đủ hiệu lực tại thời điểm ký."
+  },
+  {
+    "location": "body[606]",
+    "before": "Lưu vết vật lý trên MinIO: Hồ sơ tham chiếu đến tệp nguồn và bản ký theo luồng xử lý. Chiều đến giữ các bản cần đối chiếu; chiều đi dùng object PDF được Sign Service quản lý. Lịch sử nghiệp vụ được lưu riêng; chưa có kho phiên bản hoàn chỉnh để khôi phục mọi lần thay tệp.",
+    "after": "Lưu vết trên MinIO: mỗi lượt ký giữ một PDF tương ứng tại Signatures.SignedFilePath; bản hiện hành được tham chiếu bởi Documents.SignedPdfPath. Khi xóa hồ sơ kiểm thử, DocumentPurgeRecords.RetainedSignedFilesJson giữ danh sách object phải bảo toàn để tác vụ cleanup không xóa PDF bằng chứng. Chưa có trang tra cứu riêng cho kho bằng chứng của hồ sơ đã xóa."
+  },
+  {
+    "location": "body[614]",
+    "before": "Mô hình triển khai khai báo 19 bảng nghiệp vụ và vận hành: Identity Service quản lý 9 bảng; Document Service quản lý 7 bảng; Sign Service quản lý Signatures; API Gateway quản lý 2 bảng giám sát và thông báo. Bảng lịch sử migration do EF Core tạo là hạ tầng kỹ thuật, không tính vào 19 bảng này.",
+    "after": "Mô hình triển khai gồm 19 bảng nghiệp vụ và vận hành với 156 cột: Identity Service quản lý 9 bảng; Document Service quản lý 7 bảng; Sign Service quản lý Signatures; API Gateway quản lý 2 bảng. Cột mới RetainedSignedFilesJson thuộc DocumentPurgeRecords; không tạo thêm bảng chữ ký hoặc bảng chứng thư. Lịch sử migration là hạ tầng kỹ thuật, không tính vào 19 bảng."
+  },
+  {
+    "location": "body[618]",
+    "before": "Chứng thư và khóa riêng được Sign Service quản lý bằng PFX trong thư mục chứng thư/volume, không có bảng UserCertificates trong DbContext. Entity UserCertificate là mô hình trao đổi trong dịch vụ. Kafka là hàng đợi, không phải kho bảng; PostgreSQL giữ trạng thái tác vụ OCR và outbox.",
+    "after": "Chứng thư và khóa riêng được Sign Service quản lý bằng PFX tại volume, không có bảng UserCertificates. PDF đã ký nhúng chứng thư công khai phục vụ xác minh; thu hồi chứng thư không xóa PDF bằng chứng. Dấu vết thu hồi nội bộ được lưu riêng theo fingerprint. Kafka chuyển lệnh, PostgreSQL giữ trạng thái OCR và outbox."
+  },
+  {
+    "location": "body[658]",
+    "before": "Dịch vụ quản lý: Sign Service. DocId và SignerId là tham chiếu logic; migration không khai báo FK tới Documents hoặc AppUsers. Có index DocId. SignatureType dùng PersonalSignature, LegalSeal và các loại ký chiều đến theo mã nguồn. Tệp PDF mới là nơi chứa chữ ký mật mã; bản ghi này là dữ liệu đối soát.",
+    "after": "Dịch vụ quản lý: Sign Service. DocId và SignerId là tham chiếu logic, không có FK tới Documents hoặc AppUsers để bằng chứng tồn tại sau khi hồ sơ làm việc bị xóa. Có index DocId. PostgreSQL cho thêm chữ ký mới nhưng chặn UPDATE, DELETE và TRUNCATE Signatures. PDF tại SignedFilePath chứa chữ ký mật mã và chứng thư công khai; bản ghi lưu người ký, loại ký và thời điểm để đối soát."
+  },
+  {
+    "location": "body[682]",
+    "before": "Dịch vụ quản lý: Document Service. DocId duy nhất và cố ý không có FK đến Documents để bản ghi tồn tại sau xóa vĩnh viễn. Lưu lý do, người xóa, phiên bản gốc và hàng đợi dọn object MinIO; không phải bản sao đầy đủ có thể khôi phục công văn.",
+    "after": "Dịch vụ quản lý: Document Service. DocId duy nhất, không có FK đến Documents. Bảng lưu dấu vết xóa và các object cần kiểm tra dọn; RetainedSignedFilesJson giữ danh sách PDF ký phải bảo toàn. Cleanup chỉ xóa object không còn tham chiếu và không nằm trong danh sách bảo vệ; FilesCleanedAt ghi hoàn tất phần được phép dọn. Đây không phải bản sao đầy đủ để khôi phục công văn."
+  },
+  {
+    "location": "body[709]",
+    "before": "PDF đã ký lưu ở SignedPdfPath và Signatures.SignedFilePath. Ứng dụng đối chiếu bằng chứng chữ ký trước khi cho thay nguồn, sửa OCR hoặc chuyển trạng thái. Các projection dùng chung bảng không bảo đảm tính nguyên tử giữa ký PDF, upload MinIO và cập nhật trạng thái ở dịch vụ khác.",
+    "after": "Mỗi lượt ký lưu PDF và bản ghi Signatures. Trigger PostgreSQL chặn sửa, xóa và làm rỗng bảng bằng chứng, kể cả thao tác xuất phát từ Admin trong ứng dụng. Xóa hồ sơ không cascade tới Signatures. Khóa sửa nội dung sau ký và kiểm soát phiên bản tiếp tục áp dụng. PostgreSQL và MinIO không cùng transaction nên vẫn cần đối soát lỗi giữa các bước."
+  },
+  {
+    "location": "body[710]",
+    "before": "Xóa mềm/hủy giữ hồ sơ và tệp. Xóa vĩnh viễn ghi DocumentPurgeRecords để giữ dấu vết và thử lại việc dọn MinIO; OcrEditedFileCleanup giữ lệnh dọn Word cũ. MinIO không tham gia giao dịch PostgreSQL, nên cần thử lại và đối soát object không còn tham chiếu.",
+    "after": "Xóa mềm/hủy giữ hồ sơ và tệp. Xóa vĩnh viễn hồ sơ kiểm thử giữ Signatures, PDF đã ký và nhật ký DocumentPurgeRecords. RetainedSignedFilesJson bảo vệ object qua các lần cleanup và thử lại; nguồn chưa ký hết tham chiếu vẫn được dọn. Khi nâng cấp, các object còn chờ dọn của purge cũ được giữ thận trọng; dữ liệu đã xóa hoàn tất không tự khôi phục."
+  },
+  {
+    "location": "body[725]",
+    "before": "Người có quyền chọn model LLM và các trang sau khi tải tệp. Với công văn đã có tệp đính kèm, Document Service lấy nguồn từ hồ sơ. Nếu hồ sơ chưa có tệp, giao diện yêu cầu tải tệp lên trước. Văn thư chạy OCR trên hồ sơ Nháp hoặc Trả sửa trong phạm vi được cấp. Chuyên viên xem kết quả theo quyền của mình.",
+    "after": "OCR chỉ được chạy trong chi tiết công văn, sử dụng tệp đã đính kèm; đường dẫn quét độc lập cũ chuyển về danh sách. Văn thư hoặc Admin chọn model và trang trong phạm vi hồ sơ Nháp hoặc Trả sửa. Thiếu tệp phải tải lên trước; Word hoàn chỉnh không OCR. Chuyên viên xem kết quả theo quyền."
+  },
+  {
+    "location": "body[733]",
+    "before": "Giao diện gửi yêu cầu đến POST /api/documents/{id}/ocr-jobs. Document Service lưu tác vụ cùng người yêu cầu, model, trang được chọn và phiên bản nguồn, rồi trả HTTP 202 để người dùng tiếp tục thao tác. Bản ghi Outbox chuyển mã tác vụ qua Kafka. Tiến trình xử lý nền nhận tác vụ, kiểm tra lại quyền và gọi OCR Service. Mỗi công văn có tối đa một tác vụ OCR đang chờ hoặc đang chạy tại một thời điểm.",
+    "after": "Giao diện gửi POST /api/documents/{id}/ocr-jobs. Document Service lưu tác vụ và trả HTTP 202; outbox phát JobId qua Kafka. Mỗi công văn chỉ có một tác vụ Queued/Running. Trong thời gian này, yêu cầu trình duyệt hai chiều bị chặn bằng giao dịch giữ khóa hàng; không hủy OCR để trình hồ sơ. Sau khi OCR kết thúc, người dùng chủ động kiểm tra và trình lại."
+  },
+  {
+    "location": "body[784]",
+    "before": "Ký số hiện dựa trên chứng thư CA nội bộ và khóa PFX quản lý tại máy chủ. Xác minh ghi nhận tính toàn vẹn và độ tin cậy theo cấu hình hiện tại. Cần kiểm chứng thêm chuỗi chứng thư bên ngoài, dấu thời gian và trạng thái thu hồi khi mở rộng phạm vi sử dụng.",
+    "after": "Ký số hiện dùng CA nội bộ và khóa PFX tại máy chủ; không cần chữ ký viết tay. Xác minh kiểm tra tính toàn vẹn, độ tin cậy nội bộ, thời hạn và trạng thái thu hồi hiện tại. Bản ghi chữ ký và PDF bằng chứng được giữ khi xóa hồ sơ kiểm thử. Chưa tích hợp dấu thời gian tin cậy, chưa có trang tra cứu kho bằng chứng riêng và không tự phục hồi bằng chứng đã bị xóa trước nâng cấp."
+  },
+  {
+    "location": "DocumentPurgeRecords/new-column",
+    "before": "12",
+    "after": "13"
+  },
+  {
+    "location": "DocumentPurgeRecords/new-column",
+    "before": "Title",
+    "after": "RetainedSignedFilesJson"
+  },
+  {
+    "location": "DocumentPurgeRecords/new-column",
+    "before": "varchar(500)",
+    "after": "jsonb"
+  },
+  {
+    "location": "DocumentPurgeRecords/new-column",
+    "before": "NOT NULL",
+    "after": "NOT NULL; mặc định []"
+  },
+  {
+    "location": "DocumentPurgeRecords/new-column",
+    "before": "Tiêu đề công văn.",
+    "after": "Danh sách object PDF đã ký phải giữ, không dọn cùng hồ sơ."
+  },
+  {
+    "location": "DocumentPurgeRecords/FilesCleanedAt",
+    "before": "Thời điểm đã dọn xong các object.",
+    "after": "Hoàn tất dọn object được phép xóa; PDF ký vẫn được giữ."
+  },
+  {
+    "location": "DocumentPurgeRecords/ObjectNamesJson",
+    "before": "Danh sách object cần dọn trong MinIO.",
+    "after": "Object được xét dọn sau khi loại trừ tham chiếu và tệp bảo vệ."
+  },
+  {
+    "location": "permission-matrix/Thu hồi chứng thư số",
+    "before": "Tra cứu & Kiểm tra toàn vẹn",
+    "after": "Thu hồi chứng thư số"
+  },
+  {
+    "location": "permission-matrix/Thu hồi chứng thư số",
+    "before": "X",
+    "after": "X"
+  },
+  {
+    "location": "permission-matrix/Thu hồi chứng thư số",
+    "before": "X",
+    "after": ""
+  },
+  {
+    "location": "permission-matrix/Thu hồi chứng thư số",
+    "before": "X",
+    "after": ""
+  },
+  {
+    "location": "permission-matrix/Thu hồi chứng thư số",
+    "before": "X",
+    "after": ""
+  },
+  {
+    "location": "permission-matrix/Thu hồi chứng thư số",
+    "before": "X",
+    "after": ""
+  },
+  {
+    "location": "permission-matrix/Xóa chữ ký đã ký",
+    "before": "Thu hồi chứng thư số",
+    "after": "Xóa chữ ký đã ký"
+  },
+  {
+    "location": "permission-matrix/Xóa chữ ký đã ký",
+    "before": "X",
+    "after": ""
+  },
+  {
+    "location": "permission-matrix/Xóa chữ ký đã ký",
+    "before": "",
+    "after": ""
+  },
+  {
+    "location": "permission-matrix/Xóa chữ ký đã ký",
+    "before": "",
+    "after": ""
+  },
+  {
+    "location": "permission-matrix/Xóa chữ ký đã ký",
+    "before": "",
+    "after": ""
+  },
+  {
+    "location": "permission-matrix/Xóa chữ ký đã ký",
+    "before": "",
+    "after": ""
+  },
+  {
+    "location": "API/POST /{id}/purge",
+    "before": "Xóa vĩnh viễn hồ sơ đủ điều kiện",
+    "after": "Xóa hồ sơ; giữ chữ ký và PDF đã ký"
+  },
+  {
+    "location": "API/DELETE /certificates/{userId}",
+    "before": "Thu hồi chứng thư của tài khoản",
+    "after": "Thu hồi chứng thư; không xóa chữ ký cũ"
+  },
+  {
+    "location": "tests/769",
+    "before": "KT08. Mở liên kết hợp lệ qua tên miền với PDF nghiệp vụ.",
+    "after": "KT09. Xóa hồ sơ kiểm thử đã có chữ ký."
+  },
+  {
+    "location": "tests/769",
+    "before": "Người nhận xem hoặc tải được đúng PDF đã ban hành.",
+    "after": "Hồ sơ bị xóa; bản ghi và PDF đã ký còn nguyên. Sửa/xóa/làm rỗng bảng chữ ký bị chặn."
+  },
+  {
+    "location": "tests/769",
+    "before": "Hồ sơ ngày 15/11 ghi nhận tuyến thật từ chối khóa sai với HTTP 404. Ca dùng khóa hợp lệ còn chờ chạy.",
+    "after": "33 ca backend và 2 ca giao diện trong đợt bảo toàn bằng chứng đạt. PostgreSQL cô lập; PDF/chứng thư fixture. Không xóa hồ sơ nghiệp vụ thật."
+  },
+  {
+    "location": "tests/769",
+    "before": "Chưa kiểm thử",
+    "after": "Đạt tự động"
+  },
+  {
+    "location": "tests/832",
+    "before": "KT08",
+    "after": "KT09"
+  },
+  {
+    "location": "tests/832",
+    "before": "Nghiệm thu tải PDF bằng liên kết qua tên miền",
+    "after": "Bảo toàn chữ ký và PDF khi xóa hồ sơ kiểm thử"
+  },
+  {
+    "location": "tests/832",
+    "before": "☐",
+    "after": "☐"
+  },
+  {
+    "location": "tests/832",
+    "before": "☐",
+    "after": "☐"
+  },
+  {
+    "location": "tests/832",
+    "before": "",
+    "after": ""
+  },
+  {
+    "location": "body[422]",
+    "before": "Ký số pháp nhân: Sử dụng Sign Service để áp dụng chứng thư số của Trường Đại học Kiến trúc Hà Nội (tương đương con dấu đỏ vật lý). Đây là bước quan trọng nhất để văn bản có giá trị pháp lý cao nhất khi ban hành ra các cơ quan bên ngoài. ",
+    "after": "Ký số pháp nhân: Sign Service ký PDF theo tài khoản Ban Giám hiệu và ghi nhận bước phê duyệt công văn đi. Chứng thư do CA nội bộ cấp phục vụ kiểm thử; chưa tích hợp chứng thư nghiệp vụ bên ngoài, vì vậy không mặc định tương đương con dấu vật lý."
+  },
+  {
+    "location": "body/Dịch vụ Ký số (Sign Service) là thành phần chịu trách nhiệm",
+    "before": "Dịch vụ Ký số (Sign Service) là thành phần chịu trách nhiệm thực thi các nghiệp vụ liên quan đến tính pháp lý, tính toàn vẹn và xác thực của văn bản. Trong bối cảnh chuyển đổi số tại Nhà trường, dịch vụ này đóng vai trò thay thế con dấu vật lý và chữ ký tay truyền thống bằng các thuật toán mã hóa hiện đại.",
+    "after": "Dịch vụ Ký số (Sign Service) thực hiện ký và xác minh PDF theo vai trò, đơn vị và giai đoạn công văn. Bản triển khai sử dụng chứng thư do CA nội bộ cấp phục vụ thử nghiệm; chưa tích hợp dịch vụ chứng thực nghiệp vụ bên ngoài. Kết quả xác minh phản ánh tính toàn vẹn và các điều kiện tin cậy đã kiểm tra."
+  },
+  {
+    "location": "body/Dịch vụ sử dụng các thuật toán băm (Hashing)",
+    "before": "Dịch vụ sử dụng các thuật toán băm (Hashing) và mã hóa khóa công khai (RSA/ECC). Một khi văn bản đã được ký, bất kỳ sự thay đổi nhỏ nào vào nội dung tệp PDF cũng sẽ làm chữ ký số mất hiệu lực, giúp phát hiện sớm các hành vi giả mạo văn bản.",
+    "after": "Dịch vụ ký PDF bằng RSA và SHA-256/CMS. Mỗi chữ ký bảo vệ dữ liệu trong phạm vi đã ký; chế độ ký nối tiếp giữ các chữ ký trước. Xác minh đồng thời kiểm tra tính toàn vẹn và yêu cầu chữ ký cuối bao phủ toàn bộ PDF hiện hành để phát hiện nội dung được thêm hoặc thay đổi sau ký."
+  },
+  {
+    "location": "body/Ứng dụng thực tế: Khi Document Service hoàn tất việc tải lên",
+    "before": "Ứng dụng thực tế: Khi Document Service hoàn tất việc tải lên, nó chỉ cần đẩy một \"thông báo upload\" vào Kafka. OCR Service sẽ tự động bắt tín hiệu này để \"xử lý OCR\" khi có tài nguyên rảnh. Cơ chế này giúp hệ thống chịu tải cực tốt ngay cả khi hàng trăm cán bộ cùng nộp công văn trong một thời điểm.",
+    "after": "Ứng dụng thực tế: tải tệp chỉ lưu nguồn. Khi Văn thư hoặc Admin gửi lệnh OCR trong hồ sơ, Document Service lưu OcrJobs và trả HTTP 202; outbox chuyển JobId qua Kafka. Worker kiểm tra quyền, giai đoạn và phiên bản nguồn trước khi gọi OCR Service. Trong lúc Queued/Running, hồ sơ chưa được trình duyệt."
+  },
+  {
+    "location": "body/Sự phối hợp tổng thể: Sự kết hợp giữa Kafka",
+    "before": "Sự phối hợp tổng thể: Sự kết hợp giữa Kafka (Giao tiếp), PostgreSQL (Metadata) và MinIO (Tệp vật lý) tạo nên một thế chân kiềng vững chắc. Mô hình này đảm bảo dữ liệu của Nhà trường không bao giờ bị thất thoát, quy trình xử lý luôn thông suốt và hệ thống có khả năng mở rộng không giới hạn trong tương lai.",
+    "after": "Sự phối hợp tổng thể: Kafka phân phối lệnh, PostgreSQL giữ metadata và trạng thái tác vụ, MinIO giữ tệp. Giao dịch cơ sở dữ liệu không bao gồm MinIO; hệ thống cần cơ chế thử lại, đối soát và sao lưu. Xóa hồ sơ kiểm thử vẫn giữ bản ghi chữ ký và PDF bằng chứng; chỉ dọn tệp đủ điều kiện."
+  },
+  {
+    "location": "test-reference",
+    "before": "Bảng 3.4.2 chọn các ca liên quan trực tiếp đến hai luồng ở mục 3.3 và quy trình OCR ở mục 3.2. Ký hiệu KT01 đến KT08 dùng để tra cứu trong chương này. Các bước thực hiện và cách ghi kết quả được trình bày tại Phụ lục B.",
+    "after": "Bảng 3.4.2 chọn các ca liên quan trực tiếp đến hai luồng ở mục 3.3 và quy trình OCR ở mục 3.2. Ký hiệu KT01 đến KT09 dùng để tra cứu trong chương này. Các bước thực hiện và cách ghi kết quả được trình bày tại Phụ lục B."
+  },
+  {
+    "location": "appendix-A5",
+    "before": "Gateway áp dụng quyền vận hành OCR cho Admin và Văn thư. API xử lý tệp đính kèm còn kiểm tra quyền trên hồ sơ.",
+    "after": "Qua Gateway, Admin và Văn thư chỉ được lấy model và đếm trang tệp thuộc hồ sơ. Các tuyến xử lý độc lập, nhận diện đồng bộ, xuất Word trực tiếp và health của OCR Service bị chặn. Chạy OCR bằng POST /api/documents/{id}/ocr-jobs; tải Word qua hồ sơ."
+  },
+  {
+    "location": "test-reference",
+    "before": "Các mã KT01 đến KT08 tương ứng với Bảng 3.4.2. Khi chạy lại, ghi ngày, phiên bản, môi trường, tài khoản theo vai trò, mã hồ sơ hoặc tệp mẫu, kết quả quan sát và minh chứng. Với các ca nghiệm thu thủ công, ghi Đạt hoặc Không đạt sau khi có kết quả thực tế.",
+    "after": "Các mã KT01 đến KT09 tương ứng với Bảng 3.4.2. Khi chạy lại, ghi ngày, phiên bản, môi trường, tài khoản theo vai trò, mã hồ sơ hoặc tệp mẫu, kết quả quan sát và minh chứng. Với các ca nghiệm thu thủ công, ghi Đạt hoặc Không đạt sau khi có kết quả thực tế."
+  },
+  {
+    "location": "appendix-A5/POST /process",
+    "before": "Quyền OCR",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-A5/POST /process-upload",
+    "before": "Quyền OCR",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-A5/POST /export-word-upload",
+    "before": "Quyền OCR",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-A5/POST /input-info",
+    "before": "Quyền OCR",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-A5/GET /health",
+    "before": "Quyền OCR qua Gateway",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-A5/GET /llm/models",
+    "before": "Quyền OCR",
+    "after": "Admin/Văn thư"
+  },
+  {
+    "location": "appendix-A5/POST /llm/export-word-upload",
+    "before": "Quyền OCR",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-A5/POST /llm/recognize-upload",
+    "before": "Quyền OCR",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-A5/POST /llm/export-layout",
+    "before": "Quyền OCR",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-A5/POST /llm/documents/{id}/input-info",
+    "before": "Quyền OCR và quyền hồ sơ",
+    "after": "Admin/Văn thư; quyền hồ sơ"
+  },
+  {
+    "location": "appendix-A5/POST /llm/documents/{id}/recognize",
+    "before": "Quyền OCR và quyền hồ sơ",
+    "after": "Chặn qua Gateway"
+  },
+  {
+    "location": "appendix-B/KT09",
+    "before": "KT08. Nghiệm thu tải PDF bằng liên kết qua tên miền109",
+    "after": "KT09. Bảo toàn bằng chứng khi xóa hồ sơ kiểm thử"
+  },
+  {
+    "location": "appendix-B/KT09",
+    "before": "Điều kiện và dữ liệu. Có hồ sơ đã phát hành được cho phép chia sẻ, có bản PDF ký hợp lệ và quyền tạo liên kết.",
+    "after": "Điều kiện và dữ liệu. Dùng môi trường cô lập, tài khoản Admin, PDF và chứng thư thử. Ghi mã hồ sơ, bản ghi Signatures và các đường dẫn PDF của từng lượt ký trước khi xóa."
+  },
+  {
+    "location": "appendix-B/KT09",
+    "before": "Điều kiện và dữ liệu. Có hồ sơ đã phát hành được cho phép chia sẻ, có bản PDF ký hợp lệ và quyền tạo liên kết.",
+    "after": "1. Hủy rồi xóa vĩnh viễn hồ sơ với lý do và tên xác nhận. Kiểm tra hồ sơ không còn trong danh sách; đối chiếu bản ghi chữ ký, PDF và RetainedSignedFilesJson sau cleanup và thử lại."
+  },
+  {
+    "location": "appendix-B/KT09",
+    "before": "Điều kiện và dữ liệu. Có hồ sơ đã phát hành được cho phép chia sẻ, có bản PDF ký hợp lệ và quyền tạo liên kết.",
+    "after": "2. Trong cơ sở dữ liệu thử, kiểm tra UPDATE, DELETE và TRUNCATE Signatures bị từ chối; thêm chữ ký mới vẫn được. Thu hồi chứng thư thử rồi xác minh: báo trạng thái thu hồi và vẫn giữ bản ghi cùng PDF cũ."
+  },
+  {
+    "location": "appendix-B/KT09",
+    "before": "Điều kiện và dữ liệu. Có hồ sơ đã phát hành được cho phép chia sẻ, có bản PDF ký hợp lệ và quyền tạo liên kết.",
+    "after": "Kết quả mong đợi. Hồ sơ bị xóa, chữ ký và PDF bằng chứng còn nguyên; nguồn chưa ký chỉ được dọn khi hết tham chiếu. Thu hồi chứng thư không xóa chữ ký. Không thực hiện ca phá hủy này trên hồ sơ nghiệp vụ."
+  },
+  {
+    "location": "appendix-B/KT09",
+    "before": "Điều kiện và dữ liệu. Có hồ sơ đã phát hành được cho phép chia sẻ, có bản PDF ký hợp lệ và quyền tạo liên kết.",
+    "after": "Kết quả ghi nhận. Đợt tự động đã đạt 33 ca backend và 2 ca giao diện trong phạm vi fixture; bằng chứng tại outputs/signature-retention/verification.json. Nghiệm thu thủ công chưa thực hiện, để trống phiếu kết quả đến khi có minh chứng."
+  }
+]

@@ -1,0 +1,157 @@
+﻿table_name,column_name,data_type,is_nullable,column_default
+AppRoles,Id,uuid,NO,gen_random_uuid()
+AppRoles,RoleName,character varying,NO,
+AppRoles,Description,character varying,YES,
+AppUserRoles,UserId,uuid,NO,
+AppUserRoles,RoleId,uuid,NO,
+AppUsers,Id,uuid,NO,gen_random_uuid()
+AppUsers,Username,character varying,NO,
+AppUsers,PasswordHash,character varying,NO,
+AppUsers,FullName,character varying,NO,
+AppUsers,Email,character varying,YES,
+AppUsers,PhoneNumber,character varying,YES,
+AppUsers,DepartmentId,uuid,YES,
+AppUsers,IsActive,boolean,NO,true
+AppUsers,MustChangePassword,boolean,NO,false
+AppUsers,CreatedAt,timestamp with time zone,NO,(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)
+AppUsers,EmailVerifiedAt,timestamp with time zone,YES,
+AppUsers,Theme,character varying,NO,'light'::character varying
+Departments,Id,uuid,NO,gen_random_uuid()
+Departments,DeptName,character varying,NO,
+Departments,DeptCode,character varying,NO,
+Departments,ParentId,uuid,YES,
+Departments,Description,character varying,YES,
+Departments,CreatedAt,timestamp with time zone,NO,(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)
+DocumentProcesses,Id,uuid,NO,
+DocumentProcesses,DocId,uuid,NO,
+DocumentProcesses,FromUserId,uuid,NO,
+DocumentProcesses,ToUserId,uuid,YES,
+DocumentProcesses,Action,character varying,NO,
+DocumentProcesses,Comment,text,YES,
+DocumentProcesses,Timestamp,timestamp with time zone,NO,
+DocumentPurgeRecords,Id,uuid,NO,
+DocumentPurgeRecords,DocId,uuid,NO,
+DocumentPurgeRecords,Title,character varying,NO,
+DocumentPurgeRecords,OriginalStatus,character varying,NO,
+DocumentPurgeRecords,OriginalVersion,uuid,NO,
+DocumentPurgeRecords,ActorId,uuid,NO,
+DocumentPurgeRecords,Reason,character varying,NO,
+DocumentPurgeRecords,PurgedAt,timestamp with time zone,NO,
+DocumentPurgeRecords,ObjectNamesJson,jsonb,NO,
+DocumentPurgeRecords,FilesCleanedAt,timestamp with time zone,YES,
+DocumentPurgeRecords,CleanupAttempts,integer,NO,
+DocumentPurgeRecords,CleanupError,character varying,YES,
+DocumentPurgeRecords,RetainedSignedFilesJson,jsonb,NO,'[]'::jsonb
+DocumentTypes,Id,uuid,NO,
+DocumentTypes,TypeName,character varying,NO,
+DocumentTypes,Description,character varying,YES,
+Documents,Id,uuid,NO,
+Documents,DocNumber,character varying,YES,
+Documents,Title,character varying,NO,
+Documents,IssuedDate,date,YES,
+Documents,MinioPath,text,NO,
+Documents,OcrDataRaw,jsonb,YES,
+Documents,Status,character varying,NO,
+Documents,DocTypeId,uuid,NO,
+Documents,FileName,character varying,YES,
+Documents,ConcurrencyVersion,uuid,NO,'00000000-0000-0000-0000-000000000000'::uuid
+Documents,CreatedAt,timestamp with time zone,YES,
+Documents,CreatedById,uuid,YES,
+Documents,DeleteReason,character varying,YES,
+Documents,DeletedAt,timestamp with time zone,YES,
+Documents,DeletedById,uuid,YES,
+Documents,DeletionEligibilityConfirmed,boolean,NO,false
+Documents,FirstAssignedAt,timestamp with time zone,YES,
+Documents,FirstSubmittedAt,timestamp with time zone,YES,
+Documents,IsDeleted,boolean,NO,false
+Documents,OfficiallyReceivedAt,timestamp with time zone,YES,
+Documents,SigningStartedAt,timestamp with time zone,YES,
+Documents,AssignedToId,uuid,YES,
+Documents,AssignedToName,character varying,YES,
+Documents,IncomingDirectionPath,text,YES,
+Documents,IncomingOriginalPath,text,YES,
+Documents,ProcessingDepartmentId,uuid,YES,
+Documents,ProcessingDepartmentName,character varying,YES,
+Documents,DepartmentId,uuid,YES,
+Documents,DepartmentName,character varying,YES,
+Documents,IsSchoolWide,boolean,NO,false
+Documents,SignedPdfPath,text,YES,
+EmailVerificationTokens,Id,uuid,NO,gen_random_uuid()
+EmailVerificationTokens,UserId,uuid,NO,
+EmailVerificationTokens,Email,character varying,NO,
+EmailVerificationTokens,TokenHash,character varying,NO,
+EmailVerificationTokens,ExpiresAt,timestamp with time zone,NO,
+EmailVerificationTokens,IsUsed,boolean,NO,false
+EmailVerificationTokens,CreatedAt,timestamp with time zone,NO,(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)
+GeminiApiConfigs,Id,integer,NO,
+GeminiApiConfigs,ProtectedApiKey,text,NO,
+GeminiApiConfigs,UpdatedAtUtc,timestamp with time zone,NO,
+MonitoringEvents,Id,uuid,NO,gen_random_uuid()
+MonitoringEvents,Kind,text,NO,
+MonitoringEvents,Service,text,NO,
+MonitoringEvents,Level,text,NO,
+MonitoringEvents,Action,text,NO,
+MonitoringEvents,ActorId,uuid,YES,
+MonitoringEvents,ResourceId,uuid,YES,
+MonitoringEvents,Timestamp,timestamp with time zone,NO,now()
+MonitoringEvents,Method,text,NO,''::text
+MonitoringEvents,Path,text,NO,''::text
+MonitoringEvents,StatusCode,integer,NO,
+MonitoringEvents,TraceId,text,NO,
+MonitoringEvents,ElapsedMs,double precision,NO,0
+OcrEditedFileCleanup,ObjectName,text,NO,
+OcrEditedFileCleanup,DocumentId,uuid,NO,
+OcrEditedFileCleanup,CreatedAt,timestamp with time zone,NO,now()
+OcrJobs,Id,uuid,NO,
+OcrJobs,DocumentId,uuid,NO,
+OcrJobs,ActorId,uuid,NO,
+OcrJobs,SourcePath,text,NO,
+OcrJobs,SourceVersion,uuid,NO,
+OcrJobs,DocumentTitle,character varying,NO,
+OcrJobs,ModelId,character varying,NO,
+OcrJobs,Pages,character varying,NO,
+OcrJobs,Status,character varying,NO,
+OcrJobs,CreatedAt,timestamp with time zone,NO,now()
+OcrJobs,StartedAt,timestamp with time zone,YES,
+OcrJobs,CompletedAt,timestamp with time zone,YES,
+OcrJobs,Error,character varying,YES,
+OcrJobs,PublishedAt,timestamp with time zone,YES,
+PasswordResetTokens,Id,uuid,NO,
+PasswordResetTokens,UserId,uuid,NO,
+PasswordResetTokens,TokenHash,character varying,NO,
+PasswordResetTokens,ExpiresAt,timestamp with time zone,NO,
+PasswordResetTokens,IsUsed,boolean,NO,false
+PasswordResetTokens,CreatedAt,timestamp with time zone,NO,(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)
+PublicDocumentLinks,DocumentId,uuid,NO,
+PublicDocumentLinks,TokenHash,text,NO,
+PublicDocumentLinks,SignedPdfPath,text,NO,
+PublicDocumentLinks,CreatedById,uuid,NO,
+PublicDocumentLinks,CreatedAt,timestamp with time zone,NO,now()
+RefreshTokens,Id,uuid,NO,gen_random_uuid()
+RefreshTokens,UserId,uuid,NO,
+RefreshTokens,TokenHash,character varying,NO,
+RefreshTokens,AccessTokenJti,character varying,NO,
+RefreshTokens,ExpiresAt,timestamp with time zone,NO,
+RefreshTokens,CreatedAt,timestamp with time zone,NO,(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)
+RefreshTokens,RevokedAt,timestamp with time zone,YES,
+RefreshTokens,ReplacedByTokenHash,character varying,YES,
+RevokedAccessTokens,Id,uuid,NO,gen_random_uuid()
+RevokedAccessTokens,UserId,uuid,NO,
+RevokedAccessTokens,Jti,character varying,NO,
+RevokedAccessTokens,ExpiresAt,timestamp with time zone,NO,
+RevokedAccessTokens,RevokedAt,timestamp with time zone,NO,(CURRENT_TIMESTAMP AT TIME ZONE 'UTC'::text)
+Signatures,Id,uuid,NO,
+Signatures,DocId,uuid,NO,
+Signatures,SignerId,uuid,NO,
+Signatures,SignatureType,character varying,NO,
+Signatures,SignedAt,timestamp with time zone,NO,
+Signatures,SignedFilePath,text,YES,
+UserNotifications,Id,uuid,NO,gen_random_uuid()
+UserNotifications,UserId,uuid,NO,
+UserNotifications,EventKey,text,NO,
+UserNotifications,Kind,text,NO,
+UserNotifications,Message,text,NO,
+UserNotifications,TargetUrl,text,NO,
+UserNotifications,DocumentId,uuid,YES,
+UserNotifications,Timestamp,timestamp with time zone,NO,now()
+UserNotifications,ReadAt,timestamp with time zone,YES,

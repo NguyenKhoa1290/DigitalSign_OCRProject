@@ -52,6 +52,12 @@ body {
 .table-meta, .form-hint, .file-upload-hint, .pagination-info { line-height: 1.6; }
 .table th, .detail-label { line-height: 1.5; }
 
+/* Keep explanatory/status text separate from the action immediately below it. */
+.card-body > p:not(.alert) + .btn,
+.card-body > p:not(.alert) + .page-actions {
+    margin-block-start: 16px;
+}
+
 /* Document content follows its own layout, independently of UI text spacing. */
 .ocr-document {
     letter-spacing: normal;

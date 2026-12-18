@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1366,
+    "theme": "light",
+    "gap": 16,
+    "left": 337,
+    "right": 504.046875,
+    "overflow": false
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "gap": 16,
+    "left": 337,
+    "right": 504.046875,
+    "overflow": false
+  },
+  {
+    "width": 300,
+    "theme": "light",
+    "gap": 16,
+    "left": 23,
+    "right": 190.046875,
+    "overflow": false
+  },
+  {
+    "width": 300,
+    "theme": "dark",
+    "gap": 16,
+    "left": 23,
+    "right": 190.046875,
+    "overflow": false
+  }
+]

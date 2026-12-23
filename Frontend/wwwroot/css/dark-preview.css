@@ -119,7 +119,11 @@
 :root[data-theme="dark"] .modal-close:hover { background: #3b5975; color: #fff; }
 :root[data-theme="dark"] :is(.alert-danger, .login-error) { background: #46262e; color: #ffb3b9; }
 :root[data-theme="dark"] .alert-warning { background: #41351e; color: #ffe0a4; }
-:root[data-theme="dark"] .alert-info { background: #203b53; color: #c0e4ff; }
+:root[data-theme="dark"] .alert-info {
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    border-color: var(--color-border-light);
+}
 :root[data-theme="dark"] .alert-success { background: #14392b; color: #9be9bd; }
 
 :root[data-theme="dark"] .gemini-settings-status {

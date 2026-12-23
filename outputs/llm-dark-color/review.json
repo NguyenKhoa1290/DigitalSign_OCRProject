@@ -1,0 +1,14 @@
+[
+  {
+    "dark": false,
+    "background": "rgba(240, 248, 255, 0.78)",
+    "text": "rgb(82, 111, 131)",
+    "title": "rgb(22, 115, 69)"
+  },
+  {
+    "dark": true,
+    "background": "rgb(16, 28, 41)",
+    "text": "rgb(180, 199, 216)",
+    "title": "rgb(155, 233, 189)"
+  }
+]

@@ -121,6 +121,15 @@
 :root[data-theme="dark"] .alert-warning { background: #41351e; color: #ffe0a4; }
 :root[data-theme="dark"] .alert-info { background: #203b53; color: #c0e4ff; }
 :root[data-theme="dark"] .alert-success { background: #14392b; color: #9be9bd; }
+
+:root[data-theme="dark"] .gemini-settings-status {
+    background: var(--color-bg);
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+}
+:root[data-theme="dark"] .gemini-settings-status.is-configured strong { color: #9be9bd; }
+:root[data-theme="dark"] .gemini-settings-status.is-missing strong { color: #ffe0a4; }
+:root[data-theme="dark"] .gemini-model-list { border-color: var(--color-border); }
 :root[data-theme="dark"] .upload-toast { background: #1a2e43; color: #e5eef7; border-color: #3b5268; border-top-color: #72c7fa; }
 :root[data-theme="dark"] :is(.upload-name, .upload-close) { color: #b4c7d8; }
 :root[data-theme="dark"] .upload-success { border-top-color: #69d9a0; }

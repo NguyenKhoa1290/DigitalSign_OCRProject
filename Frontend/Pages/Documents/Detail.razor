@@ -653,7 +653,7 @@ else
         _ocrJob = CanTrackOcr ? await DocumentService.GetLatestOcrJobAsync(Id) : null;
         _observedOcrState = _ocrJob == null ? "" : $"{_ocrJob.Id}:{_ocrJob.Status}";
         if (IsIncoming && _role == "Manager")
-            _actorDepartmentId = (await AdminService.GetUserAsync(_actorId))?.DepartmentId;
+            _actorDepartmentId = (await AdminService.GetCurrentUserAsync())?.DepartmentId;
         if (_imageDisplayUrl != null) await JS.InvokeVoidAsync("documentFiles.releaseUrl", _imageDisplayUrl);
         _imageDisplayUrl = null;
         if (_fileUrl != null) await JS.InvokeVoidAsync("documentFiles.releaseUrl", _fileUrl);

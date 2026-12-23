@@ -62,6 +62,10 @@
 
                     <!-- Sign Buttons -->
                     <div class="signature-actions">
+                        @if (_document.DocTypeName == "CongVanDen" && _document.Status == "PendingAssignment" && (_role == "Manager" || _role == "Admin"))
+                        {
+                            <a class="btn btn-primary" href="@($"/documents/{_document.Id}")">Ký phân công</a>
+                        }
                         @if (CanPersonalSign)
                         {
                             @if (_alreadySignedPersonal)

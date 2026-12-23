@@ -5,6 +5,17 @@ html {
     text-size-adjust: 100%;
 }
 
+/* Raise the containing stacking contexts as well as the select itself.
+   Glass cards create their own contexts through backdrop-filter/transform. */
+.app-layout :is(.card, .card-body, .form-group, .filter-bar,
+    .department-assignment-grid, .ocr-model-field):has(.custom-select-open) {
+    position: relative;
+    z-index: 60;
+    overflow: visible;
+}
+.app-layout .custom-select.custom-select-open { z-index: 61; }
+.app-layout .custom-select-open .custom-select-options { z-index: 62; }
+
 body {
     font-size: var(--font-size-body);
     line-height: var(--text-line-height);

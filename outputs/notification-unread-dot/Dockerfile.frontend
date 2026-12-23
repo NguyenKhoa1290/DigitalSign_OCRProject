@@ -1,0 +1,2 @@
+﻿FROM hau/frontend:before-unread-dot-20261223
+COPY Frontend/wwwroot/css/typography.css /usr/share/nginx/html/css/typography.css

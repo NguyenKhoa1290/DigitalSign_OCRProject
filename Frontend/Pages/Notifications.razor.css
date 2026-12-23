@@ -13,7 +13,16 @@
 .notification-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .notification-summary { color: var(--color-text-secondary); margin-bottom: 12px; }
 .notification-entry { margin-bottom: 12px; }
-.notification-new { border-left: 4px solid #304e8a; }
+.notification-new .notification-entry-top > strong::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-start: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+    vertical-align: middle;
+}
 .notification-entry-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .notification-entry p { margin-top: 10px; overflow-wrap: anywhere; }
 .notification-time { color: var(--color-text-secondary); font-size: 12px; }

@@ -5,6 +5,20 @@ html {
     text-size-adjust: 100%;
 }
 
+/* Unread marker follows the title; read state remains available as text. */
+.app-layout .notification-entry.notification-new { border-left-width: 1px; border-left-color: var(--color-border-light); }
+.app-layout .notification-new .notification-entry-top > strong::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-start: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+    vertical-align: middle;
+}
+:root[data-theme="dark"] .notification-new .notification-entry-top > strong::after { background: #ff9299; }
+
 /* Raise the containing stacking contexts as well as the select itself.
    Glass cards create their own contexts through backdrop-filter/transform. */
 .app-layout :is(.card, .card-body, .form-group, .filter-bar,

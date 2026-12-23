@@ -5,6 +5,33 @@ html {
     text-size-adjust: 100%;
 }
 
+.app-layout .signature-tabs {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    gap: 6px;
+    padding: 5px;
+    margin-bottom: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-surface);
+    background: var(--color-surface);
+}
+.app-layout .signature-tabs::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 5px auto 5px 5px;
+    width: calc((100% - 16px) / 2);
+    border-radius: 8px;
+    background: var(--color-primary-light);
+    transition: transform 180ms ease;
+}
+.app-layout .signature-tabs.signature-tabs-signed::before { transform: translateX(calc(100% + 6px)); }
+.app-layout .signature-tabs .tab-btn { flex: 1; min-width: 100px; }
+.app-layout .signature-tabs .tab-btn { border: 0; border-radius: 8px; padding: 10px 20px; }
+.app-layout .signature-tabs .tab-btn.active { background: transparent; color: var(--color-primary); }
+@media (prefers-reduced-motion: reduce) { .app-layout .signature-tabs::before { transition: none; } }
+
 /* Unread marker follows the title; read state remains available as text. */
 .app-layout .notification-entry.notification-new { border-left-width: 1px; border-left-color: var(--color-border-light); }
 .app-layout .notification-new .notification-entry-top > strong::after {

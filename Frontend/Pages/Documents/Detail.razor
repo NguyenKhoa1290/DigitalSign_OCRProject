@@ -70,7 +70,7 @@ else
         }
         @if (CanAssign)
         {
-            <button class="btn btn-outline" @onclick="OpenAssignModal" disabled="@_isActionLoading">Phân công xử lý</button>
+            <button class="btn btn-outline" @onclick="OpenAssignModal" disabled="@_isActionLoading">Ký phân công</button>
         }
         @if (!string.IsNullOrWhiteSpace(_document.MinioPath))
         {

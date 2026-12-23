@@ -168,7 +168,7 @@ else
     }
     else
     {
-        <div class="tab-bar signature-tabs" role="tablist" aria-label="Danh sách ký số">
+        <div class="tab-bar signature-tabs @(_listView == "signed" ? "signature-tabs-signed" : "")" role="tablist" aria-label="Danh sách ký số">
             <button type="button" class="tab-btn @(_listView == "pending" ? "active" : "")" role="tab" aria-selected="@(_listView == "pending")" @onclick='() => SetListView("pending")'>Chờ ký</button>
             <button type="button" class="tab-btn @(_listView == "signed" ? "active" : "")" role="tab" aria-selected="@(_listView == "signed")" @onclick='() => SetListView("signed")'>Đã ký</button>
         </div>
@@ -266,6 +266,8 @@ else
     private PagedResult<DocumentDto>? _list;
     private string _listView = "pending";
     private int _listPage = 1;
+    private readonly Dictionary<(string View, int Page), PagedResult<DocumentDto>> _listCache = new();
+    private readonly Dictionary<string, int> _viewPages = new();
 
     private bool _showSignModal;
     private string _signType = "";
@@ -296,18 +298,35 @@ else
             _alreadySignedPersonal = Guid.TryParse(actor, out var actorId) && _signatures?.Any(s => s.SignerId == actorId && s.SignatureType == "PersonalSignature") == true;
             _alreadySignedLegal = Guid.TryParse(actor, out actorId) && _signatures?.Any(s => s.SignerId == actorId && s.SignatureType == "LegalSeal") == true;
         }
-        else await LoadList();
+        else
+        {
+            _listCache.Clear();
+            var pending = await DocumentService.GetSigningDocumentsAsync("pending", 1);
+            var signed = await DocumentService.GetSigningDocumentsAsync("signed", 1);
+            if (pending != null) _listCache[("pending", 1)] = pending;
+            if (signed != null) _listCache[("signed", 1)] = signed;
+            _listCache.TryGetValue((_listView, _listPage), out _list);
+        }
 
         _isLoading = false;
     }
 
     private async Task LoadList()
     {
-        _isLoading = true;
-        _list = await DocumentService.GetSigningDocumentsAsync(_listView, _listPage);
-        _isLoading = false;
+        var key = (_listView, _listPage);
+        if (_listCache.TryGetValue(key, out var cached)) { _list = cached; return; }
+        var result = await DocumentService.GetSigningDocumentsAsync(key._listView, key._listPage);
+        if (result != null) _listCache[key] = result;
+        if (_listView == key._listView && _listPage == key._listPage) _list = result;
     }
-    private async Task SetListView(string view) { _listView = view; _listPage = 1; await LoadList(); }
+    private async Task SetListView(string view)
+    {
+        if (_listView == view) return;
+        _viewPages[_listView] = _listPage;
+        _listView = view;
+        _listPage = _viewPages.GetValueOrDefault(view, 1);
+        await LoadList();
+    }
     private async Task PreviousListPage() { if (_listPage > 1) { _listPage--; await LoadList(); } }
     private async Task NextListPage() { if (_list?.HasNextPage == true) { _listPage++; await LoadList(); } }
 

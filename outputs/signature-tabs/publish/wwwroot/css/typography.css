@@ -1,0 +1,159 @@
+/* Stable CSS sizes across pixel densities; viewport layout and browser zoom remain responsive. */
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+.app-layout .signature-tabs {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    gap: 6px;
+    padding: 5px;
+    margin-bottom: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-surface);
+    background: var(--color-surface);
+}
+.app-layout .signature-tabs::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 5px auto 5px 5px;
+    width: calc((100% - 16px) / 2);
+    border-radius: 8px;
+    background: var(--color-primary-light);
+    transition: transform 180ms ease;
+}
+.app-layout .signature-tabs.signature-tabs-signed::before { transform: translateX(calc(100% + 6px)); }
+.app-layout .signature-tabs .tab-btn { flex: 1; min-width: 100px; }
+.app-layout .signature-tabs .tab-btn { border: 0; border-radius: 8px; padding: 10px 20px; }
+.app-layout .signature-tabs .tab-btn.active { background: transparent; color: var(--color-primary); }
+@media (prefers-reduced-motion: reduce) { .app-layout .signature-tabs::before { transition: none; } }
+
+/* Unread marker follows the title; read state remains available as text. */
+.app-layout .notification-entry.notification-new { border-left-width: 1px; border-left-color: var(--color-border-light); }
+.app-layout .notification-new .notification-entry-top > strong::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-start: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+    vertical-align: middle;
+}
+:root[data-theme="dark"] .notification-new .notification-entry-top > strong::after { background: #ff9299; }
+
+/* Raise the containing stacking contexts as well as the select itself.
+   Glass cards create their own contexts through backdrop-filter/transform. */
+.app-layout :is(.card, .card-body, .form-group, .filter-bar,
+    .department-assignment-grid, .ocr-model-field):has(.custom-select-open) {
+    position: relative;
+    z-index: 60;
+    overflow: visible;
+}
+.app-layout .custom-select.custom-select-open { z-index: 61; }
+.app-layout .custom-select-open .custom-select-options { z-index: 62; }
+
+body {
+    font-size: var(--font-size-body);
+    line-height: var(--text-line-height);
+    letter-spacing: var(--text-letter-spacing);
+    word-spacing: var(--text-word-spacing);
+}
+
+/* Keep multiline fields inside their form, with internal scrolling for long text. */
+.app-layout textarea.form-control,
+.login-page textarea.form-control {
+    resize: none;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: clamp(120px, 22dvh, 200px);
+    min-height: min(120px, 35dvh);
+    max-height: 35dvh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.app-layout .page-title, .login-title {
+    font-size: 24px;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+}
+
+.app-layout .card-title, .app-layout .modal-title {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.app-layout .btn, .login-page .btn {
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    word-spacing: 0.04em;
+    padding-block: 8px;
+    white-space: normal;
+}
+
+.app-layout .form-control, .login-page .form-control, .custom-select-option {
+    font-size: var(--font-size-control);
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+    word-spacing: 0.04em;
+}
+
+.app-layout .form-label, .login-page .form-label, .nav-item {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.table td, .detail-value, .timeline-title, .timeline-desc, .alert {
+    line-height: 1.65;
+}
+
+.table td, .detail-value { font-size: 15px; }
+.table-meta, .form-hint, .file-upload-hint, .pagination-info { line-height: 1.6; }
+.table th, .detail-label { line-height: 1.5; }
+
+/* Keep explanatory/status text separate from the action immediately below it. */
+.card-body > p:not(.alert) + .btn,
+.card-body > p:not(.alert) + .page-actions {
+    margin-block-start: 16px;
+}
+
+/* Mobile notes need room between wrapped lines and successive explanations. */
+@media (max-width: 767px) {
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta, .table-meta,
+        .page-subtitle, .department-assignment-hint, .department-assignment-summary,
+        .document-hold-hint, .ocr-limit, .ocr-source-summary span,
+        .ocr-review-notes, .ocr-edited-summary, .profile-theme-description p),
+    .login-page :is(.login-subtitle, .login-footer, .verification-hint,
+        .otp-hint, .first-login-success-note, .security-notice-text) {
+        line-height: 1.9;
+    }
+
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta,
+        .department-assignment-hint),
+    .login-page :is(.verification-hint, .otp-hint, .first-login-success-note) {
+        display: block;
+        margin-block-start: 10px;
+    }
+
+    .app-layout :is(.ocr-review-notes, .ocr-edited-summary) p + p,
+    .app-layout .ocr-review-notes li + li {
+        margin-block-start: 10px;
+    }
+
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta) + :is(.btn, .page-actions) {
+        margin-block-start: 16px;
+    }
+}
+
+/* Document content follows its own layout, independently of UI text spacing. */
+.ocr-document {
+    letter-spacing: normal;
+    word-spacing: normal;
+}

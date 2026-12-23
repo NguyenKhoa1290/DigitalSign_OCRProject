@@ -16,89 +16,185 @@ build_property.EntryPointFilePath =
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = HauDocumentApp
 build_property.RootNamespace = HauDocumentApp
-build_property.ProjectDir = F:\DigitalSign_OCRProject\Frontend\
+build_property.ProjectDir = E:\DigitalSign_OCRProject\Frontend\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = false
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = F:\DigitalSign_OCRProject\Frontend
+build_property.MSBuildProjectDirectory = E:\DigitalSign_OCRProject\Frontend
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[F:/DigitalSign_OCRProject/Frontend/App.razor]
+[E:/DigitalSign_OCRProject/Frontend/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Layout/EmptyLayout.razor]
+[E:/DigitalSign_OCRProject/Frontend/Layout/EmptyLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEVtcHR5TGF5b3V0LnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Pages/Admin/Certificates.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQ2VydGlmaWNhdGVzLnJhem9y
+[E:/DigitalSign_OCRProject/Frontend/Pages/Documents/GeminiOcrScan.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXEdlbWluaU9jclNjYW4ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Pages/Admin/Departments.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGVwYXJ0bWVudHMucmF6b3I=
+[E:/DigitalSign_OCRProject/Frontend/Pages/Documents/OcrResult.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXE9jclJlc3VsdC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Pages/Admin/Users.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnMucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
-[F:/DigitalSign_OCRProject/Frontend/Pages/Dashboard.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
-[F:/DigitalSign_OCRProject/Frontend/Pages/Documents/Create.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXENyZWF0ZS5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[F:/DigitalSign_OCRProject/Frontend/Pages/Documents/Detail.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXERldGFpbC5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[F:/DigitalSign_OCRProject/Frontend/Pages/Documents/Index.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXEluZGV4LnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
-[F:/DigitalSign_OCRProject/Frontend/Pages/Login.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4ucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
-[F:/DigitalSign_OCRProject/Frontend/Pages/Signatures/Index.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2lnbmF0dXJlc1xJbmRleC5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[F:/DigitalSign_OCRProject/Frontend/Shared/ConfirmDialog.razor]
+[E:/DigitalSign_OCRProject/Frontend/Shared/ConfirmDialog.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbmZpcm1EaWFsb2cucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Shared/DepartmentTreeNode.razor]
+[E:/DigitalSign_OCRProject/Frontend/Shared/DepartmentTreeNode.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXERlcGFydG1lbnRUcmVlTm9kZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Shared/LoadingSpinner.razor]
+[E:/DigitalSign_OCRProject/Frontend/Shared/DocumentPermanentDeleteDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXERvY3VtZW50UGVybWFuZW50RGVsZXRlRGlhbG9nLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/LoadingSpinner.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXExvYWRpbmdTcGlubmVyLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Shared/RedirectToLogin.razor]
+[E:/DigitalSign_OCRProject/Frontend/Shared/RedirectToLogin.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXFJlZGlyZWN0VG9Mb2dpbi5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Shared/StatusBadge.razor]
+[E:/DigitalSign_OCRProject/Frontend/Shared/StatusBadge.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXFN0YXR1c0JhZGdlLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/_Imports.razor]
+[E:/DigitalSign_OCRProject/Frontend/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[F:/DigitalSign_OCRProject/Frontend/Layout/MainLayout.razor]
+[E:/DigitalSign_OCRProject/Frontend/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-r1gjb39ice
 
-[F:/DigitalSign_OCRProject/Frontend/Layout/NavMenu.razor]
+[E:/DigitalSign_OCRProject/Frontend/Layout/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-63kntdloo1
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Admin/Activity.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQWN0aXZpdHkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-ufs5nsew08
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Admin/Certificates.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQ2VydGlmaWNhdGVzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-gacwemiy66
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Admin/Departments.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGVwYXJ0bWVudHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-28pjhsbejw
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Admin/GeminiSettings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cR2VtaW5pU2V0dGluZ3MucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-h039gb6sw9
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Admin/Organization.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cT3JnYW5pemF0aW9uLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-q2hcjkhq1f
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Admin/SystemLogs.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU3lzdGVtTG9ncy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-07dwt3fcth
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Admin/Users.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-770jaaez8z
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-qvzh2rxx4c
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Documents/Create.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXENyZWF0ZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-cyyrdxj2jb
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Documents/Deleted.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXERlbGV0ZWQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-4egyuhlqi1
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Documents/Detail.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXERldGFpbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-eo4s0izygq
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Documents/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRzXEluZGV4LnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-d8mo7dzw3u
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/FirstLogin.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRmlyc3RMb2dpbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-9myyz3csrj
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/ForgotPassword.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9yZ290UGFzc3dvcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-7d6vw8utw5
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Login.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-hvwtd8f9pw
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Notifications.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTm90aWZpY2F0aW9ucy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-ei14h6si1a
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Profile.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-g73vmk4uui
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/ResetPassword.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVzZXRQYXNzd29yZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-fjv3wauipt
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Signatures/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2lnbmF0dXJlc1xJbmRleC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-1j70pd0ja9
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Signatures/MyCertificate.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2lnbmF0dXJlc1xNeUNlcnRpZmljYXRlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-9s0mk9wl7h
+
+[E:/DigitalSign_OCRProject/Frontend/Pages/Signatures/VerifyFile.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2lnbmF0dXJlc1xWZXJpZnlGaWxlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-kn9bqjdy7f
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/CustomSelect.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEN1c3RvbVNlbGVjdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-50bx6f3t73
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/DepartmentAssignmentPicker.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXERlcGFydG1lbnRBc3NpZ25tZW50UGlja2VyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-szu893nhvk
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/DocumentDeletionDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXERvY3VtZW50RGVsZXRpb25EaWFsb2cucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-zzbzwbvsud
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/EventJournal.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEV2ZW50Sm91cm5hbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-4hnpj70mj3
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/GeminiLayoutBlock.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEdlbWluaUxheW91dEJsb2NrLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-0c3hsuhdpk
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/GeminiOcrPanel.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEdlbWluaU9jclBhbmVsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-wywqwzf8ox
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/GeminiOcrResultView.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEdlbWluaU9jclJlc3VsdFZpZXcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-b690bkax79
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/NotificationBell.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5vdGlmaWNhdGlvbkJlbGwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-mjljfc52zf
+
+[E:/DigitalSign_OCRProject/Frontend/Shared/UploadProgressToast.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXFVwbG9hZFByb2dyZXNzVG9hc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-memccp2b67

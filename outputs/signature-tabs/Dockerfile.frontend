@@ -1,0 +1,2 @@
+﻿FROM hau/frontend:local
+COPY outputs/signature-tabs/publish/wwwroot/ /usr/share/nginx/html/

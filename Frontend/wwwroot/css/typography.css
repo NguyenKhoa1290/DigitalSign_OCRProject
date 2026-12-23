@@ -37,6 +37,20 @@ body {
     word-spacing: var(--text-word-spacing);
 }
 
+/* Keep multiline fields inside their form, with internal scrolling for long text. */
+.app-layout textarea.form-control,
+.login-page textarea.form-control {
+    resize: none;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: clamp(120px, 22dvh, 200px);
+    min-height: min(120px, 35dvh);
+    max-height: 35dvh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
 .app-layout .page-title, .login-title {
     font-size: 24px;
     line-height: 1.4;

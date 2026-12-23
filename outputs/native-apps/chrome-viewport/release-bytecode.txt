@@ -1,0 +1,1355 @@
+﻿Compiled from "MainActivity.java"
+public final class vn.hau.documents.MainActivity extends android.app.Activity {
+  private static final java.lang.String HOME;
+
+  private static final java.lang.String NATIVE_PATH;
+
+  private static final int CHOOSE_FILE;
+
+  private static final int SAVE_FILE;
+
+  private static final long MAX_BYTES;
+
+  private android.webkit.WebView web;
+
+  private android.widget.FrameLayout root;
+
+  private android.widget.ProgressBar progress;
+
+  private android.widget.LinearLayout error;
+
+  private android.webkit.ValueCallback<android.net.Uri[]> fileCallback;
+
+  private final java.util.concurrent.ExecutorService io;
+
+  private java.io.File pendingFile;
+
+  private java.io.FileOutputStream pendingOutput;
+
+  private java.lang.String pendingId;
+
+  private java.lang.String pendingName;
+
+  private java.lang.String pendingMime;
+
+  private long received;
+
+  private boolean choosingSave;
+
+  private boolean destroyed;
+
+  private boolean modernViewport;
+
+  public vn.hau.documents.MainActivity();
+    Code:
+       0: aload_0
+       1: invokespecial #68                 // Method android/app/Activity."<init>":()V
+       4: aload_0
+       5: invokestatic  #71                 // Method java/util/concurrent/Executors.newSingleThreadExecutor:()Ljava/util/concurrent/ExecutorService;
+       8: putfield      #77                 // Field io:Ljava/util/concurrent/ExecutorService;
+      11: return
+
+  public void onCreate(android.os.Bundle);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #81                 // Method android/app/Activity.onCreate:(Landroid/os/Bundle;)V
+       5: aload_0
+       6: new           #85                 // class android/widget/FrameLayout
+       9: dup
+      10: aload_0
+      11: invokespecial #87                 // Method android/widget/FrameLayout."<init>":(Landroid/content/Context;)V
+      14: putfield      #28                 // Field root:Landroid/widget/FrameLayout;
+      17: aload_0
+      18: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+      21: sipush        238
+      24: sipush        246
+      27: sipush        251
+      30: invokestatic  #90                 // Method android/graphics/Color.rgb:(III)I
+      33: invokevirtual #96                 // Method android/widget/FrameLayout.setBackgroundColor:(I)V
+      36: aload_0
+      37: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+      40: iconst_0
+      41: invokevirtual #100                // Method android/widget/FrameLayout.setFitsSystemWindows:(Z)V
+      44: aload_0
+      45: aload_0
+      46: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+      49: invokevirtual #104                // Method setContentView:(Landroid/view/View;)V
+      52: invokestatic  #108                // Method android/webkit/WebView.getCurrentWebViewPackage:()Landroid/content/pm/PackageInfo;
+      55: astore_2
+      56: aload_0
+      57: getstatic     #114                // Field android/os/Build$VERSION.SDK_INT:I
+      60: bipush        30
+      62: if_icmplt     93
+      65: aload_2
+      66: ifnull        93
+      69: aload_2
+      70: getfield      #120                // Field android/content/pm/PackageInfo.versionName:Ljava/lang/String;
+      73: ldc           #126                // String \\.
+      75: invokevirtual #128                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      78: iconst_0
+      79: aaload
+      80: invokestatic  #134                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      83: sipush        139
+      86: if_icmplt     93
+      89: iconst_1
+      90: goto          94
+      93: iconst_0
+      94: putfield      #43                 // Field modernViewport:Z
+      97: goto          106
+     100: astore_3
+     101: aload_0
+     102: iconst_0
+     103: putfield      #43                 // Field modernViewport:Z
+     106: aload_0
+     107: invokevirtual #142                // Method getWindow:()Landroid/view/Window;
+     110: bipush        16
+     112: invokevirtual #148                // Method android/view/Window.setSoftInputMode:(I)V
+     115: aload_0
+     116: getfield      #43                 // Field modernViewport:Z
+     119: ifeq          142
+     122: aload_0
+     123: invokevirtual #142                // Method getWindow:()Landroid/view/Window;
+     126: iconst_0
+     127: invokevirtual #153                // Method android/view/Window.setDecorFitsSystemWindows:(Z)V
+     130: aload_0
+     131: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+     134: invokedynamic #156,  0            // InvokeDynamic #0:onApplyWindowInsets:()Landroid/view/View$OnApplyWindowInsetsListener;
+     139: invokevirtual #160                // Method android/widget/FrameLayout.setOnApplyWindowInsetsListener:(Landroid/view/View$OnApplyWindowInsetsListener;)V
+     142: aload_0
+     143: invokespecial #164                // Method createWebView:()V
+     146: aload_1
+     147: ifnull        161
+     150: aload_0
+     151: getfield      #24                 // Field web:Landroid/webkit/WebView;
+     154: aload_1
+     155: invokevirtual #167                // Method android/webkit/WebView.restoreState:(Landroid/os/Bundle;)Landroid/webkit/WebBackForwardList;
+     158: ifnonnull     170
+     161: aload_0
+     162: getfield      #24                 // Field web:Landroid/webkit/WebView;
+     165: ldc           #171                // String https://hauquanlycongvan.com/
+     167: invokevirtual #173                // Method android/webkit/WebView.loadUrl:(Ljava/lang/String;)V
+     170: return
+    Exception table:
+       from    to  target type
+          56    97   100   Class java/lang/RuntimeException
+
+  private void createWebView();
+    Code:
+       0: aload_0
+       1: new           #109                // class android/webkit/WebView
+       4: dup
+       5: aload_0
+       6: invokespecial #176                // Method android/webkit/WebView."<init>":(Landroid/content/Context;)V
+       9: putfield      #24                 // Field web:Landroid/webkit/WebView;
+      12: aload_0
+      13: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+      16: aload_0
+      17: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      20: new           #177                // class android/widget/FrameLayout$LayoutParams
+      23: dup
+      24: iconst_m1
+      25: iconst_m1
+      26: invokespecial #179                // Method android/widget/FrameLayout$LayoutParams."<init>":(II)V
+      29: invokevirtual #182                // Method android/widget/FrameLayout.addView:(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+      32: aload_0
+      33: new           #186                // class android/widget/ProgressBar
+      36: dup
+      37: aload_0
+      38: aconst_null
+      39: ldc           #190                // int 16842872
+      41: invokespecial #191                // Method android/widget/ProgressBar."<init>":(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+      44: putfield      #50                 // Field progress:Landroid/widget/ProgressBar;
+      47: aload_0
+      48: getfield      #50                 // Field progress:Landroid/widget/ProgressBar;
+      51: bipush        100
+      53: invokevirtual #194                // Method android/widget/ProgressBar.setMax:(I)V
+      56: new           #177                // class android/widget/FrameLayout$LayoutParams
+      59: dup
+      60: iconst_m1
+      61: aload_0
+      62: iconst_3
+      63: invokespecial #197                // Method dp:(I)I
+      66: bipush        48
+      68: invokespecial #203                // Method android/widget/FrameLayout$LayoutParams."<init>":(III)V
+      71: astore_1
+      72: aload_0
+      73: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+      76: aload_0
+      77: getfield      #50                 // Field progress:Landroid/widget/ProgressBar;
+      80: aload_1
+      81: invokevirtual #182                // Method android/widget/FrameLayout.addView:(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+      84: aload_0
+      85: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      88: invokevirtual #206                // Method android/webkit/WebView.getSettings:()Landroid/webkit/WebSettings;
+      91: astore_2
+      92: aload_2
+      93: iconst_1
+      94: invokevirtual #210                // Method android/webkit/WebSettings.setJavaScriptEnabled:(Z)V
+      97: aload_2
+      98: iconst_1
+      99: invokevirtual #215                // Method android/webkit/WebSettings.setDomStorageEnabled:(Z)V
+     102: aload_2
+     103: iconst_0
+     104: invokevirtual #218                // Method android/webkit/WebSettings.setAllowFileAccess:(Z)V
+     107: aload_2
+     108: iconst_1
+     109: invokevirtual #221                // Method android/webkit/WebSettings.setAllowContentAccess:(Z)V
+     112: aload_2
+     113: iconst_1
+     114: invokevirtual #224                // Method android/webkit/WebSettings.setMixedContentMode:(I)V
+     117: aload_2
+     118: iconst_1
+     119: invokevirtual #227                // Method android/webkit/WebSettings.setSupportMultipleWindows:(Z)V
+     122: aload_2
+     123: iconst_0
+     124: invokevirtual #230                // Method android/webkit/WebSettings.setBuiltInZoomControls:(Z)V
+     127: aload_2
+     128: iconst_1
+     129: invokevirtual #233                // Method android/webkit/WebSettings.setMediaPlaybackRequiresUserGesture:(Z)V
+     132: aload_2
+     133: new           #236                // class java/lang/StringBuilder
+     136: dup
+     137: invokespecial #238                // Method java/lang/StringBuilder."<init>":()V
+     140: aload_2
+     141: invokevirtual #239                // Method android/webkit/WebSettings.getUserAgentString:()Ljava/lang/String;
+     144: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     147: ldc           #247                // String  HAUDocs/1.0.4
+     149: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     152: invokevirtual #249                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     155: invokevirtual #252                // Method android/webkit/WebSettings.setUserAgentString:(Ljava/lang/String;)V
+     158: invokestatic  #255                // Method android/webkit/CookieManager.getInstance:()Landroid/webkit/CookieManager;
+     161: iconst_1
+     162: invokevirtual #261                // Method android/webkit/CookieManager.setAcceptCookie:(Z)V
+     165: invokestatic  #255                // Method android/webkit/CookieManager.getInstance:()Landroid/webkit/CookieManager;
+     168: aload_0
+     169: getfield      #24                 // Field web:Landroid/webkit/WebView;
+     172: iconst_0
+     173: invokevirtual #264                // Method android/webkit/CookieManager.setAcceptThirdPartyCookies:(Landroid/webkit/WebView;Z)V
+     176: iconst_0
+     177: invokestatic  #270                // Method android/webkit/WebView.setWebContentsDebuggingEnabled:(Z)V
+     180: aload_0
+     181: getfield      #24                 // Field web:Landroid/webkit/WebView;
+     184: new           #273                // class vn/hau/documents/MainActivity$1
+     187: dup
+     188: aload_0
+     189: invokespecial #275                // Method vn/hau/documents/MainActivity$1."<init>":(Lvn/hau/documents/MainActivity;)V
+     192: invokevirtual #278                // Method android/webkit/WebView.setWebViewClient:(Landroid/webkit/WebViewClient;)V
+     195: aload_0
+     196: getfield      #24                 // Field web:Landroid/webkit/WebView;
+     199: new           #282                // class vn/hau/documents/MainActivity$2
+     202: dup
+     203: aload_0
+     204: invokespecial #284                // Method vn/hau/documents/MainActivity$2."<init>":(Lvn/hau/documents/MainActivity;)V
+     207: invokevirtual #285                // Method android/webkit/WebView.setWebChromeClient:(Landroid/webkit/WebChromeClient;)V
+     210: aload_0
+     211: getfield      #24                 // Field web:Landroid/webkit/WebView;
+     214: aload_0
+     215: invokedynamic #289,  0            // InvokeDynamic #1:onDownloadStart:(Lvn/hau/documents/MainActivity;)Landroid/webkit/DownloadListener;
+     220: invokevirtual #293                // Method android/webkit/WebView.setDownloadListener:(Landroid/webkit/DownloadListener;)V
+     223: return
+
+  private org.json.JSONObject handleTransfer(org.json.JSONObject) throws java.lang.Exception;
+    Code:
+       0: aload_1
+       1: ldc_w         #297                // String action
+       4: invokevirtual #299                // Method org/json/JSONObject.optString:(Ljava/lang/String;)Ljava/lang/String;
+       7: astore_2
+       8: aload_2
+       9: ldc_w         #305                // String notice
+      12: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      15: ifeq          44
+      18: aload_0
+      19: aload_1
+      20: ldc_w         #311                // String message
+      23: invokevirtual #299                // Method org/json/JSONObject.optString:(Ljava/lang/String;)Ljava/lang/String;
+      26: invokespecial #36                 // Method toast:(Ljava/lang/String;)V
+      29: new           #300                // class org/json/JSONObject
+      32: dup
+      33: invokespecial #313                // Method org/json/JSONObject."<init>":()V
+      36: ldc_w         #314                // String ok
+      39: iconst_1
+      40: invokevirtual #316                // Method org/json/JSONObject.put:(Ljava/lang/String;Z)Lorg/json/JSONObject;
+      43: areturn
+      44: aload_2
+      45: ldc_w         #320                // String begin
+      48: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      51: ifeq          256
+      54: aload_0
+      55: getfield      #322                // Field pendingFile:Ljava/io/File;
+      58: ifnonnull     68
+      61: aload_0
+      62: getfield      #12                 // Field choosingSave:Z
+      65: ifeq          79
+      68: new           #326                // class java/lang/Exception
+      71: dup
+      72: ldc_w         #328                // String H�y ho�n t?t l?u t?p tr??c.
+      75: invokespecial #330                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+      78: athrow
+      79: aload_1
+      80: ldc_w         #332                // String size
+      83: invokevirtual #334                // Method org/json/JSONObject.optLong:(Ljava/lang/String;)J
+      86: lstore_3
+      87: lload_3
+      88: lconst_0
+      89: lcmp
+      90: iflt          101
+      93: lload_3
+      94: ldc2_w        #338                // long 104857600l
+      97: lcmp
+      98: ifle          112
+     101: new           #326                // class java/lang/Exception
+     104: dup
+     105: ldc_w         #340                // String T?p v??t qu� 100 MB.
+     108: invokespecial #330                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+     111: athrow
+     112: aload_0
+     113: invokestatic  #342                // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
+     116: invokevirtual #348                // Method java/util/UUID.toString:()Ljava/lang/String;
+     119: putfield      #349                // Field pendingId:Ljava/lang/String;
+     122: aload_0
+     123: aload_1
+     124: ldc_w         #352                // String filename
+     127: ldc_w         #354                // String tai-lieu
+     130: invokevirtual #356                // Method org/json/JSONObject.optString:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     133: invokestatic  #359                // Method safeName:(Ljava/lang/String;)Ljava/lang/String;
+     136: putfield      #362                // Field pendingName:Ljava/lang/String;
+     139: aload_0
+     140: aload_1
+     141: ldc_w         #365                // String mime
+     144: ldc_w         #367                // String application/octet-stream
+     147: invokevirtual #356                // Method org/json/JSONObject.optString:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     150: putfield      #369                // Field pendingMime:Ljava/lang/String;
+     153: aload_0
+     154: getfield      #369                // Field pendingMime:Ljava/lang/String;
+     157: ldc_w         #372                // String [a-zA-Z0-9!#$&^_.+-]+/[a-zA-Z0-9!#$&^_.+-]+
+     160: invokevirtual #374                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     163: ifne          173
+     166: aload_0
+     167: ldc_w         #367                // String application/octet-stream
+     170: putfield      #369                // Field pendingMime:Ljava/lang/String;
+     173: aload_0
+     174: new           #377                // class java/io/File
+     177: dup
+     178: aload_0
+     179: invokevirtual #379                // Method getCacheDir:()Ljava/io/File;
+     182: new           #236                // class java/lang/StringBuilder
+     185: dup
+     186: invokespecial #238                // Method java/lang/StringBuilder."<init>":()V
+     189: ldc_w         #383                // String export-
+     192: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     195: aload_0
+     196: getfield      #349                // Field pendingId:Ljava/lang/String;
+     199: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     202: invokevirtual #249                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     205: invokespecial #385                // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     208: putfield      #322                // Field pendingFile:Ljava/io/File;
+     211: aload_0
+     212: new           #388                // class java/io/FileOutputStream
+     215: dup
+     216: aload_0
+     217: getfield      #322                // Field pendingFile:Ljava/io/File;
+     220: invokespecial #390                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+     223: putfield      #393                // Field pendingOutput:Ljava/io/FileOutputStream;
+     226: aload_0
+     227: lconst_0
+     228: putfield      #397                // Field received:J
+     231: new           #300                // class org/json/JSONObject
+     234: dup
+     235: invokespecial #313                // Method org/json/JSONObject."<init>":()V
+     238: ldc_w         #314                // String ok
+     241: iconst_1
+     242: invokevirtual #316                // Method org/json/JSONObject.put:(Ljava/lang/String;Z)Lorg/json/JSONObject;
+     245: ldc_w         #401                // String id
+     248: aload_0
+     249: getfield      #349                // Field pendingId:Ljava/lang/String;
+     252: invokevirtual #403                // Method org/json/JSONObject.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+     255: areturn
+     256: aload_0
+     257: getfield      #349                // Field pendingId:Ljava/lang/String;
+     260: ifnull        287
+     263: aload_0
+     264: getfield      #349                // Field pendingId:Ljava/lang/String;
+     267: aload_1
+     268: ldc_w         #401                // String id
+     271: invokevirtual #299                // Method org/json/JSONObject.optString:(Ljava/lang/String;)Ljava/lang/String;
+     274: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     277: ifeq          287
+     280: aload_0
+     281: getfield      #12                 // Field choosingSave:Z
+     284: ifeq          298
+     287: new           #326                // class java/lang/Exception
+     290: dup
+     291: ldc_w         #406                // String Phi�n t?i t?p kh�ng c�n h?p l?.
+     294: invokespecial #330                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+     297: athrow
+     298: aload_2
+     299: ldc_w         #408                // String chunk
+     302: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     305: ifeq          398
+     308: aload_1
+     309: ldc_w         #410                // String data
+     312: invokevirtual #299                // Method org/json/JSONObject.optString:(Ljava/lang/String;)Ljava/lang/String;
+     315: astore_3
+     316: aload_3
+     317: invokevirtual #412                // Method java/lang/String.length:()I
+     320: ldc_w         #416                // int 70000
+     323: if_icmpgt     333
+     326: aload_0
+     327: getfield      #393                // Field pendingOutput:Ljava/io/FileOutputStream;
+     330: ifnonnull     344
+     333: new           #326                // class java/lang/Exception
+     336: dup
+     337: ldc_w         #417                // String G�i t?p kh�ng h?p l?.
+     340: invokespecial #330                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+     343: athrow
+     344: aload_3
+     345: iconst_2
+     346: invokestatic  #421                // Method android/util/Base64.decode:(Ljava/lang/String;I)[B
+     349: astore        4
+     351: aload_0
+     352: dup
+     353: getfield      #397                // Field received:J
+     356: aload         4
+     358: arraylength
+     359: i2l
+     360: ladd
+     361: putfield      #397                // Field received:J
+     364: aload_0
+     365: getfield      #397                // Field received:J
+     368: ldc2_w        #338                // long 104857600l
+     371: lcmp
+     372: ifle          386
+     375: new           #326                // class java/lang/Exception
+     378: dup
+     379: ldc_w         #340                // String T?p v??t qu� 100 MB.
+     382: invokespecial #330                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+     385: athrow
+     386: aload_0
+     387: getfield      #393                // Field pendingOutput:Ljava/io/FileOutputStream;
+     390: aload         4
+     392: invokevirtual #425                // Method java/io/FileOutputStream.write:([B)V
+     395: goto          558
+     398: aload_2
+     399: ldc_w         #429                // String end
+     402: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     405: ifeq          530
+     408: aload_0
+     409: getfield      #397                // Field received:J
+     412: aload_1
+     413: ldc_w         #332                // String size
+     416: ldc2_w        #431                // long -1l
+     419: invokevirtual #433                // Method org/json/JSONObject.optLong:(Ljava/lang/String;J)J
+     422: lcmp
+     423: ifeq          437
+     426: new           #326                // class java/lang/Exception
+     429: dup
+     430: ldc_w         #436                // String T?p t?i xu?ng ch?a ??y ??.
+     433: invokespecial #330                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+     436: athrow
+     437: aload_0
+     438: getfield      #393                // Field pendingOutput:Ljava/io/FileOutputStream;
+     441: invokevirtual #438                // Method java/io/FileOutputStream.close:()V
+     444: aload_0
+     445: aconst_null
+     446: putfield      #393                // Field pendingOutput:Ljava/io/FileOutputStream;
+     449: aload_0
+     450: iconst_1
+     451: putfield      #12                 // Field choosingSave:Z
+     454: new           #441                // class android/content/Intent
+     457: dup
+     458: ldc_w         #443                // String android.intent.action.CREATE_DOCUMENT
+     461: invokespecial #445                // Method android/content/Intent."<init>":(Ljava/lang/String;)V
+     464: astore_3
+     465: aload_3
+     466: ldc_w         #446                // String android.intent.category.OPENABLE
+     469: invokevirtual #448                // Method android/content/Intent.addCategory:(Ljava/lang/String;)Landroid/content/Intent;
+     472: pop
+     473: aload_3
+     474: aload_0
+     475: getfield      #369                // Field pendingMime:Ljava/lang/String;
+     478: invokevirtual #452                // Method android/content/Intent.setType:(Ljava/lang/String;)Landroid/content/Intent;
+     481: pop
+     482: aload_3
+     483: ldc_w         #455                // String android.intent.extra.TITLE
+     486: aload_0
+     487: getfield      #362                // Field pendingName:Ljava/lang/String;
+     490: invokevirtual #457                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     493: pop
+     494: aload_0
+     495: aload_3
+     496: sipush        202
+     499: invokevirtual #461                // Method startActivityForResult:(Landroid/content/Intent;I)V
+     502: goto          527
+     505: astore        4
+     507: aload_0
+     508: iconst_0
+     509: putfield      #12                 // Field choosingSave:Z
+     512: aload_0
+     513: invokespecial #7                  // Method discardTransfer:()V
+     516: new           #326                // class java/lang/Exception
+     519: dup
+     520: ldc_w         #467                // String M�y kh�ng c� tr�nh l?u t?p.
+     523: invokespecial #330                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+     526: athrow
+     527: goto          558
+     530: aload_2
+     531: ldc_w         #469                // String cancel
+     534: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     537: ifeq          547
+     540: aload_0
+     541: invokespecial #7                  // Method discardTransfer:()V
+     544: goto          558
+     547: new           #326                // class java/lang/Exception
+     550: dup
+     551: ldc_w         #471                // String Thao t�c kh�ng h?p l?.
+     554: invokespecial #330                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+     557: athrow
+     558: new           #300                // class org/json/JSONObject
+     561: dup
+     562: invokespecial #313                // Method org/json/JSONObject."<init>":()V
+     565: ldc_w         #314                // String ok
+     568: iconst_1
+     569: invokevirtual #316                // Method org/json/JSONObject.put:(Ljava/lang/String;Z)Lorg/json/JSONObject;
+     572: areturn
+    Exception table:
+       from    to  target type
+         494   502   505   Class android/content/ActivityNotFoundException
+
+  protected void onActivityResult(int, int, android.content.Intent);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: aload_3
+       4: invokespecial #473                // Method android/app/Activity.onActivityResult:(IILandroid/content/Intent;)V
+       7: iload_1
+       8: sipush        201
+      11: if_icmpne     143
+      14: aload_0
+      15: getfield      #20                 // Field fileCallback:Landroid/webkit/ValueCallback;
+      18: ifnull        143
+      21: new           #477                // class java/util/ArrayList
+      24: dup
+      25: invokespecial #479                // Method java/util/ArrayList."<init>":()V
+      28: astore        4
+      30: iload_2
+      31: iconst_m1
+      32: if_icmpne     105
+      35: aload_3
+      36: ifnull        105
+      39: aload_3
+      40: invokevirtual #480                // Method android/content/Intent.getClipData:()Landroid/content/ClipData;
+      43: astore        5
+      45: aload         5
+      47: ifnull        88
+      50: iconst_0
+      51: istore        6
+      53: iload         6
+      55: aload         5
+      57: invokevirtual #484                // Method android/content/ClipData.getItemCount:()I
+      60: if_icmpge     85
+      63: aload         4
+      65: aload         5
+      67: iload         6
+      69: invokevirtual #489                // Method android/content/ClipData.getItemAt:(I)Landroid/content/ClipData$Item;
+      72: invokevirtual #493                // Method android/content/ClipData$Item.getUri:()Landroid/net/Uri;
+      75: invokevirtual #499                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      78: pop
+      79: iinc          6, 1
+      82: goto          53
+      85: goto          105
+      88: aload_3
+      89: invokevirtual #502                // Method android/content/Intent.getData:()Landroid/net/Uri;
+      92: ifnull        105
+      95: aload         4
+      97: aload_3
+      98: invokevirtual #502                // Method android/content/Intent.getData:()Landroid/net/Uri;
+     101: invokevirtual #499                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+     104: pop
+     105: aload_0
+     106: getfield      #20                 // Field fileCallback:Landroid/webkit/ValueCallback;
+     109: aload         4
+     111: invokevirtual #505                // Method java/util/ArrayList.isEmpty:()Z
+     114: ifeq          121
+     117: aconst_null
+     118: goto          133
+     121: aload         4
+     123: iconst_0
+     124: anewarray     #509                // class android/net/Uri
+     127: invokevirtual #511                // Method java/util/ArrayList.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+     130: checkcast     #515                // class "[Landroid/net/Uri;"
+     133: invokeinterface #517,  2          // InterfaceMethod android/webkit/ValueCallback.onReceiveValue:(Ljava/lang/Object;)V
+     138: aload_0
+     139: aconst_null
+     140: putfield      #20                 // Field fileCallback:Landroid/webkit/ValueCallback;
+     143: iload_1
+     144: sipush        202
+     147: if_icmpne     214
+     150: iload_2
+     151: iconst_m1
+     152: if_icmpne     173
+     155: aload_3
+     156: ifnull        173
+     159: aload_3
+     160: invokevirtual #502                // Method android/content/Intent.getData:()Landroid/net/Uri;
+     163: ifnull        173
+     166: aload_0
+     167: getfield      #322                // Field pendingFile:Ljava/io/File;
+     170: ifnonnull     183
+     173: aload_0
+     174: iconst_0
+     175: putfield      #12                 // Field choosingSave:Z
+     178: aload_0
+     179: invokespecial #7                  // Method discardTransfer:()V
+     182: return
+     183: aload_3
+     184: invokevirtual #502                // Method android/content/Intent.getData:()Landroid/net/Uri;
+     187: astore        4
+     189: aload_0
+     190: getfield      #322                // Field pendingFile:Ljava/io/File;
+     193: astore        5
+     195: aload_0
+     196: getfield      #77                 // Field io:Ljava/util/concurrent/ExecutorService;
+     199: aload_0
+     200: aload         5
+     202: aload         4
+     204: invokedynamic #523,  0            // InvokeDynamic #2:run:(Lvn/hau/documents/MainActivity;Ljava/io/File;Landroid/net/Uri;)Ljava/lang/Runnable;
+     209: invokeinterface #527,  2          // InterfaceMethod java/util/concurrent/ExecutorService.execute:(Ljava/lang/Runnable;)V
+     214: return
+
+  private void discardTransfer();
+    Code:
+       0: aload_0
+       1: getfield      #393                // Field pendingOutput:Ljava/io/FileOutputStream;
+       4: ifnull        14
+       7: aload_0
+       8: getfield      #393                // Field pendingOutput:Ljava/io/FileOutputStream;
+      11: invokevirtual #438                // Method java/io/FileOutputStream.close:()V
+      14: goto          18
+      17: astore_1
+      18: aload_0
+      19: getfield      #322                // Field pendingFile:Ljava/io/File;
+      22: ifnull        33
+      25: aload_0
+      26: getfield      #322                // Field pendingFile:Ljava/io/File;
+      29: invokevirtual #533                // Method java/io/File.delete:()Z
+      32: pop
+      33: aload_0
+      34: aconst_null
+      35: putfield      #393                // Field pendingOutput:Ljava/io/FileOutputStream;
+      38: aload_0
+      39: aconst_null
+      40: putfield      #322                // Field pendingFile:Ljava/io/File;
+      43: aload_0
+      44: aconst_null
+      45: putfield      #349                // Field pendingId:Ljava/lang/String;
+      48: aload_0
+      49: lconst_0
+      50: putfield      #397                // Field received:J
+      53: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  private void showError(java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #50                 // Field progress:Landroid/widget/ProgressBar;
+       4: bipush        8
+       6: invokevirtual #538                // Method android/widget/ProgressBar.setVisibility:(I)V
+       9: aload_0
+      10: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+      13: ifnonnull     115
+      16: aload_0
+      17: new           #541                // class android/widget/LinearLayout
+      20: dup
+      21: aload_0
+      22: invokespecial #543                // Method android/widget/LinearLayout."<init>":(Landroid/content/Context;)V
+      25: putfield      #46                 // Field error:Landroid/widget/LinearLayout;
+      28: aload_0
+      29: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+      32: iconst_1
+      33: invokevirtual #544                // Method android/widget/LinearLayout.setOrientation:(I)V
+      36: aload_0
+      37: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+      40: bipush        17
+      42: invokevirtual #547                // Method android/widget/LinearLayout.setGravity:(I)V
+      45: aload_0
+      46: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+      49: aload_0
+      50: bipush        28
+      52: invokespecial #197                // Method dp:(I)I
+      55: aload_0
+      56: bipush        28
+      58: invokespecial #197                // Method dp:(I)I
+      61: aload_0
+      62: bipush        28
+      64: invokespecial #197                // Method dp:(I)I
+      67: aload_0
+      68: bipush        28
+      70: invokespecial #197                // Method dp:(I)I
+      73: invokevirtual #550                // Method android/widget/LinearLayout.setPadding:(IIII)V
+      76: aload_0
+      77: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+      80: sipush        238
+      83: sipush        246
+      86: sipush        251
+      89: invokestatic  #90                 // Method android/graphics/Color.rgb:(III)I
+      92: invokevirtual #554                // Method android/widget/LinearLayout.setBackgroundColor:(I)V
+      95: aload_0
+      96: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+      99: aload_0
+     100: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+     103: new           #177                // class android/widget/FrameLayout$LayoutParams
+     106: dup
+     107: iconst_m1
+     108: iconst_m1
+     109: invokespecial #179                // Method android/widget/FrameLayout$LayoutParams."<init>":(II)V
+     112: invokevirtual #182                // Method android/widget/FrameLayout.addView:(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+     115: aload_0
+     116: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+     119: invokevirtual #555                // Method android/widget/LinearLayout.removeAllViews:()V
+     122: aload_0
+     123: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+     126: iconst_0
+     127: invokevirtual #558                // Method android/widget/LinearLayout.setVisibility:(I)V
+     130: new           #559                // class android/widget/TextView
+     133: dup
+     134: aload_0
+     135: invokespecial #561                // Method android/widget/TextView."<init>":(Landroid/content/Context;)V
+     138: astore_2
+     139: aload_2
+     140: aload_1
+     141: invokevirtual #562                // Method android/widget/TextView.setText:(Ljava/lang/CharSequence;)V
+     144: aload_2
+     145: ldc_w         #566                // float 18.0f
+     148: invokevirtual #567                // Method android/widget/TextView.setTextSize:(F)V
+     151: aload_2
+     152: bipush        23
+     154: bipush        52
+     156: bipush        73
+     158: invokestatic  #90                 // Method android/graphics/Color.rgb:(III)I
+     161: invokevirtual #571                // Method android/widget/TextView.setTextColor:(I)V
+     164: aload_2
+     165: bipush        17
+     167: invokevirtual #574                // Method android/widget/TextView.setGravity:(I)V
+     170: aload_0
+     171: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+     174: aload_2
+     175: new           #575                // class android/widget/LinearLayout$LayoutParams
+     178: dup
+     179: iconst_m1
+     180: bipush        -2
+     182: invokespecial #577                // Method android/widget/LinearLayout$LayoutParams."<init>":(II)V
+     185: invokevirtual #578                // Method android/widget/LinearLayout.addView:(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+     188: new           #579                // class android/widget/Button
+     191: dup
+     192: aload_0
+     193: invokespecial #581                // Method android/widget/Button."<init>":(Landroid/content/Context;)V
+     196: astore_3
+     197: aload_3
+     198: ldc_w         #582                // String Th? l?i
+     201: invokevirtual #584                // Method android/widget/Button.setText:(Ljava/lang/CharSequence;)V
+     204: new           #575                // class android/widget/LinearLayout$LayoutParams
+     207: dup
+     208: bipush        -2
+     210: bipush        -2
+     212: invokespecial #577                // Method android/widget/LinearLayout$LayoutParams."<init>":(II)V
+     215: astore        4
+     217: aload         4
+     219: aload_0
+     220: bipush        24
+     222: invokespecial #197                // Method dp:(I)I
+     225: putfield      #585                // Field android/widget/LinearLayout$LayoutParams.topMargin:I
+     228: aload_0
+     229: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+     232: aload_3
+     233: aload         4
+     235: invokevirtual #578                // Method android/widget/LinearLayout.addView:(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+     238: aload_3
+     239: aload_0
+     240: invokedynamic #588,  0            // InvokeDynamic #3:onClick:(Lvn/hau/documents/MainActivity;)Landroid/view/View$OnClickListener;
+     245: invokevirtual #592                // Method android/widget/Button.setOnClickListener:(Landroid/view/View$OnClickListener;)V
+     248: return
+
+  private static boolean isTrustedOrigin(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #596                // Method android/net/Uri.parse:(Ljava/lang/String;)Landroid/net/Uri;
+       4: astore_1
+       5: ldc_w         #600                // String https
+       8: aload_1
+       9: invokevirtual #602                // Method android/net/Uri.getScheme:()Ljava/lang/String;
+      12: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      15: ifeq          53
+      18: ldc_w         #605                // String hauquanlycongvan.com
+      21: aload_1
+      22: invokevirtual #607                // Method android/net/Uri.getHost:()Ljava/lang/String;
+      25: invokevirtual #610                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      28: ifeq          53
+      31: aload_1
+      32: invokevirtual #613                // Method android/net/Uri.getPort:()I
+      35: iconst_m1
+      36: if_icmpeq     49
+      39: aload_1
+      40: invokevirtual #613                // Method android/net/Uri.getPort:()I
+      43: sipush        443
+      46: if_icmpne     53
+      49: iconst_1
+      50: goto          54
+      53: iconst_0
+      54: ireturn
+      55: astore_1
+      56: iconst_0
+      57: ireturn
+    Exception table:
+       from    to  target type
+           0    54    55   Class java/lang/Exception
+
+  private static boolean isInternal(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #58                 // Method isTrustedOrigin:(Ljava/lang/String;)Z
+       4: ifne          17
+       7: aload_0
+       8: ldc_w         #616                // String blob:https://hauquanlycongvan.com/
+      11: invokevirtual #618                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+
+  private static android.webkit.WebResourceResponse missingAsset();
+    Code:
+       0: new           #621                // class android/webkit/WebResourceResponse
+       3: dup
+       4: ldc_w         #623                // String text/plain
+       7: ldc_w         #625                // String UTF-8
+      10: sipush        404
+      13: ldc_w         #627                // String Not Found
+      16: new           #629                // class java/util/HashMap
+      19: dup
+      20: invokespecial #631                // Method java/util/HashMap."<init>":()V
+      23: new           #632                // class java/io/ByteArrayInputStream
+      26: dup
+      27: ldc_w         #634                // String Not found
+      30: getstatic     #636                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      33: invokevirtual #642                // Method java/lang/String.getBytes:(Ljava/nio/charset/Charset;)[B
+      36: invokespecial #646                // Method java/io/ByteArrayInputStream."<init>":([B)V
+      39: invokespecial #648                // Method android/webkit/WebResourceResponse."<init>":(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/io/InputStream;)V
+      42: areturn
+
+  private void openExternal(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #596                // Method android/net/Uri.parse:(Ljava/lang/String;)Landroid/net/Uri;
+       4: astore_2
+       5: aload_2
+       6: invokevirtual #602                // Method android/net/Uri.getScheme:()Ljava/lang/String;
+       9: astore_3
+      10: ldc_w         #600                // String https
+      13: aload_3
+      14: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      17: ifne          41
+      20: ldc_w         #651                // String http
+      23: aload_3
+      24: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      27: ifne          41
+      30: ldc_w         #653                // String mailto
+      33: aload_3
+      34: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      37: ifne          41
+      40: return
+      41: aload_0
+      42: new           #441                // class android/content/Intent
+      45: dup
+      46: ldc_w         #655                // String android.intent.action.VIEW
+      49: aload_2
+      50: invokespecial #657                // Method android/content/Intent."<init>":(Ljava/lang/String;Landroid/net/Uri;)V
+      53: invokevirtual #660                // Method startActivity:(Landroid/content/Intent;)V
+      56: goto          68
+      59: astore        4
+      61: aload_0
+      62: ldc_w         #664                // String Kh�ng c� ?ng d?ng m? li�n k?t n�y.
+      65: invokespecial #36                 // Method toast:(Ljava/lang/String;)V
+      68: return
+    Exception table:
+       from    to  target type
+          41    56    59   Class android/content/ActivityNotFoundException
+
+  private static java.lang.String safeName(java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc_w         #666                // String [\\\\/\\p{Cntrl}:*?\"<>|]
+       4: ldc_w         #668                // String _
+       7: invokevirtual #670                // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      10: invokevirtual #673                // Method java/lang/String.trim:()Ljava/lang/String;
+      13: astore_1
+      14: aload_1
+      15: invokevirtual #412                // Method java/lang/String.length:()I
+      18: sipush        180
+      21: if_icmple     37
+      24: aload_1
+      25: aload_1
+      26: invokevirtual #412                // Method java/lang/String.length:()I
+      29: sipush        180
+      32: isub
+      33: invokevirtual #676                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      36: astore_1
+      37: aload_1
+      38: invokevirtual #680                // Method java/lang/String.isEmpty:()Z
+      41: ifne          64
+      44: aload_1
+      45: ldc_w         #681                // String .
+      48: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      51: ifne          64
+      54: aload_1
+      55: ldc_w         #683                // String ..
+      58: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      61: ifeq          68
+      64: ldc_w         #354                // String tai-lieu
+      67: areturn
+      68: aload_1
+      69: areturn
+
+  private static byte[] readAll(java.io.InputStream) throws java.lang.Exception;
+    Code:
+       0: new           #685                // class java/io/ByteArrayOutputStream
+       3: dup
+       4: invokespecial #687                // Method java/io/ByteArrayOutputStream."<init>":()V
+       7: astore_1
+       8: sipush        8192
+      11: newarray       byte
+      13: astore_2
+      14: aload_0
+      15: aload_2
+      16: invokevirtual #688                // Method java/io/InputStream.read:([B)I
+      19: dup
+      20: istore_3
+      21: iconst_m1
+      22: if_icmpeq     35
+      25: aload_1
+      26: aload_2
+      27: iconst_0
+      28: iload_3
+      29: invokevirtual #694                // Method java/io/ByteArrayOutputStream.write:([BII)V
+      32: goto          14
+      35: aload_1
+      36: invokevirtual #697                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+      39: areturn
+
+  private int dp(int);
+    Code:
+       0: iload_1
+       1: i2f
+       2: aload_0
+       3: invokevirtual #701                // Method getResources:()Landroid/content/res/Resources;
+       6: invokevirtual #705                // Method android/content/res/Resources.getDisplayMetrics:()Landroid/util/DisplayMetrics;
+       9: getfield      #711                // Field android/util/DisplayMetrics.density:F
+      12: fmul
+      13: invokestatic  #717                // Method java/lang/Math.round:(F)I
+      16: ireturn
+
+  private void toast(java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #723                // Field destroyed:Z
+       4: ifne          16
+       7: aload_0
+       8: aload_1
+       9: iconst_1
+      10: invokestatic  #728                // Method android/widget/Toast.makeText:(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+      13: invokevirtual #732                // Method android/widget/Toast.show:()V
+      16: return
+
+  public void onBackPressed();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field web:Landroid/webkit/WebView;
+       4: ifnonnull     12
+       7: aload_0
+       8: invokespecial #1                  // Method android/app/Activity.onBackPressed:()V
+      11: return
+      12: aload_0
+      13: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      16: ldc_w         #735                // String (()=>{const p=document.querySelector(\'[data-hau-native-preview]\');if(p){p.remove();return true}return false})()
+      19: aload_0
+      20: invokedynamic #737,  0            // InvokeDynamic #4:onReceiveValue:(Lvn/hau/documents/MainActivity;)Landroid/webkit/ValueCallback;
+      25: invokevirtual #740                // Method android/webkit/WebView.evaluateJavascript:(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
+      28: return
+
+  protected void onSaveInstanceState(android.os.Bundle);
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field web:Landroid/webkit/WebView;
+       4: ifnull        16
+       7: aload_0
+       8: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      11: aload_1
+      12: invokevirtual #744                // Method android/webkit/WebView.saveState:(Landroid/os/Bundle;)Landroid/webkit/WebBackForwardList;
+      15: pop
+      16: aload_0
+      17: aload_1
+      18: invokespecial #747                // Method android/app/Activity.onSaveInstanceState:(Landroid/os/Bundle;)V
+      21: return
+
+  protected void onPause();
+    Code:
+       0: aload_0
+       1: invokespecial #750                // Method android/app/Activity.onPause:()V
+       4: invokestatic  #255                // Method android/webkit/CookieManager.getInstance:()Landroid/webkit/CookieManager;
+       7: invokevirtual #753                // Method android/webkit/CookieManager.flush:()V
+      10: return
+
+  protected void onDestroy();
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #723                // Field destroyed:Z
+       5: aload_0
+       6: getfield      #20                 // Field fileCallback:Landroid/webkit/ValueCallback;
+       9: ifnull        22
+      12: aload_0
+      13: getfield      #20                 // Field fileCallback:Landroid/webkit/ValueCallback;
+      16: aconst_null
+      17: invokeinterface #517,  2          // InterfaceMethod android/webkit/ValueCallback.onReceiveValue:(Ljava/lang/Object;)V
+      22: aload_0
+      23: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      26: ifnull        47
+      29: aload_0
+      30: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+      33: aload_0
+      34: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      37: invokevirtual #756                // Method android/widget/FrameLayout.removeView:(Landroid/view/View;)V
+      40: aload_0
+      41: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      44: invokevirtual #759                // Method android/webkit/WebView.destroy:()V
+      47: aload_0
+      48: getfield      #12                 // Field choosingSave:Z
+      51: ifne          58
+      54: aload_0
+      55: invokespecial #7                  // Method discardTransfer:()V
+      58: aload_0
+      59: getfield      #77                 // Field io:Ljava/util/concurrent/ExecutorService;
+      62: invokeinterface #762,  1          // InterfaceMethod java/util/concurrent/ExecutorService.shutdown:()V
+      67: aload_0
+      68: invokespecial #765                // Method android/app/Activity.onDestroy:()V
+      71: return
+
+  private void lambda$onBackPressed$5(java.lang.String);
+    Code:
+       0: ldc_w         #768                // String true
+       3: aload_1
+       4: invokevirtual #307                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       7: ifeq          11
+      10: return
+      11: aload_0
+      12: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      15: ifnull        38
+      18: aload_0
+      19: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      22: invokevirtual #770                // Method android/webkit/WebView.canGoBack:()Z
+      25: ifeq          38
+      28: aload_0
+      29: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      32: invokevirtual #773                // Method android/webkit/WebView.goBack:()V
+      35: goto          42
+      38: aload_0
+      39: invokestatic  #776                // Method access$1601:(Lvn/hau/documents/MainActivity;)V
+      42: return
+
+  private void lambda$showError$4(android.view.View);
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+       4: bipush        8
+       6: invokevirtual #558                // Method android/widget/LinearLayout.setVisibility:(I)V
+       9: aload_0
+      10: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      13: ifnonnull     20
+      16: aload_0
+      17: invokespecial #164                // Method createWebView:()V
+      20: aload_0
+      21: getfield      #24                 // Field web:Landroid/webkit/WebView;
+      24: ldc           #171                // String https://hauquanlycongvan.com/
+      26: invokevirtual #173                // Method android/webkit/WebView.loadUrl:(Ljava/lang/String;)V
+      29: return
+
+  private void lambda$onActivityResult$3(java.io.File, android.net.Uri);
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: new           #779                // class java/io/FileInputStream
+       5: dup
+       6: aload_1
+       7: invokespecial #781                // Method java/io/FileInputStream."<init>":(Ljava/io/File;)V
+      10: astore        4
+      12: aload_0
+      13: invokevirtual #782                // Method getContentResolver:()Landroid/content/ContentResolver;
+      16: aload_2
+      17: ldc_w         #786                // String wt
+      20: invokevirtual #788                // Method android/content/ContentResolver.openOutputStream:(Landroid/net/Uri;Ljava/lang/String;)Ljava/io/OutputStream;
+      23: astore        5
+      25: aload         5
+      27: ifnonnull     38
+      30: new           #326                // class java/lang/Exception
+      33: dup
+      34: invokespecial #794                // Method java/lang/Exception."<init>":()V
+      37: athrow
+      38: ldc_w         #795                // int 65536
+      41: newarray       byte
+      43: astore        6
+      45: aload         4
+      47: aload         6
+      49: invokevirtual #688                // Method java/io/InputStream.read:([B)I
+      52: dup
+      53: istore        7
+      55: iconst_m1
+      56: if_icmpeq     72
+      59: aload         5
+      61: aload         6
+      63: iconst_0
+      64: iload         7
+      66: invokevirtual #796                // Method java/io/OutputStream.write:([BII)V
+      69: goto          45
+      72: aload         5
+      74: invokevirtual #799                // Method java/io/OutputStream.flush:()V
+      77: iconst_1
+      78: istore_3
+      79: aload         5
+      81: ifnull        119
+      84: aload         5
+      86: invokevirtual #800                // Method java/io/OutputStream.close:()V
+      89: goto          119
+      92: astore        6
+      94: aload         5
+      96: ifnull        116
+      99: aload         5
+     101: invokevirtual #800                // Method java/io/OutputStream.close:()V
+     104: goto          116
+     107: astore        7
+     109: aload         6
+     111: aload         7
+     113: invokevirtual #803                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     116: aload         6
+     118: athrow
+     119: aload         4
+     121: invokevirtual #807                // Method java/io/InputStream.close:()V
+     124: goto          149
+     127: astore        5
+     129: aload         4
+     131: invokevirtual #807                // Method java/io/InputStream.close:()V
+     134: goto          146
+     137: astore        6
+     139: aload         5
+     141: aload         6
+     143: invokevirtual #803                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     146: aload         5
+     148: athrow
+     149: goto          170
+     152: astore        4
+     154: aload_0
+     155: invokevirtual #782                // Method getContentResolver:()Landroid/content/ContentResolver;
+     158: aload_2
+     159: aconst_null
+     160: aconst_null
+     161: invokevirtual #808                // Method android/content/ContentResolver.delete:(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
+     164: pop
+     165: goto          170
+     168: astore        5
+     170: iload_3
+     171: istore        4
+     173: aload_0
+     174: aload_0
+     175: iload         4
+     177: invokedynamic #811,  0            // InvokeDynamic #5:run:(Lvn/hau/documents/MainActivity;Z)Ljava/lang/Runnable;
+     182: invokevirtual #814                // Method runOnUiThread:(Ljava/lang/Runnable;)V
+     185: return
+    Exception table:
+       from    to  target type
+          25    79    92   Class java/lang/Throwable
+          99   104   107   Class java/lang/Throwable
+          12   119   127   Class java/lang/Throwable
+         129   134   137   Class java/lang/Throwable
+           2   149   152   Class java/lang/Exception
+         154   165   168   Class java/lang/Exception
+
+  private void lambda$onActivityResult$2(boolean);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: putfield      #12                 // Field choosingSave:Z
+       5: aload_0
+       6: invokespecial #7                  // Method discardTransfer:()V
+       9: aload_0
+      10: iload_1
+      11: ifeq          20
+      14: ldc_w         #817                // String ?� l?u t?p
+      17: goto          23
+      20: ldc_w         #819                // String Kh�ng l?u ???c t?p. H�y th? l?i.
+      23: invokespecial #36                 // Method toast:(Ljava/lang/String;)V
+      26: return
+
+  private void lambda$createWebView$1(java.lang.String, java.lang.String, java.lang.String, java.lang.String, long);
+    Code:
+       0: aload_1
+       1: invokestatic  #65                 // Method isInternal:(Ljava/lang/String;)Z
+       4: ifeq          14
+       7: aload_0
+       8: ldc_w         #821                // String H�y d�ng n�t T?i xu?ng trong c�ng v?n ?? l?u t?p.
+      11: invokespecial #36                 // Method toast:(Ljava/lang/String;)V
+      14: return
+
+  private static android.view.WindowInsets lambda$onCreate$0(android.view.View, android.view.WindowInsets);
+    Code:
+       0: invokestatic  #823                // Method android/view/WindowInsets$Type.systemBars:()I
+       3: invokestatic  #828                // Method android/view/WindowInsets$Type.displayCutout:()I
+       6: ior
+       7: istore_2
+       8: aload_1
+       9: iload_2
+      10: invokevirtual #831                // Method android/view/WindowInsets.getInsets:(I)Landroid/graphics/Insets;
+      13: astore_3
+      14: aload_0
+      15: aload_3
+      16: getfield      #837                // Field android/graphics/Insets.left:I
+      19: aload_3
+      20: getfield      #842                // Field android/graphics/Insets.top:I
+      23: aload_3
+      24: getfield      #845                // Field android/graphics/Insets.right:I
+      27: aload_3
+      28: getfield      #848                // Field android/graphics/Insets.bottom:I
+      31: invokevirtual #851                // Method android/view/View.setPadding:(IIII)V
+      34: new           #852                // class android/view/WindowInsets$Builder
+      37: dup
+      38: aload_1
+      39: invokespecial #854                // Method android/view/WindowInsets$Builder."<init>":(Landroid/view/WindowInsets;)V
+      42: iload_2
+      43: getstatic     #857                // Field android/graphics/Insets.NONE:Landroid/graphics/Insets;
+      46: invokevirtual #861                // Method android/view/WindowInsets$Builder.setInsets:(ILandroid/graphics/Insets;)Landroid/view/WindowInsets$Builder;
+      49: invokevirtual #865                // Method android/view/WindowInsets$Builder.build:()Landroid/view/WindowInsets;
+      52: areturn
+
+  static boolean access$000(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #65                 // Method isInternal:(Ljava/lang/String;)Z
+       4: ireturn
+
+  static void access$100(vn.hau.documents.MainActivity, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #62                 // Method openExternal:(Ljava/lang/String;)V
+       5: return
+
+  static boolean access$200(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #58                 // Method isTrustedOrigin:(Ljava/lang/String;)Z
+       4: ireturn
+
+  static android.webkit.WebResourceResponse access$300();
+    Code:
+       0: invokestatic  #54                 // Method missingAsset:()Landroid/webkit/WebResourceResponse;
+       3: areturn
+
+  static android.widget.ProgressBar access$400(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: getfield      #50                 // Field progress:Landroid/widget/ProgressBar;
+       4: areturn
+
+  static android.widget.LinearLayout access$500(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field error:Landroid/widget/LinearLayout;
+       4: areturn
+
+  static boolean access$600(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: getfield      #43                 // Field modernViewport:Z
+       4: ireturn
+
+  static byte[] access$700(java.io.InputStream) throws java.lang.Exception;
+    Code:
+       0: aload_0
+       1: invokestatic  #39                 // Method readAll:(Ljava/io/InputStream;)[B
+       4: areturn
+
+  static void access$800(vn.hau.documents.MainActivity, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #36                 // Method toast:(Ljava/lang/String;)V
+       5: return
+
+  static void access$900(vn.hau.documents.MainActivity, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #32                 // Method showError:(Ljava/lang/String;)V
+       5: return
+
+  static android.widget.FrameLayout access$1000(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: getfield      #28                 // Field root:Landroid/widget/FrameLayout;
+       4: areturn
+
+  static android.webkit.WebView access$1102(vn.hau.documents.MainActivity, android.webkit.WebView);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: dup_x1
+       3: putfield      #24                 // Field web:Landroid/webkit/WebView;
+       6: areturn
+
+  static android.webkit.ValueCallback access$1200(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field fileCallback:Landroid/webkit/ValueCallback;
+       4: areturn
+
+  static android.webkit.ValueCallback access$1202(vn.hau.documents.MainActivity, android.webkit.ValueCallback);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: dup_x1
+       3: putfield      #20                 // Field fileCallback:Landroid/webkit/ValueCallback;
+       6: areturn
+
+  static org.json.JSONObject access$1300(vn.hau.documents.MainActivity, org.json.JSONObject) throws java.lang.Exception;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #16                 // Method handleTransfer:(Lorg/json/JSONObject;)Lorg/json/JSONObject;
+       5: areturn
+
+  static boolean access$1400(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: getfield      #12                 // Field choosingSave:Z
+       4: ireturn
+
+  static void access$1500(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: invokespecial #7                  // Method discardTransfer:()V
+       4: return
+
+  static android.webkit.WebView access$1100(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field web:Landroid/webkit/WebView;
+       4: areturn
+
+  static void access$1601(vn.hau.documents.MainActivity);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method android/app/Activity.onBackPressed:()V
+       4: return
+}

@@ -1,0 +1,26 @@
+<Window x:Class="HauDocs.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="HAU Docs" Width="1360" Height="900" MinWidth="450" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="#EEF6FB" Icon="Assets/hau.png">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+    <DockPanel Background="#173449" LastChildFill="False">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+        <Button Content="‹" Click="GoBack" ToolTip="Quay lại (Alt+←)" />
+        <Button Content="Trang chủ" Click="GoHome" />
+        <Button Content="Tải lại" Click="Reload" ToolTip="Tải lại (Ctrl+R)" />
+      </StackPanel>
+      <TextBlock x:Name="LoadStatus" DockPanel.Dock="Right" Text="" Foreground="White" VerticalAlignment="Center" Margin="16,0" />
+    </DockPanel>
+    <wv:WebView2 x:Name="Browser" Grid.Row="1" />
+    <Border x:Name="ErrorPanel" Grid.Row="1" Background="#EEF6FB" Visibility="Collapsed">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="510" Margin="28">
+        <Image Source="Assets/hau.png" Width="80" Height="80" Margin="0,0,0,24" />
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" TextAlignment="Center" Foreground="#173449" FontSize="18" Margin="0,0,0,18" />
+        <Button Content="Thử lại" Click="Retry" HorizontalAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

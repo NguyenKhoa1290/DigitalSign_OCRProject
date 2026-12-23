@@ -1,0 +1,93 @@
+/* Stable CSS sizes across pixel densities; viewport layout and browser zoom remain responsive. */
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-size: var(--font-size-body);
+    line-height: var(--text-line-height);
+    letter-spacing: var(--text-letter-spacing);
+    word-spacing: var(--text-word-spacing);
+}
+
+.app-layout .page-title, .login-title {
+    font-size: 24px;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+}
+
+.app-layout .card-title, .app-layout .modal-title {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.app-layout .btn, .login-page .btn {
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    word-spacing: 0.04em;
+    padding-block: 8px;
+    white-space: normal;
+}
+
+.app-layout .form-control, .login-page .form-control, .custom-select-option {
+    font-size: var(--font-size-control);
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+    word-spacing: 0.04em;
+}
+
+.app-layout .form-label, .login-page .form-label, .nav-item {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.table td, .detail-value, .timeline-title, .timeline-desc, .alert {
+    line-height: 1.65;
+}
+
+.table td, .detail-value { font-size: 15px; }
+.table-meta, .form-hint, .file-upload-hint, .pagination-info { line-height: 1.6; }
+.table th, .detail-label { line-height: 1.5; }
+
+/* Keep explanatory/status text separate from the action immediately below it. */
+.card-body > p:not(.alert) + .btn,
+.card-body > p:not(.alert) + .page-actions {
+    margin-block-start: 16px;
+}
+
+/* Mobile notes need room between wrapped lines and successive explanations. */
+@media (max-width: 767px) {
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta, .table-meta,
+        .page-subtitle, .department-assignment-hint, .department-assignment-summary,
+        .document-hold-hint, .ocr-limit, .ocr-source-summary span,
+        .ocr-review-notes, .ocr-edited-summary, .profile-theme-description p),
+    .login-page :is(.login-subtitle, .login-footer, .verification-hint,
+        .otp-hint, .first-login-success-note, .security-notice-text) {
+        line-height: 1.9;
+    }
+
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta,
+        .department-assignment-hint),
+    .login-page :is(.verification-hint, .otp-hint, .first-login-success-note) {
+        display: block;
+        margin-block-start: 10px;
+    }
+
+    .app-layout :is(.ocr-review-notes, .ocr-edited-summary) p + p,
+    .app-layout .ocr-review-notes li + li {
+        margin-block-start: 10px;
+    }
+
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta) + :is(.btn, .page-actions) {
+        margin-block-start: 16px;
+    }
+}
+
+/* Document content follows its own layout, independently of UI text spacing. */
+.ocr-document {
+    letter-spacing: normal;
+    word-spacing: normal;
+}

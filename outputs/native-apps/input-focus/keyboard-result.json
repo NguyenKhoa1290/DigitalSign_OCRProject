@@ -1,0 +1,60 @@
+{
+  "device": "emulator-5580",
+  "scope": "Android emulator with real IME; HTML login fixture served through CDP, no backend",
+  "results": [
+    {
+      "field": "username",
+      "keyboardTop": 1174,
+      "focusedBounds": [
+        94,
+        829,
+        987,
+        950
+      ],
+      "baseline": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "scale": 1
+      },
+      "after": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "scale": 1
+      },
+      "aboveKeyboard": true
+    },
+    {
+      "field": "password",
+      "keyboardTop": 1174,
+      "focusedBounds": [
+        94,
+        1015,
+        987,
+        1133
+      ],
+      "baseline": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "scale": 1
+      },
+      "after": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "scale": 1
+      },
+      "aboveKeyboard": true
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "device": "adb-949c864-1xLqir._adb-tls-connect._tcp",
+  "scope": "Physical Android device; real domain login page, synthetic input only; no submit",
+  "results": [
+    {
+      "field": "username",
+      "keyboardTop": 1873,
+      "focusedBounds": [
+        135,
+        1399,
+        1305,
+        1571
+      ],
+      "baseline": {
+        "width": 384,
+        "height": 792,
+        "dpr": 3.75,
+        "font": "16px",
+        "inputHeight": 44.66666793823242,
+        "scale": 1,
+        "visualHeight": 792.2666625976562,
+        "visualTop": 0
+      },
+      "after": {
+        "width": 384,
+        "height": 792,
+        "dpr": 3.75,
+        "font": "16px",
+        "inputHeight": 44.66666793823242,
+        "scale": 1,
+        "visualHeight": 792.2666625976562,
+        "visualTop": 0
+      },
+      "aboveKeyboard": true
+    },
+    {
+      "field": "password",
+      "keyboardTop": 1714,
+      "focusedBounds": [
+        135,
+        1594,
+        1305,
+        1767
+      ],
+      "baseline": {
+        "width": 384,
+        "height": 792,
+        "dpr": 3.75,
+        "font": "16px",
+        "inputHeight": 44.66666793823242,
+        "scale": 1,
+        "visualHeight": 792.2666625976562,
+        "visualTop": 0
+      },
+      "after": {
+        "width": 384,
+        "height": 792,
+        "dpr": 3.75,
+        "font": "16px",
+        "inputHeight": 44.66666793823242,
+        "scale": 1,
+        "visualHeight": 792.2666625976562,
+        "visualTop": 0
+      },
+      "aboveKeyboard": false
+    }
+  ]
+}

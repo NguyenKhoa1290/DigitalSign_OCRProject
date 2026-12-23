@@ -1,0 +1,74 @@
+{
+  "version": "1.0.3",
+  "android": "13/API 33",
+  "webview": "109.0.5414.123",
+  "keyboard": "Gboard",
+  "native_emulator_test": "PASS",
+  "physical_device_tested": false,
+  "scope": "Android emulator with real IME; HTML login fixture served through CDP, no backend",
+  "baseline_failure_reproduced": true,
+  "focused_fields_above_keyboard": true,
+  "viewport_font_scale_unchanged": true,
+  "text_survives_field_switch_and_keyboard_close": true,
+  "release_webview_debugging": false,
+  "certificate_sha256": "c56c55774084ccece42236cc88398cfcbcaf71a0c63337db5e4344b10139fa25",
+  "apk_sha256": "4a28aa56f878e8abf4cb735858139226adcf3b898217b5434620cf2cf5e71144",
+  "results": [
+    {
+      "field": "username",
+      "keyboardTop": 1174,
+      "focusedBounds": [
+        94,
+        829,
+        987,
+        950
+      ],
+      "baseline": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "scale": 1
+      },
+      "after": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "scale": 1
+      },
+      "aboveKeyboard": true
+    },
+    {
+      "field": "password",
+      "keyboardTop": 1174,
+      "focusedBounds": [
+        94,
+        1015,
+        987,
+        1133
+      ],
+      "baseline": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "scale": 1
+      },
+      "after": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "scale": 1
+      },
+      "aboveKeyboard": true
+    }
+  ],
+  "backend_writes": 0,
+  "limitation": "Real domain returned HTTP 530 during this task; no live backend login tested."
+}

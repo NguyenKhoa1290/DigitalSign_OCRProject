@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>HAUDocs</AssemblyName>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\hau.ico</ApplicationIcon>
+    <Company>HAU Docs</Company>
+    <Product>HAU Docs</Product>
+    <Description>Ứng dụng quản lý công văn HAU</Description>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <EmbeddedResource Include="..\Shared\native.js" LogicalName="HauDocs.native.js" />
+    <Resource Include="Assets\hau.png" />
+  </ItemGroup>
+</Project>

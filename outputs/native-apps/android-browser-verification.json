@@ -1,0 +1,15 @@
+{
+  "scope": "Android injected integration in Chromium mobile fixture; not an Android device test",
+  "chunkedDownloadBytes": 2097249,
+  "unicodeFilenamePreserved": true,
+  "byteForByteDownload": true,
+  "revokedBlobDownload": true,
+  "pdfPages": 2,
+  "pdfPageNavigation": true,
+  "pdfZoom": true,
+  "pdfPixels": 4149,
+  "pdfDownloadExactBytes": true,
+  "pageErrors": [],
+  "productionWrites": 0,
+  "actualAndroidDeviceTest": false
+}

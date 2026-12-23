@@ -1,0 +1,17 @@
+﻿Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=HAU Docs Local Distribution, O=HAU Docs, C=VN
+Signer #1 certificate SHA-256 digest: c56c55774084ccece42236cc88398cfcbcaf71a0c63337db5e4344b10139fa25
+Signer #1 certificate SHA-1 digest: 542d5395814ddeebd619d7550bf1046f53fd3e71
+Signer #1 certificate MD5 digest: 407e95aa2e244cb888e0508874a755d1
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: b1150441e2065b1a216010be37ed12c900e6572386546947f792d229a72c3464
+Signer #1 public key SHA-1 digest: cc706b8f5eb3468fadf0d7ba63402d6717890bd5
+Signer #1 public key MD5 digest: dd73033ab449cd78b9bf3108a4a7affd

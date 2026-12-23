@@ -1,0 +1,3 @@
+﻿FROM hau/frontend:before-mobile-note-spacing-20261219
+COPY Frontend/wwwroot/css/typography.css /usr/share/nginx/html/css/typography.css
+COPY Frontend/wwwroot/index.html /usr/share/nginx/html/index.html

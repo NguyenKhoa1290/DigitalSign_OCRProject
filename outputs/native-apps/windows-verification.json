@@ -1,0 +1,13 @@
+{
+  "app": "Windows WPF WebView2",
+  "realDomain": true,
+  "loginRendered": true,
+  "nativeBlobDownload": true,
+  "unicodeFilenamePreserved": true,
+  "downloadedBytes": 57000,
+  "reloadWorks": true,
+  "pageErrors": [],
+  "loggedIn": false,
+  "productionWrites": 0,
+  "runtime": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+}

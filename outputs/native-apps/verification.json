@@ -1,0 +1,80 @@
+{
+  "release_files": [
+    {
+      "file": "Android\\HAUDocs-1.0.4.apk",
+      "bytes": 2855672,
+      "sha256": "b286a18f022444bb39d66caf26a705ac512f2e142abb8e6b4997698b7f86c97f"
+    },
+    {
+      "file": "Windows\\HAUDocs-Windows-x64.zip",
+      "bytes": 63669377,
+      "sha256": "3945cdcc20f34f3ee6d0ca50003cddc97bfb0af90e10a4a908678144a18ac58c"
+    },
+    {
+      "file": "iOS\\HAUDocs-iOS-source.zip",
+      "bytes": 31773,
+      "sha256": "e8cbc0dce18b751b4988f9956445d6cd88f4123ea7f45f4832053534cce1f67a"
+    }
+  ],
+  "release_matches_sources": true,
+  "windows_runtime_bundled": true,
+  "windows_real_domain_smoke": {
+    "app": "Windows WPF WebView2",
+    "realDomain": true,
+    "loginRendered": true,
+    "nativeBlobDownload": true,
+    "unicodeFilenamePreserved": true,
+    "downloadedBytes": 57000,
+    "reloadWorks": true,
+    "pageErrors": [],
+    "loggedIn": false,
+    "productionWrites": 0,
+    "runtime": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+  },
+  "android_chromium_fixture": {
+    "scope": "Android injected integration in Chromium mobile fixture; not an Android device test",
+    "chunkedDownloadBytes": 2097249,
+    "unicodeFilenamePreserved": true,
+    "byteForByteDownload": true,
+    "revokedBlobDownload": true,
+    "pdfPages": 2,
+    "pdfPageNavigation": true,
+    "pdfZoom": true,
+    "pdfPixels": 4149,
+    "pdfDownloadExactBytes": true,
+    "pageErrors": [],
+    "productionWrites": 0,
+    "actualAndroidDeviceTest": false
+  },
+  "android_keyboard": {
+    "version": "1.0.4",
+    "physical_device_tested": true,
+    "phone": "Xiaomi 15 Pro",
+    "android": "16",
+    "webview": "146.0.7680.177",
+    "live_domain_login_page": true,
+    "baseline_1_0_3_password_overlap_px": 53,
+    "physical_ime_test": "PASS",
+    "user_confirmation": "Da on",
+    "legacy_emulator_test": "PASS",
+    "legacy_android": "13",
+    "legacy_webview": "109.0.5414.123",
+    "text_survives_keyboard_close": true,
+    "release_installed": true,
+    "release_webview_debugging": false,
+    "apk_sha256": "b286a18f022444bb39d66caf26a705ac512f2e142abb8e6b4997698b7f86c97f",
+    "certificate_sha256": "c56c55774084ccece42236cc88398cfcbcaf71a0c63337db5e4344b10139fa25",
+    "production_writes": 0,
+    "backend_changes": false,
+    "scope": "Synthetic text on live login page, no login submit; legacy CSS fixture on emulator",
+    "sources": [
+      "https://developer.chrome.com/blog/viewport-resize-behavior",
+      "https://developer.android.com/develop/ui/views/layout/webapps/understand-window-insets"
+    ]
+  },
+  "android_physical_device_tested": true,
+  "ios_build_tested": false,
+  "ios_project_structure_checked": true,
+  "production_writes": 0,
+  "backend_or_database_changes": false
+}

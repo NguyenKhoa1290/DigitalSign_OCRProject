@@ -1,0 +1,130 @@
+[
+  {
+    "width": 360,
+    "dark": false,
+    "before": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    },
+    "after": {
+      "noteLineHeight": "22.8px",
+      "metaDisplay": "block",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    }
+  },
+  {
+    "width": 360,
+    "dark": true,
+    "before": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    },
+    "after": {
+      "noteLineHeight": "22.8px",
+      "metaDisplay": "block",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    }
+  },
+  {
+    "width": 384,
+    "dark": false,
+    "before": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    },
+    "after": {
+      "noteLineHeight": "22.8px",
+      "metaDisplay": "block",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    }
+  },
+  {
+    "width": 384,
+    "dark": true,
+    "before": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    },
+    "after": {
+      "noteLineHeight": "22.8px",
+      "metaDisplay": "block",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    }
+  },
+  {
+    "width": 430,
+    "dark": false,
+    "before": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    },
+    "after": {
+      "noteLineHeight": "22.8px",
+      "metaDisplay": "block",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    }
+  },
+  {
+    "width": 430,
+    "dark": true,
+    "before": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    },
+    "after": {
+      "noteLineHeight": "22.8px",
+      "metaDisplay": "block",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    }
+  },
+  {
+    "width": 1366,
+    "dark": false,
+    "before": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    },
+    "after": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    }
+  },
+  {
+    "width": 1366,
+    "dark": true,
+    "before": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    },
+    "after": {
+      "noteLineHeight": "20px",
+      "metaDisplay": "inline",
+      "documentLineHeight": "22.5px",
+      "overflow": false
+    }
+  }
+]

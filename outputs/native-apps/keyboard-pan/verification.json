@@ -1,0 +1,9 @@
+﻿{
+    "Version":  "1.0.2",
+    "VersionCode":  3,
+    "CompiledSoftInputMode":  "adjustPan (0x20)",
+    "SameSigningCertificateAs101":  true,
+    "LegacyKeyboardScriptRemoved":  true,
+    "ActualAndroidImeTest":  false,
+    "Scope":  "Build, binary manifest and package signature only; no connected device"
+}

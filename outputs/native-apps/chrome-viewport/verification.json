@@ -1,0 +1,26 @@
+{
+  "version": "1.0.4",
+  "physical_device_tested": true,
+  "phone": "Xiaomi 15 Pro",
+  "android": "16",
+  "webview": "146.0.7680.177",
+  "live_domain_login_page": true,
+  "baseline_1_0_3_password_overlap_px": 53,
+  "physical_ime_test": "PASS",
+  "user_confirmation": "Da on",
+  "legacy_emulator_test": "PASS",
+  "legacy_android": "13",
+  "legacy_webview": "109.0.5414.123",
+  "text_survives_keyboard_close": true,
+  "release_installed": true,
+  "release_webview_debugging": false,
+  "apk_sha256": "b286a18f022444bb39d66caf26a705ac512f2e142abb8e6b4997698b7f86c97f",
+  "certificate_sha256": "c56c55774084ccece42236cc88398cfcbcaf71a0c63337db5e4344b10139fa25",
+  "production_writes": 0,
+  "backend_changes": false,
+  "scope": "Synthetic text on live login page, no login submit; legacy CSS fixture on emulator",
+  "sources": [
+    "https://developer.chrome.com/blog/viewport-resize-behavior",
+    "https://developer.android.com/develop/ui/views/layout/webapps/understand-window-insets"
+  ]
+}

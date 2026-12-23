@@ -1,0 +1,20 @@
+{
+  "live_css_matches_source": true,
+  "live_html_references_new_stylesheet": true,
+  "css_sha256": "4517d10ad2469a106f3afef97d7a8c9c3ffed7c3901379bda4a384ce9a10908d",
+  "widths": [
+    360,
+    384,
+    430,
+    1366
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "horizontal_overflow": false,
+  "desktop_spacing_unchanged": true,
+  "ocr_document_line_height_unchanged": true,
+  "native_app_rebuild_needed": false,
+  "backend_changes": false
+}

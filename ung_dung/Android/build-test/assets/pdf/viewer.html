@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Xem PDF</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#e5edf3;color:#142d40;font:15px system-ui,sans-serif}
+    header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px;background:#173449;color:#fff}
+    button{border:0;border-radius:18px;background:#087fbd;color:#fff;padding:9px 15px;font:inherit;min-height:40px}
+    button:disabled{opacity:.4}input{width:64px;padding:8px;border:1px solid #96b4c8;border-radius:9px;text-align:center;font:inherit}
+    main{padding:12px;overflow:auto;text-align:center}canvas{display:block;margin:auto;background:white;box-shadow:0 3px 14px #10203130;max-width:none}
+    #status{padding:24px;line-height:1.6}#count{white-space:nowrap}
+  </style>
+</head>
+<body>
+  <header>
+    <button id="previous" aria-label="Trang trước" disabled>‹</button>
+    <label><input id="page" type="number" min="1" value="1" aria-label="Số trang"></label><span id="count">/ …</span>
+    <button id="next" aria-label="Trang sau" disabled>›</button>
+    <button id="zoom" aria-label="Thu phóng">100%</button>
+    <button id="download">Tải xuống</button>
+  </header>
+  <div id="status" role="status">Đang mở PDF...</div>
+  <main><canvas id="canvas" hidden></canvas></main>
+  <script type="module" src="viewer.mjs"></script>
+</body>
+</html>

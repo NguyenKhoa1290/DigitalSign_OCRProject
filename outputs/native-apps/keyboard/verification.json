@@ -1,0 +1,57 @@
+{
+  "scope": "CSS/native IME message contract simulated in Chromium with current project login CSS",
+  "results": [
+    {
+      "width": 360,
+      "height": 780,
+      "dpr": 1,
+      "liveDomain": false,
+      "fields": 2,
+      "keyboardHeights": [
+        320,
+        410
+      ],
+      "unchangedLayoutAndFont": true,
+      "activeInputVisible": true,
+      "focusAndTextPreserved": true,
+      "keyboardDismissalRestoresLayout": true,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "liveDomain": false,
+      "fields": 2,
+      "keyboardHeights": [
+        320,
+        410
+      ],
+      "unchangedLayoutAndFont": true,
+      "activeInputVisible": true,
+      "focusAndTextPreserved": true,
+      "keyboardDismissalRestoresLayout": true,
+      "pageErrors": []
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "dpr": 4,
+      "liveDomain": false,
+      "fields": 2,
+      "keyboardHeights": [
+        320,
+        410
+      ],
+      "unchangedLayoutAndFont": true,
+      "activeInputVisible": true,
+      "focusAndTextPreserved": true,
+      "keyboardDismissalRestoresLayout": true,
+      "pageErrors": []
+    }
+  ],
+  "liveDomainStatus": 530,
+  "liveDomainSkipped": true,
+  "actualAndroidImeTest": false,
+  "productionWrites": 0
+}

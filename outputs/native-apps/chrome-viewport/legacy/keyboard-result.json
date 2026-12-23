@@ -1,0 +1,76 @@
+{
+  "device": "emulator-5580",
+  "scope": "Android emulator with real IME; HTML login fixture served through CDP, no backend",
+  "results": [
+    {
+      "field": "username",
+      "keyboardTop": 1174,
+      "focusedBounds": [
+        94,
+        559,
+        987,
+        679
+      ],
+      "baseline": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "cardHeight": 460.88690185546875,
+        "scale": 1,
+        "visualHeight": 708.1904907226562,
+        "visualTop": 0,
+        "modern": false
+      },
+      "after": {
+        "width": 412,
+        "height": 424,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "cardHeight": 460.88690185546875,
+        "scale": 1,
+        "visualHeight": 424,
+        "visualTop": 0,
+        "modern": false
+      },
+      "aboveKeyboard": true
+    },
+    {
+      "field": "password",
+      "keyboardTop": 1174,
+      "focusedBounds": [
+        94,
+        559,
+        987,
+        679
+      ],
+      "baseline": {
+        "width": 412,
+        "height": 708,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "cardHeight": 460.88690185546875,
+        "scale": 1,
+        "visualHeight": 708.1904907226562,
+        "visualTop": 0,
+        "modern": false
+      },
+      "after": {
+        "width": 412,
+        "height": 424,
+        "dpr": 2.625,
+        "font": "16px",
+        "inputHeight": 44.28571701049805,
+        "cardHeight": 460.88690185546875,
+        "scale": 1,
+        "visualHeight": 424,
+        "visualTop": 0,
+        "modern": false
+      },
+      "aboveKeyboard": true
+    }
+  ]
+}

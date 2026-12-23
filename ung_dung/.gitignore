@@ -1,0 +1,10 @@
+PhatHanh/
+.private/
+**/bin/
+**/obj/
+**/build/
+**/local.properties
+**/*.keystore
+**/*.jks
+**/xcuserdata/
+**/.DS_Store

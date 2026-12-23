@@ -58,6 +58,34 @@ body {
     margin-block-start: 16px;
 }
 
+/* Mobile notes need room between wrapped lines and successive explanations. */
+@media (max-width: 767px) {
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta, .table-meta,
+        .page-subtitle, .department-assignment-hint, .department-assignment-summary,
+        .document-hold-hint, .ocr-limit, .ocr-source-summary span,
+        .ocr-review-notes, .ocr-edited-summary, .profile-theme-description p),
+    .login-page :is(.login-subtitle, .login-footer, .verification-hint,
+        .otp-hint, .first-login-success-note, .security-notice-text) {
+        line-height: 1.9;
+    }
+
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta,
+        .department-assignment-hint),
+    .login-page :is(.verification-hint, .otp-hint, .first-login-success-note) {
+        display: block;
+        margin-block-start: 10px;
+    }
+
+    .app-layout :is(.ocr-review-notes, .ocr-edited-summary) p + p,
+    .app-layout .ocr-review-notes li + li {
+        margin-block-start: 10px;
+    }
+
+    .app-layout :is(.form-hint, .file-upload-hint, .sig-meta) + :is(.btn, .page-actions) {
+        margin-block-start: 16px;
+    }
+}
+
 /* Document content follows its own layout, independently of UI text spacing. */
 .ocr-document {
     letter-spacing: normal;

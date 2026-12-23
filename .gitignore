@@ -25,3 +25,6 @@
 backup/
 nguyenkhoa.json
 tent.json
+/outputs/native-apps/toolchain/
+# Isolated Android emulator data and test APKs
+/outputs/native-apps/emulator/

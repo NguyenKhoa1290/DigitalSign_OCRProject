@@ -5,6 +5,24 @@ html {
     text-size-adjust: 100%;
 }
 
+/* Desktop user table and its footer share a single continuous outline. */
+@media (min-width: 961px) {
+    .app-layout .user-desktop-list {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom: 0;
+        margin-bottom: 0;
+    }
+    .app-layout .user-desktop-list ~ .pagination {
+        margin-top: 0;
+        border: 1px solid var(--color-border-light);
+        border-top: 1px solid var(--color-border-light);
+        border-radius: 0 0 var(--radius-surface) var(--radius-surface);
+        background: var(--color-surface);
+        box-shadow: none;
+    }
+}
+
 .app-layout .signature-tabs {
     position: relative;
     isolation: isolate;
@@ -62,6 +80,18 @@ body {
     line-height: var(--text-line-height);
     letter-spacing: var(--text-letter-spacing);
     word-spacing: var(--text-word-spacing);
+}
+
+@media (max-width: 768px) {
+    .app-layout .document-list-wrapper .pagination {
+        margin-top: 16px;
+        padding: 16px;
+        gap: 14px;
+        flex-wrap: wrap;
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-surface);
+    }
+    .app-layout .document-list-wrapper .pagination-controls { margin-inline-start: auto; }
 }
 
 /* Keep multiline fields inside their form, with internal scrolling for long text. */

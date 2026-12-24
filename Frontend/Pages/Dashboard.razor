@@ -4,11 +4,11 @@
 @inject AdminService AdminService
 @inject NavigationManager NavManager
 
-<PageTitle>Dashboard - HAU Công văn</PageTitle>
+<PageTitle>Tổng quan - HAU Công văn</PageTitle>
 
 <main class="dashboard-page">
 <header class="dashboard-header">
-    <h1 class="page-title">Dashboard</h1>
+    <h1 class="page-title">Tổng quan</h1>
 
     <button class="btn btn-outline btn-sm" @onclick="LoadStatistics" disabled="@_isLoading">Làm mới số liệu</button>
 </header>
@@ -270,5 +270,5 @@ else
 
     private void Navigate(string path) => NavManager.NavigateTo(path);
 
-    private static string FormatCount(int? count) => count?.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ?? "—";
+    private static string FormatCount(int? count) => count?.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ?? "-";
 }

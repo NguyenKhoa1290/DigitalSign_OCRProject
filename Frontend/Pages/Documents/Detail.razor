@@ -222,15 +222,15 @@ else
                     <div class="detail-grid">
                         <div class="detail-item">
                             <div class="detail-label">Loại văn bản</div>
-                            <div class="detail-value">@(_document.DocumentTypeDisplayName ?? "—")</div>
+                            <div class="detail-value">@(_document.DocumentTypeDisplayName ?? "-")</div>
                         </div>
                         <div class="detail-item">
                             <div class="detail-label">Số hiệu</div>
-                            <div class="detail-value">@(_document.DocumentNumber ?? "—")</div>
+                            <div class="detail-value">@(_document.DocumentNumber ?? "-")</div>
                         </div>
                         <div class="detail-item">
                             <div class="detail-label">Ngày ban hành</div>
-                            <div class="detail-value">@(_document.IssuedDate?.ToString("dd/MM/yyyy") ?? "—")</div>
+                            <div class="detail-value">@(_document.IssuedDate?.ToString("dd/MM/yyyy") ?? "-")</div>
                         </div>
                         <div class="detail-item">
                             <div class="detail-label">Phòng ban</div>
@@ -246,7 +246,7 @@ else
                         }
                         <div class="detail-item">
                             <div class="detail-label">Người tạo</div>
-                            <div class="detail-value">@(_document.CreatedByName ?? "—")</div>
+                            <div class="detail-value">@(_document.CreatedByName ?? "-")</div>
                         </div>
                         <div class="detail-item">
                             <div class="detail-label">Ngày tạo</div>
@@ -580,7 +580,7 @@ else
     private bool IsWordFile => _document?.FileContentType == "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
     private IReadOnlyList<SelectOption> EditTypeOptions => _documentTypes.Select(type => new SelectOption(type.Id.ToString(), type.DisplayName)).ToList();
     private IReadOnlyList<SelectOption> AssigneeOptions => new[] { new SelectOption("", "Chọn người nhận") }
-        .Concat(_assignees.Select(user => new SelectOption(user.Id.ToString(), $"{user.FullName} ({user.Username}) — {user.DepartmentName}"))).ToList();
+        .Concat(_assignees.Select(user => new SelectOption(user.Id.ToString(), $"{user.FullName} ({user.Username}) - {user.DepartmentName}"))).ToList();
 
     private bool _showActionModal;
     private string _currentAction = "";

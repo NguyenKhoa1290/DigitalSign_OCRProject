@@ -95,11 +95,11 @@ else
                             {
                                 <span class="badge badge-indigo">@doc.DocumentTypeDisplayName</span>
                             }
-                            else { <span class="empty-value">—</span> }
+                            else { <span class="empty-value">-</span> }
                         </td>
                         <td><StatusBadge Status="@doc.Status" /></td>
-                        <td>@(doc.IssuedDate?.ToString("dd/MM/yyyy") ?? "—")</td>
-                        <td>@(doc.CreatedByName ?? "—")</td>
+                        <td>@(doc.IssuedDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+                        <td>@(doc.CreatedByName ?? "-")</td>
                         <td>@VietnamTime.Format(doc.CreatedAt)</td>
                         @if (_isAdmin)
                         {
@@ -134,8 +134,8 @@ else
                         }
                     </div>
                     <dl class="document-mobile-details">
-                        <div><dt>Ngày ban hành</dt><dd>@(doc.IssuedDate?.ToString("dd/MM/yyyy") ?? "—")</dd></div>
-                        <div><dt>Người tạo</dt><dd>@(doc.CreatedByName ?? "—")</dd></div>
+                        <div><dt>Ngày ban hành</dt><dd>@(doc.IssuedDate?.ToString("dd/MM/yyyy") ?? "-")</dd></div>
+                        <div><dt>Người tạo</dt><dd>@(doc.CreatedByName ?? "-")</dd></div>
                         <div><dt>Ngày tạo</dt><dd>@VietnamTime.Format(doc.CreatedAt)</dd></div>
                     </dl>
                     <a class="document-mobile-open" href="@($"/documents/{doc.Id}")" @onclick="() => ViewDocument(doc.Id)" @onclick:preventDefault="true">Xem chi tiết <span aria-hidden="true">→</span></a>

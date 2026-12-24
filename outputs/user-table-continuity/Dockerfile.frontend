@@ -1,0 +1,2 @@
+﻿FROM hau/frontend:before-user-table-continuity-20261224
+COPY Frontend/wwwroot/css/typography.css /usr/share/nginx/html/css/typography.css

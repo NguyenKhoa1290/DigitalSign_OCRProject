@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HauDocumentApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0133aea2fe0ffca73afc0d093443586203f43c89")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+35f9668117ded27afe897e9901970a306d105580")]
 [assembly: System.Reflection.AssemblyProductAttribute("HauDocumentApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HauDocumentApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

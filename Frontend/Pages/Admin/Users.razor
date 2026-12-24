@@ -84,7 +84,7 @@ else
                         </td>
                         <td class="username-cell">@user.Username</td>
                         <td><span class="role-badge role-@user.Role">@GetRoleLabel(user.Role)</span></td>
-                        <td>@(user.DepartmentName ?? "—")</td>
+                        <td>@(user.DepartmentName ?? "-")</td>
                         <td>
                             @if (user.IsActive)
                             { <span class="badge badge-green">Hoạt động</span> }
@@ -148,7 +148,7 @@ else
                     </div>
                     <div>
                         <dt>Phòng ban</dt>
-                        <dd>@(user.DepartmentName ?? "—")</dd>
+                        <dd>@(user.DepartmentName ?? "-")</dd>
                     </div>
                     <div>
                         <dt>Ngày tạo</dt>

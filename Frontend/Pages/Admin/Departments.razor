@@ -219,7 +219,7 @@ else
         _isLoading = false;
     }
 
-    /// Xây cây từ flat list — xử lý cả trường hợp circular reference
+    /// Xây cây từ flat list - xử lý cả trường hợp circular reference
     private List<DepartmentDto> BuildTreeFromFlatList(List<DepartmentDto> flat)
     {
         var map = flat.ToDictionary(d => d.Id);

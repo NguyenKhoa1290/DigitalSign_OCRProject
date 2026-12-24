@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "HauDocumentApp",
   "resources": {
-    "hash": "sha256-YoZO7Ey99no7bQ9ZfhPLhVQvAcQeEUkRrLsx6mtMkJo=",
+    "hash": "sha256-KCZMOx4Rk8Vrifk5T0tSYkijwmlCWk0XiXBXuomiDjs=",
     "fingerprinting": {
       "Blazored.LocalStorage.12n6dz54qr.wasm": "Blazored.LocalStorage.wasm",
       "Blazored.Toast.4gbrhkrum5.wasm": "Blazored.Toast.wasm",
@@ -53,7 +53,7 @@
       "System.Threading.0v7fr48sih.wasm": "System.Threading.wasm",
       "System.p0vf5aoex5.wasm": "System.wasm",
       "System.Private.CoreLib.ou8ishdhd4.wasm": "System.Private.CoreLib.wasm",
-      "HauDocumentApp.fdcuiikrzx.wasm": "HauDocumentApp.wasm",
+      "HauDocumentApp.evue3ntkca.wasm": "HauDocumentApp.wasm",
       "dotnet.js": "dotnet.js",
       "dotnet.native.6sals8nuk0.js": "dotnet.native.js",
       "dotnet.native.zzmgzj9wb3.wasm": "dotnet.native.wasm",
@@ -129,7 +129,7 @@
       "System.Text.RegularExpressions.y32e7tfzot.wasm": "sha256-0lINb0zbjT7090FZm068AULAGVqw/QHgpN5TrvSsK/o=",
       "System.Threading.0v7fr48sih.wasm": "sha256-dB+Ja+sbu1fTFvNZYOfX2J0mvql7fOie2zyYwG+eiNA=",
       "System.p0vf5aoex5.wasm": "sha256-Nyi0mcDiCrrs35AL7vjBFsnr50PVmlZc0YGTCXg0h18=",
-      "HauDocumentApp.fdcuiikrzx.wasm": "sha256-I3RnhhKtBlV0v2tvS6WbE3FVMdZViFm+hZUKd8NfPdA="
+      "HauDocumentApp.evue3ntkca.wasm": "sha256-Nv19NRjtElGZStAX22CuZHhapxOc2pl4ey4k2Y15r6M="
     }
   },
   "cacheBootResources": true,
